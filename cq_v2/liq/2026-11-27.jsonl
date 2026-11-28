@@ -14840,3 +14840,7 @@
 {"t": 1795819554460, "sym": "NESUSDT", "side": "short", "usd": 324.36, "px": 0.2703, "src": "okx"}
 {"t": 1795819555675, "sym": "NESUSDT", "side": "short", "usd": 1552.91, "px": 0.2734, "src": "okx"}
 {"t": 1795819556137, "sym": "NESUSDT", "side": "short", "usd": 597.97, "px": 0.2743, "src": "okx"}
+{"t": 1795820464465, "sym": "AAVEUSDT", "side": "short", "usd": 80.61, "px": 95.96, "src": "okx"}
+{"t": 1795820984618, "sym": "BLURUSDT", "side": "long", "usd": 4.12, "px": 0.006438, "src": "okx"}
+{"t": 1795822834894, "sym": "MOVEUSDT", "side": "short", "usd": 16.38, "px": 0.005747, "src": "okx"}
+{"t": 1795823176627, "sym": "PIEVERSEUSDT", "side": "long", "usd": 1419.99, "px": 3.8378, "src": "okx"}
