@@ -12,6 +12,10 @@
   (`python3 -m http.server 8799 --bind 127.0.0.1` из корня), после перезагрузки сам не поднимется; в run.py нет замка
   от второго запуска; конфиги config/email_config.json и telegram_config.json стоят в индексе git как удалённые.
 - Команда агентов: .claude/agents/ (architect → executor → reviewer → tester).
+- **ДИЗАЙНЫ НУЖНЫ ВЛАДЕЛЬЦУ (28.11)** — ни одну страницу и ни один черновик дизайна не удалять, «на удаление потом»
+  ниже — только про код, не про дизайны. Черновики лежат целыми: archive/html/root/ (bg_H, brief_eclipse, coin_proto,
+  proto_card, proto_hall_marks…) и archive/html/fast_site/ (chipmunk, deep_galaxy, deep_iceberg, deep_roots,
+  design_original, machine, flow, proto, hint_capsule_demo). Живые дизайны — galaxy, lake, orbit, intro, accuracy, book, coin и др.
 
 Точка отката: git-метка `pre-refactor-2811`. На время рефакторинга push в run.py выключен (коммиты локальные).
 
