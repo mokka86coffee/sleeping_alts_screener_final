@@ -17707,3 +17707,12 @@
 {"t": 1795878902189, "sym": "LABUSDT", "side": "short", "usd": 121.08, "px": 0.04089, "src": "okx"}
 {"t": 1795879340417, "sym": "PIEVERSEUSDT", "side": "short", "usd": 76.2, "px": 3.8102, "src": "okx"}
 {"t": 1795879343492, "sym": "PIEVERSEUSDT", "side": "short", "usd": 107.06, "px": 3.8236, "src": "okx"}
+{"t": 1795879860574, "sym": "HBARUSDT", "side": "long", "usd": 23.55, "px": 0.05233, "src": "okx"}
+{"t": 1795879906613, "sym": "WLFIUSDT", "side": "long", "usd": 92.77, "px": 0.01848, "src": "okx"}
+{"t": 1795880079162, "sym": "ZROUSDT", "side": "long", "usd": 8.48, "px": 1.0598, "src": "okx"}
+{"t": 1795880105328, "sym": "WLFIUSDT", "side": "long", "usd": 22.57, "px": 0.01835, "src": "okx"}
+{"t": 1795880124305, "sym": "FILUSDT", "side": "long", "usd": 104.1, "px": 0.5007, "src": "okx"}
+{"t": 1795880207206, "sym": "WLFIUSDT", "side": "long", "usd": 1386.36, "px": 0.01822, "src": "okx"}
+{"t": 1795880209515, "sym": "WLFIUSDT", "side": "long", "usd": 186.47, "px": 0.01821, "src": "okx"}
+{"t": 1795880410463, "sym": "PARTIUSDT", "side": "long", "usd": 213.67, "px": 0.03843, "src": "okx"}
+{"t": 1795880540943, "sym": "RECALLUSDT", "side": "long", "usd": 7.67, "px": 0.02074, "src": "okx"}
