@@ -1,26 +1,7 @@
 {
  "coins": [
   {
-   "sym": "RIVER"
-  },
-  {
-   "sym": "LAB"
-  },
-  {
-   "sym": "ENA"
-  },
-  {
    "sym": "PLAY"
-  },
-  {
-   "sym": "SEI",
-   "entry": 0.049
-  },
-  {
-   "sym": "WAXP"
-  },
-  {
-   "sym": "RAYSOL"
   }
  ]
 }

@@ -6,8 +6,8 @@
 
 ## Сводка
 
-- модулей: 154; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 5, корень 9
-- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, make_flow, sources_coinglass, spike_report
+- модулей: 153; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 4, корень 9
+- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, make_flow, sources_coinglass, spike_report
 
 ## корень
 
@@ -44,7 +44,7 @@
 ТРЁХМИНУТНАЯ СТУПЕНЬ (27.09, владелец: «зачем прогон для всех монет, если всплеск нужен только у тех, у кого был интерес за час —
 
 - берёт: `bingx_trader` (поздно): on_events; `book_fon`: coin_fon, fon; `bubbles` (поздно): live; `core_config` (поздно): BASE_DIR, FAST3_ADD_MAX_MOVE, FAST3_ALL_COINS, FAST3_BOARD_DEEP, FAST3_BOARD_FLAT, FAST3_B_SKIP, FAST3_CG_SHOTS, FAST3_CLIMAX_BAR, FAST3_CLIMAX_HOLD_MIN, FAST3_CLIMAX_OI, FAST3_CLIMAX_RUN, FAST3_CLIMAX_SL …; `core_http`: get_json; `paper_book_base`: ARCH, rows_of
-- кому нужен: `coin_check` (_liq_hourly); `fast_state` (short_list); `spike_collector` (SES_WIN, _liq_hourly, _spot_cvd7, crowd_of)
+- кому нужен: `fast_state` (short_list); `spike_collector` (SES_WIN, _liq_hourly, _spot_cvd7, crowd_of)
 - запускает: `cg_shot`, `fast_review`, `fast_server`, `fast_state`, `own_mm`
 - запускают: `bingx_trader`, `run`, `watchdog`
 - данные: board_now.json, btc_clock.json, btc_fall.json, fast_entry_times.json, fast_pause.json, fast_state.json, fund7_cache.json, leaders.json, london_count.json, own_mm.json, paper_fast3.json, paper_fast3.jsonl, paper_queue.json, paper_queue.jsonl, paper_wake.json …
@@ -980,12 +980,6 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 
 - берёт: `core_config`: BASE_DIR
 - данные: paper_crowd.jsonl, paper_crowd_backfill.jsonl, paper_end.jsonl, paper_end_backfill.jsonl, paper_fast.jsonl, queue_log.jsonl, verdict_log.jsonl
-
-### coin_check
-ПРОВЕРКА ПО МОНЕТАМ: ЧТО ГДЕ РАБОТАЕТ (30.09, владелец: «проверь, что и где работает, а что нет по монетам»).
-
-- берёт: `fast_tier`: _liq_hourly
-- данные: _15.json, coin_check.md, spike_log.jsonl, trades.json
 
 ### fill_unlocks
 Заполнение постоянных полей unlocks.json по журналу лидеров.
