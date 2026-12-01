@@ -110,7 +110,7 @@ config/             ключи и настройки (вне git): config.json, 
 output/             всё, что пишут боты: журналы, состояния, логи *.log, runs/, flow/*.svg
 cq_v2/              архив рынка: intraday/*.jsonl (главный вход бота), liq/, archive/ (gz), дневки CryptoQuant
 hourly/, cache/     часовые свечи Binance и кэш ответов
-tools/              ручные инструменты: никто не импортирует и не запускает (check_journal, lab_tops …)
+tools/              ручные инструменты: никто не импортирует и не запускает (check_journal, liq_links …)
 claude/research/    проверки (layout_check, test_*, bot_test.sh, replay_*), mm_flush, исследования и их данные
 archive/            неиспользуемое: старый код, черновики дизайнов, исследования без ссылок
 history/            данные исследований сентября (hist 5м+фандинг, hist3m 3м+OI, tick 3м+дельта) — живой код не читает, хранится
@@ -212,7 +212,7 @@ zsh claude/research/bot_test.sh                       # после любой п
 analytics только для страниц: analytics_stars, flatwatch, portfolio, actionlog, decisions, action, calendar, coinglass, demand,
 exit, flow, hyperliquid, link, permission, reservoir, rr, size, squeeze.
 Письма: send_brief_email (почта не работала никогда), forecast_diff. Coinglass (выключен флагом): *_coinglass, sources_coinglass.
-Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log, lab_scan, lab_tops, klinger_retro,
+Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log, lab_scan, klinger_retro,
 spike_collector, spike_report, bubble_bot.
 Ловушки при удалении: render_report без build_pages выходит с False (intro/accuracy не соберутся); plots_live.json замёрзнет
 и перекроет прогнозы (forecast_log.live_map); fast_server `/` отдаёт galaxy.
