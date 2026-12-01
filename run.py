@@ -75,6 +75,7 @@ def _utc(ts=None, fmt: str = "%H:%M:%S") -> str:
 
 from pathlib import Path
 
+import project_paths  # noqa: F401  (01.12: папки модулей в sys.path, см. STRUCTURE.md)
 from analytics_leaders import pump_leaders, update_leaders
 from analytics_pulse import record as record_pulse
 from analytics_candidate import build_candidate

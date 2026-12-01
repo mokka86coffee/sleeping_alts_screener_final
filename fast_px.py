@@ -20,6 +20,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
+import project_paths  # noqa: F401,E402  (01.12: папки модулей в sys.path, см. STRUCTURE.md)
 from core_http import get_json  # noqa: E402
 
 OUT = BASE_DIR / "output" / "fast_state.json"
