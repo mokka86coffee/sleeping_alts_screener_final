@@ -88,7 +88,7 @@ def _attach_coinglass(stars: list[dict]) -> None:
     Скор и вето не трогает — запрет 26.08 действует. Читается готовый
     output/coinglass_fetch.json через coinglass_fetch.for_screens();
     нет файла — нет полей, карточка молчит. Одна функция на ОБЕ сборки
-    (build_pages и build_page): два места дописывания разошлись бы.
+    (было две: build_pages и build_page; build_page удалён 02.12).
     Ликвидации дописываются только если звезда своих не принесла: два
     источника одной строки — два шанса разойтись.
     """
@@ -219,30 +219,3 @@ def build_pages(candidates: list[Candidate],
         # как журнал. Те же stars/market, что у сводки и зала.
         "coin.html": document(render_coin(stars, market), "Монета · один экран"),
     }
-
-
-def build_page(candidates: list[Candidate], snapshot: RunSnapshot) -> str:
-    """Один документ со всем содержимым — как было до разделения.
-
-    Оставлено намеренно и не является мёртвым кодом: это способ
-    открыть отчёт как ОДИН файл, без оболочки и без iframe. Нужен
-    ровно в том случае, когда отчёт смотрят с диска (file://), где
-    iframe с соседними файлами упирается в политику источника, а
-    postMessage между документами не проходит вовсе.
-
-    Сводки и зала здесь НЕТ: они теперь самостоятельные документы и
-    поверх дашборда не ложатся. Это именно дашборд одним файлом, а не
-    прежний отчёт целиком.
-    """
-    slices = build_slices(candidates, snapshot)
-    # Тот же порядок, что в build_pages: рынок первым, звёзды от его
-    # разрешения. Здесь это просмотр с диска, но расходиться двум
-    # сборкам нельзя — иначе file:// покажет другие ступени размера.
-    market = orbit_market(candidates, snapshot, slices)
-    stars = build_stars(candidates, market.get("permission"))
-    market["portfolios"] = portfolios(stars)
-    # Тот же срез Coinglass, что в build_pages: file://-просмотр не
-    # должен показывать другую карточку, чем боевой отчёт.
-    _attach_coinglass(stars)
-    return document(render_dashboard_page(
-        candidates, snapshot, slices, market, stars))
