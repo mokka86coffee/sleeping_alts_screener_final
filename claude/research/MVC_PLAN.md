@@ -96,3 +96,32 @@ skeptic говорит «годен» или его правки внесены.
 - Исправлено «найдено»: output/verdicts.json никто не читает; verdict_log.jsonl — только tools/check_journal.py; stars.json — Телеграм
   и fast_state (выключен STARS_OFF). Доминация BTC — один запрос на весь процесс (RunCache), проблема не в двух запросах, а в том, что
   KLINES_CACHE в run.py не очищается: доминация с первого прогона, при сбое первого запроса — None до перезапуска (шаг 16 переформулировать).
+
+## СЛОЙ МОДЕЛИ (architect-data, 01.12) — сведено с шагами выноса
+Папка `model/` (в DIRS, плоские имена): model_binance (bars(sym, tf, n, market, closed, start/end, ttl), oi, funding_now/hist, crowd,
+tickers24, prices, exchange_info, first_bar_ms, depth, taker(bars)); model_archive (intraday, intraday_syms, daily_cq, liq_stream, hist30,
+hourly); model_files (pulse, leaders, pump_leaders, near_move, queue_log_tail, liq_log, oi_types, depth, schedule, whales, unlocks,
+regime_gate, market_bg_last, btc_clock — каждый отдаёт (данные, mtime): свежесть в одном месте); model_ext (CoinGecko, TradingView,
+Coinbase, DefiLlama). core_http остаётся транспортом в core/. Правило layout_check: get_json/urlopen/чтение cq_v2 и output — только в model/.
+
+Общий порядок (каждый шаг — стенд + перекрёстная проверка):
+M0 = шаг 1: стенд с записью/воспроизведением свечей (сейчас get_klines в стенде падает — ветка свечей карточки не проверялась).
+M1 (до шага 4): создать model/ — core_binance переносом + прокладка в core, model_archive, model_files; потребители не меняются; bot_test.sh.
+Шаги 2–3 (мёртвое, общий вид).
+M2 вместе с 4/8/10: функция уезжает из render в analytics и сразу зовёт model.* с прежними параметрами.
+M3: читатели архива в screener/jobs → model.intraday.   M4: обходы лимитера (depth_fetch, market_bg, btc_pulse) — адаптеры с теми же таймаутами.
+Шаги 5–14 MVC.   M5 вместе с 18: индикаторы — по одному модулю (analytics_vortex.lines, analytics_klinger.tv/classic, analytics_bubbles).
+M6 — только по «да»: кэш до закрытия свечи, одна свеча 30m на прогон, общий лимит, цена BTC в архиве, отказ от данных BingX в surge_journal.
+M7 — бот последним, после каждого файла bot_test.sh.
+
+Найдено (данные):
+- ПОЙМАНО ВЖИВУЮ: KLINES_CACHE (core/core_binance.py:23) в run.py --loop не очищается между прогонами → у BTC в binance_fetch.json последний
+  бар отстаёт (16:00 при 16:30–17:00 у остальных); в cq_v2/intraday/btc.jsonl 01.12 05:00–13:30 подряд missing fut_bar. Под угрозой ряды
+  карточки для монет вне кандидатов и доминация/контекст BTC. Исправление меняет числа → решение владельца.
+- Свеча 30m берётся ~12 путями; 4h — три разных ряда (фьючерс, сумма архива, спот); закрытость свечи — 5 разных правил.
+- Клингер — две разные формулы под одним именем (TV-упрощённый в render_coin/lab_junctions/analytics_bottom и классический в analytics_klinger).
+- «Пузыри» — три разных понятия; в bot/bubbles.py белый = покупки, вопреки слову владельца 15.10 (белый = продажи).
+- Стакан: depth_fetch пробует несуществующие функции core_binance и всегда идёт своим urlopen мимо лимитера.
+- Застывшие: cq_v2/*.json 16.11 (CQ токен мёртв), hourly/ 28.09 (btc ≈ 02.09; из них schedule.json), hist30 02.10, whales 29.09,
+  unlocks 25.09, REGIME_GATE.md 30.08.
+- bot/surge_journal.py:237,:294 берёт свечи и цену BingX — против правила «данные BingX не смотреть».
