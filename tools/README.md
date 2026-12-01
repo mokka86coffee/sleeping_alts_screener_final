@@ -10,7 +10,6 @@
 | `check_journal` | считалка журнала очереди output/queue_log.jsonl: ход за N часов к доске, срезы по признакам внутри каждого фона | нет | — (печать) |
 | `fill_unlocks` | постоянные поля unlocks.json (доля обращения, FDV, ATH/ATL) с CoinGecko по журналу лидеров; события не трогает | да | unlocks.json (`--dry` — только печать) |
 | `fundamental_revenue` | выручка протокола (DefiLlama) против биржевого оборота по монетам журнала лидеров | да | fundamental_revenue.json |
-| `klinger_retro` | ретро Г-16: были ли вихрь, дельта и Клингер до хода монеты (дневки Binance) | да | — (печать) |
 
 ## Запуск
 
@@ -20,5 +19,4 @@
 .venv/bin/python tools/check_journal.py --hours 12 --days 7 --min 10
 .venv/bin/python tools/fill_unlocks.py --dry              # показать, не записывая
 .venv/bin/python tools/fundamental_revenue.py
-.venv/bin/python tools/klinger_retro.py MYX PROM --days 150
 ```

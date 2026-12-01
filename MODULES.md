@@ -6,8 +6,8 @@
 
 ## Сводка
 
-- модулей: 153; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 4, корень 9
-- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, make_flow, sources_coinglass, spike_report
+- модулей: 152; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 3, корень 9
+- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, make_flow, sources_coinglass, spike_report
 
 ## корень
 
@@ -471,7 +471,7 @@ FLOW · отбор, порядок и ключи семейства для по�
 ### analytics_klinger
 Клингер (KVO) по свечам — Г-16, поле знания.
 
-- кому нужен: `analytics_metrics` (klinger_state); `klinger_retro` (kvo_series)
+- кому нужен: `analytics_metrics` (klinger_state)
 
 ### analytics_leaders
 Отслеживание двух выборок: лидер прогона FLOW и аномальные объёмы.
@@ -990,8 +990,3 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 Третий фильтр, замер по журналу: откуда в монете деньги.
 
 - данные: fundamental_revenue.json, output/latest.json, output/leaders.json
-
-### klinger_retro
-Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
-
-- берёт: `analytics_klinger`: kvo_series
