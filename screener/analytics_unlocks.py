@@ -53,13 +53,14 @@ from datetime import date, datetime, timezone
 
 from core_time import utc_today
 from pathlib import Path
+import project_paths
 from core_http import log
 
 # Файл лежит рядом с модулем: правится руками, ходит вместе с кодом.
-UNLOCKS_PATH = Path(__file__).resolve().parent / "unlocks.json"
+UNLOCKS_PATH = project_paths.ROOT / "unlocks.json"
 # С-3: состояние «какую ближайшую дату мы уже видели» и история сдвигов.
 # Машинный файл — живёт в output/ рядом с журналом предположений.
-SHIFTS_PATH = Path(__file__).resolve().parent / "output" / "unlocks_seen.json"
+SHIFTS_PATH = project_paths.ROOT / "output" / "unlocks_seen.json"
 
 # Кэш на время процесса с проверкой времени правки. Планировщик крутит
 # прогоны в одном процессе, и закешированное навсегда расписание

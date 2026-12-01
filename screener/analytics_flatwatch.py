@@ -25,13 +25,14 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import project_paths
 
 try:
     from core_config import BASE_DIR
     from core_http import log
     from analytics_squeeze import absorption_for, squeeze_for
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
     def log(msg: str) -> None:
         print(msg)
 

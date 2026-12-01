@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: core 10, render 20, screener 15, корень 113
+- модулей: 158; по папкам: core 10, render 20, screener 55, screener/jobs 1, корень 72
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -16,251 +16,6 @@
 
 - запускают: `run`
 - данные: output/schedule.json
-
-### analytics_action
-Действие вместо вердикта (Р-27). Что делать с монетой сегодня.
-
-- кому нужен: `analytics_stars` (decide)
-
-### analytics_actionlog
-Журнал предположений (Р-28). Что стратегия сказала — и когда.
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `analytics_portfolio` (ACTIONS_LOG); `analytics_stars` (log_actions)
-- данные: actions_log.jsonl
-
-### analytics_bottom
-ПУЗЫРЬ У ДНА (17.09, владелец: ENA — лонг от дна с белыми пузырями на 4ч, «хочется, чтобы такие вещи тоже
-
-- берёт: `core_config` (поздно): BASE_DIR, BOARD_END_MIN_COINS, BOARD_END_SHARE, BOTTOM_APPROACH_PCT, BOTTOM_BUBBLE_FRESH_4H, BOTTOM_BUBBLE_OI_PCT, BOTTOM_BUBBLE_SIGMA, BOTTOM_CHASE_PCT, BOTTOM_END_FRESH_BARS, BOTTOM_KL30_BARS, BOTTOM_KL4H_BARS, BOTTOM_LOOKBACK_D …
-- запускают: `run`
-- данные: near_move.json, pump_leaders.json
-
-### analytics_buzz
-Оценка внимания рынка и детектор вирусного разгона.
-
-- берёт: `core_config`: MEME_TICKER_HINTS, OBV_ACCUMULATION, RVOL_COOL, RVOL_HOT, RVOL_WARM, SECTOR_MAP, VIRAL_SECTOR_KEYWORDS
-- кому нужен: `analytics_candidate` (build_buzz, detect_viral, resolve_sector)
-
-### analytics_calendar
-Календарь событий рынка (Р-7). Частокол, который видно заранее.
-
-- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
-- кому нужен: `analytics_permission` (calendar_state); `analytics_stars` (calendar_state)
-- данные: events.json
-
-### analytics_candidate
-Сборка кандидата: связывает метрики, детекторы, скоринг, вето и стратегию.
-
-- берёт: `analytics_buzz`: build_buzz, detect_viral, resolve_sector; `analytics_metrics`: build_metric_rows, collect_metrics, strip_series; `analytics_scoring`: classify_bucket, score_candidate; `analytics_strategy`: build_strategy; `analytics_veto`: evaluate_veto, is_blocking; `core_binance`: drop_symbol_cache; `core_config`: BUCKET_SCOUT; `core_models`: Candidate; `detectors_dexe`: DexeSignal, detect_dexe; `detectors_flow`: detect_flow; `detectors_squeeze`: detect_squeeze; `detectors_taiko`: TaikoSignal, detect_taiko; `detectors_volume_surge`: detect_volume_surge; `sources_external`: build_fundamental_take_live, get_fundamentals
-- кому нужен: `run` (build_candidate)
-
-### analytics_coinglass
-Чтение среза Coinglass без сети: перекос ликвидаций по монете.
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `analytics_stars` (liq_bias)
-- данные: coinglass_state.json
-
-### analytics_decisions
-Журнал решений (Р-14). Записывать не только монеты, но и себя.
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `analytics_portfolio` (DECISIONS_PATH)
-- данные: decisions.json
-
-### analytics_demand
-Структурный спрос (Р-31). Обратная сторона разлоков.
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `analytics_stars` (for_symbol, phrase)
-- данные: demand.json
-
-### analytics_exit
-Правило выхода (Р-11, уточнённое Р-17). Говорит «пора смотреть».
-
-- берёт: `analytics_pulse`: PULSE_PATH
-- кому нужен: `analytics_stars` (exit_watch)
-
-### analytics_flatwatch
-Мост к пузырь-боту: список монет во флэте у дна.
-
-- берёт: `analytics_flow` (поздно): case_key, case_of; `analytics_squeeze`: absorption_for, squeeze_for; `core_config`: BASE_DIR; `core_http`: log
-- кому нужен: `render_page` (collect_flow_watch)
-- данные: flat_watch.json, flow_watch.json
-
-### analytics_flow
-FLOW · отбор, порядок и ключи семейства для потребителей отчёта.
-
-- берёт: `analytics_metrics`: base_symbol, card_data, fmt_cap; `core_models`: Candidate
-- кому нужен: `analytics_flatwatch` (case_key, case_of); `analytics_stars` (CASE_RU, case_key, case_of, flow_leader, flow_order); `render_dashboard` (case_counts, flow_candidates, flow_leader); `render_flow_report` (CASE_RU, case_key, coin_window, flow_order_windowed); `render_orbit` (CASE_RU, big_volume, case_key, case_of, flow_leader, flow_order)
-
-### analytics_hyperliquid
-Перекос китов Hyperliquid по монете — чтение готового среза.
-
-- берёт: `sources_hyperliquid`: STATE_PATH
-- кому нужен: `analytics_stars` (whale_bias)
-
-### analytics_indicators
-Технические индикаторы. Чистые функции без сетевых вызовов.
-
-- кому нужен: `analytics_intraday` (median, true_ranges, vortex_phase); `analytics_metrics` (atr_pct, bb_width_pct, bb_width_rank, drawdown_from_high, median, obv_slope_pct, pct_change, rvol …); `analytics_momentum` (obv_series); `core_binance` (bb_width_rank); `detectors_squeeze` (rsi_series); `detectors_taiko` (obv_series, rsi_series)
-
-### analytics_intraday
-Интрадей-слой: что происходит с монетой прямо сейчас.
-
-- берёт: `analytics_indicators`: median, true_ranges, vortex_phase; `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME
-- кому нужен: `analytics_metrics` (big_trades, scan)
-
-### analytics_klinger
-Клингер (KVO) по свечам — Г-16, поле знания.
-
-- кому нужен: `analytics_metrics` (klinger_state); `klinger_retro` (kvo_series)
-
-### analytics_leaders
-Отслеживание двух выборок: лидер прогона FLOW и аномальные объёмы.
-
-- берёт: `analytics_manual_fields` (поздно): stats; `core_binance` (поздно): get_first_kline_ms, get_futures_tickers; `core_config`: ANOMALY_PATH, ANOMALY_RATIO_MIN, LEADERS_ARCHIVE_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, MIN_QUOTE_VOLUME_24H, PUMP_DONE_DROP, PUMP_DONE_H, PUMP_JUMP_PCT, PUMP_LEADERS_PATH, PUMP_MIN_AGE_DAYS, PUMP_RETIRE_DROP …; `core_http`: log; `core_models`: Candidate, RunSnapshot; `detectors_flow_config`: CYCLE_COMPLETE_X, CYCLE_TREND_DONE_X, cycle_done; `sources_storage`: ensure_dirs, write_atomic
-- кому нужен: `analytics_metrics` (tracked_symbols); `analytics_portfolio` (LEADERS_PATH, read_store); `analytics_stars` (journal_expectancy, read_store); `binance_fetch` (tracked_symbols); `coinglass_fetch` (tracked_symbols); `liq_links` (tracked_symbols); `render_dashboard` (read_store); `render_orbit` (journal_summary, read_store); `run` (pump_leaders, tracked_symbols, update_leaders); `sources_coinglass` (tracked_symbols)
-
-### analytics_levels
-Поиск структурных уровней: сопротивления, поддержки, границы диапазона.
-
-- кому нужен: `analytics_metrics` (merge_liq, nearby_levels, with_reaction); `analytics_strategy` (build_stop, build_targets, clamp_stop)
-
-### analytics_link
-Связка разлока и открытого интереса (Р-12). Отметка, не вердикт.
-
-- кому нужен: `analytics_stars` (unlock_leverage_link)
-
-### analytics_liqmap
-Модельная карта ликвидаций: кластеры плеча из одних свечей.
-
-- кому нужен: `analytics_metrics` (fuel_to_cap, liq_zones, liq_zones_oi); `analytics_stars` (fuel_to_cap, stop_vs_zones); `btc_pulse` (liq_zones_oi); `liq_log` (fuel_to_cap, liq_zones, liq_zones_oi); `reputation_cq` (liq_zones)
-
-### analytics_listing
-Состояние листинга (Р-32). Что важнее разлока.
-
-- берёт: `core_models` (поздно): VetoReason
-
-### analytics_manual
-Ручная работа: что и когда делать руками (Р-33).
-
-- берёт: `core_time`: utc_today
-- кому нужен: `run` (mark_done, report)
-- данные: decisions.json, events.json, manual_state.json, predictions.json, reservoir.json, unlocks.json
-
-### analytics_manual_fields
-Поля журнала, которые код узнать не может.
-
-- кому нужен: `analytics_leaders` (stats); `analytics_stars` (labels, missing)
-
-### analytics_metrics
-Сбор метрик по монете: сырые числа плюс форматированные значения.
-
-- берёт: `analytics_indicators`: atr_pct, bb_width_pct, bb_width_rank, drawdown_from_high, median, obv_slope_pct, pct_change, rvol, stoch_rsi, volume_ratio, vortex_phase; `analytics_intraday`: big_trades, scan; `analytics_klinger`: klinger_state; `analytics_leaders` (поздно): tracked_symbols; `analytics_levels`: merge_liq, nearby_levels, with_reaction; `analytics_liqmap`: fuel_to_cap, liq_zones, liq_zones_oi; `analytics_unlocks`: for_symbol; `core_binance`: K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate, get_oi_history, get_open_interest, get_spot_ticker, klines_15m …; `core_config` (поздно): ANOMALY_WINDOW, FROZEN_MAX_CHANGE_PCT, FROZEN_TAIL_MIN, FROZEN_TAIL_PCT, LEADERS_PATH, MIN_BAR_FILL, MIN_HISTORY_DAYS, VOL_MEDIAN_WINDOW; `core_models`: Candidate
-- кому нужен: `analytics_candidate` (build_metric_rows, collect_metrics, strip_series); `analytics_flow` (base_symbol, card_data, fmt_cap); `analytics_permission` (weekend_state); `analytics_stars` (LEAD_X1, base_symbol, card_data, fmt_cap, max_vol_ratio, relative_moves, sample_medians); `analytics_veto` (fmt_big); `render_dashboard` (LEAD_X1, LEAD_X2, LEAD_X3, max_vol_ratio); `render_flow_report` (card_data, fmt_cap); `render_orbit` (LEAD_X1, LEAD_X2, LEAD_X3, base_symbol, card_data, fmt_cap, leader_chart, market_breadth …)
-
-### analytics_momentum
-Момента-величины FLOW, общие для карточки, зала, орбиты и отчёта.
-
-- берёт: `analytics_indicators`: obv_series; `analytics_pulse`: for_symbol
-- кому нужен: `analytics_stars` (star_cycle, star_divergence, star_late, star_oi, star_pulse); `detectors_flow` (oi_cycle); `render_flow_report` (oi_state); `render_orbit` (star_cycle, star_divergence, star_late, star_oi, star_pulse)
-
-### analytics_permission
-Разрешение рынка (Р-1, минимальный состав) и индекс альтсезона (Р-19).
-
-- берёт: `analytics_calendar`: calendar_state; `analytics_metrics`: weekend_state; `analytics_pulse`: PULSE_PATH; `analytics_reservoir`: reservoir_state; `core_models`: Candidate
-- кому нужен: `render_orbit` (altseason_share, market_permission)
-
-### analytics_portfolio
-Два подхода к одним монетам: HOLD и трейдинг (Р-29).
-
-- берёт: `analytics_actionlog`: ACTIONS_LOG; `analytics_decisions`: DECISIONS_PATH; `analytics_leaders`: LEADERS_PATH, read_store
-- кому нужен: `analytics_stars` (closed_trade_symbols, open_trade_positions); `render_page` (portfolios)
-
-### analytics_profile
-ПРОФИЛЬ ЛИДЕРА (17.09, владелец: «показывай только такие звёзды, убираем очередь и прочее, снимаем ограничения
-
-- берёт: `core_config` (поздно): BASE_DIR, PROFILE_BOTTOM_DAYS, PROFILE_FUND_MIN, PROFILE_LEAD_PCT, PROFILE_LIQ_RATIO, PROFILE_LOW_WINDOW_D, PROFILE_MAX_DAYS, PROFILE_MAX_LEADERS, PROFILE_MIN_MARKS, PROFILE_RETIRE_DD, PROFILE_RETIRE_OI_RUNS, PROFILE_ROOM_PCT …; `core_tail`: tail_lines; `lab_junctions` (поздно): archive_index
-- кому нужен: `render_intro` (PROFILE_RUN_MIN, stars)
-- данные: pump_leaders.json, queue_log.jsonl
-
-### analytics_pulse
-Пульс: показания монет — рабочее окно неделя + архив 30 дней.
-
-- берёт: `analytics_vortex` (поздно): divergence; `core_models`: Candidate; `sources_storage`: ensure_dirs, write_atomic
-- кому нужен: `analytics_exit` (PULSE_PATH); `analytics_momentum` (for_symbol); `analytics_permission` (PULSE_PATH); `analytics_squeeze` (PULSE_PATH); `analytics_stars` (for_symbol, vortex_state); `run` (record)
-- данные: pulse.json
-
-### analytics_regime
-МЕРЫ РЕЖИМА ПО ПОЛУЧАСОВКАМ (16.09; владелец: «у тебя есть знания физики, математики — можно ли формулами
-
-- берёт: `core_config`: REGIME_BRANCH_BARS, REGIME_CURVE_BARS, REGIME_FLOW_BARS, REGIME_HURST_BARS, REGIME_PE_BARS
-- кому нужен: `junction_log` (REGIME_BRANCH_BARS, REGIME_HURST_BARS, measures); `render_book` (measures)
-
-### analytics_reservoir
-Гейт стейблкоинов (Р-20). Вышел ли капитал из обороны.
-
-- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
-- кому нужен: `analytics_permission` (reservoir_state)
-- данные: reservoir.json
-
-### analytics_rr
-Расчёт соотношения риска к прибыли.
-
-- берёт: `core_config`: MIN_RR_TRADABLE
-- кому нужен: `render_card` (build_rr, fmt_price)
-
-### analytics_scoring
-Скоринг монеты. Каждое слагаемое именовано и сохраняется отдельно,
-
-- берёт: `core_config`: BUCKET_GOOD, BUCKET_SCOUT, BUCKET_STRONG, OBV_STRONG, RVOL_HOT, SURGE_STRONG; `core_models`: ScorePart
-- кому нужен: `analytics_candidate` (classify_bucket, score_candidate)
-
-### analytics_size
-Размер позиции как правило, а не как привычка (Р-15, с Р-4).
-
-- кому нужен: `analytics_stars` (entry_plan, position_size)
-
-### analytics_squeeze
-Пульс-детекторы топлива: заряд, разряд, перегрев, поглощение.
-
-- берёт: `analytics_pulse`: PULSE_PATH
-- кому нужен: `analytics_flatwatch` (absorption_for, squeeze_for); `analytics_stars` (absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for)
-
-### analytics_stars
-Звёзды · данные для карты долгостроя. Один расчёт на два экрана.
-
-- берёт: `analytics_action`: decide; `analytics_actionlog`: log_actions; `analytics_calendar`: calendar_state; `analytics_coinglass`: liq_bias; `analytics_demand`: for_symbol, phrase; `analytics_exit`: exit_watch; `analytics_flow`: CASE_RU, case_key, case_of, flow_leader, flow_order; `analytics_hyperliquid`: whale_bias; `analytics_leaders`: journal_expectancy, read_store; `analytics_link`: unlock_leverage_link; `analytics_liqmap`: fuel_to_cap, stop_vs_zones; `analytics_manual_fields` (поздно): labels, missing; `analytics_metrics`: LEAD_X1, base_symbol, card_data, fmt_cap, max_vol_ratio, relative_moves, sample_medians; `analytics_momentum`: star_cycle, star_divergence, star_late, star_oi, star_pulse; `analytics_portfolio`: closed_trade_symbols, open_trade_positions; `analytics_pulse`: for_symbol, vortex_state; `analytics_size`: entry_plan, position_size; `analytics_squeeze`: absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for; `analytics_unlocks`: unlock_shifts; `core_config`: LEADERS_PATH; `core_models`: Candidate; `reputation_cq` (поздно): live_refresh
-- кому нужен: `render_orbit` (build_stars); `render_page` (build_stars)
-- данные: output/reputation.json, plots_live.json, reputation.json, unlocks.json
-
-### analytics_strategy
-Построение торгового плана: уровни входа, стопа и целей.
-
-- берёт: `analytics_levels`: build_stop, build_targets, clamp_stop; `core_config`: MIN_RR_TRADABLE; `core_models`: Levels, Strategy
-- кому нужен: `analytics_candidate` (build_strategy)
-
-### analytics_unlocks
-Разлоки токенов: ручные данные о том, когда в рынок придёт предложение.
-
-- берёт: `core_http`: log; `core_time`: utc_today
-- кому нужен: `analytics_metrics` (for_symbol); `analytics_stars` (unlock_shifts)
-- данные: unlocks.json, unlocks_seen.json
-
-### analytics_veto
-Вето: причины, по которым монета не идёт в работу.
-
-- берёт: `analytics_metrics`: fmt_big; `core_config`: VETO_BLOCKING_SEVERITY, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD, VETO_MIN_SPOT_RATIO; `core_models`: VetoReason
-- кому нужен: `analytics_candidate` (evaluate_veto, is_blocking)
-
-### analytics_vortex
-Быстрый вихрь на получасовках (11.09).
-
-- берёт: `core_binance` (поздно): K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series; `core_config` (поздно): BASE_DIR, OUTPUT_DIR, VORTEX_DAY_BARS, VORTEX_DIV_EPS, VORTEX_DIV_MIN_GAP, VORTEX_DIV_WINDOW, VORTEX_ENTRY_BARS, VORTEX_ENTRY_GAP, VORTEX_EXTREME_PCT, VORTEX_HEDGE_MIN_BARS, VORTEX_HEDGE_NEAR_HIGH_PCT, VORTEX_HORIZONS …; `sources_storage` (поздно): write_atomic
-- кому нужен: `analytics_pulse` (divergence); `near_move` (compact, read_symbol)
-- данные: market_bg.jsonl
 
 ### archive_intraday
 АРХИВ ВНУТРИДНЕВНЫХ РЯДОВ (16.09, владелец: «давай intraday архивировать, а то квант только дневки
@@ -513,13 +268,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
 
 - берёт: `analytics_klinger`: kvo_series
-
-### lab_junctions
-ЛАБОРАТОРИЯ СТЫКОВ У ЛИДЕРОВ (16.09; владелец: «видно по индикаторам и переход между сессиями как основа и
-
-- берёт: `core_binance` (поздно): get_klines; `core_config`: BASE_DIR, JUNCTION_ANSWER_BARS, JUNCTION_HIT_PCT, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR, JUNCTION_TAIL_H, JUNCTION_VX_BARS, KLINGER_30M_EMA, VORTEX_N; `near_move`: SESS_OPEN
-- кому нужен: `analytics_profile` (archive_index); `junction_log` (BAR, JUNCTION_ANSWER_BARS, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR, JUNCTION_TAIL_H …); `render_book` (BAR, klinger_lines, leverage, opens_around, sess_name, vortex_lines)
-- данные: junction_log.jsonl, near_move.json
 
 ### lab_pick_top
 ЛАБОРАТОРИЯ ВЕРШИН: «подхват без нового максимума» (19.09, случай LSK).
@@ -925,6 +673,244 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 
 ## screener
 
+### analytics_action
+Действие вместо вердикта (Р-27). Что делать с монетой сегодня.
+
+- кому нужен: `analytics_stars` (decide)
+
+### analytics_actionlog
+Журнал предположений (Р-28). Что стратегия сказала — и когда.
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `analytics_portfolio` (ACTIONS_LOG); `analytics_stars` (log_actions)
+- данные: actions_log.jsonl
+
+### analytics_buzz
+Оценка внимания рынка и детектор вирусного разгона.
+
+- берёт: `core_config`: MEME_TICKER_HINTS, OBV_ACCUMULATION, RVOL_COOL, RVOL_HOT, RVOL_WARM, SECTOR_MAP, VIRAL_SECTOR_KEYWORDS
+- кому нужен: `analytics_candidate` (build_buzz, detect_viral, resolve_sector)
+
+### analytics_calendar
+Календарь событий рынка (Р-7). Частокол, который видно заранее.
+
+- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
+- кому нужен: `analytics_permission` (calendar_state); `analytics_stars` (calendar_state)
+- данные: events.json
+
+### analytics_candidate
+Сборка кандидата: связывает метрики, детекторы, скоринг, вето и стратегию.
+
+- берёт: `analytics_buzz`: build_buzz, detect_viral, resolve_sector; `analytics_metrics`: build_metric_rows, collect_metrics, strip_series; `analytics_scoring`: classify_bucket, score_candidate; `analytics_strategy`: build_strategy; `analytics_veto`: evaluate_veto, is_blocking; `core_binance`: drop_symbol_cache; `core_config`: BUCKET_SCOUT; `core_models`: Candidate; `detectors_dexe`: DexeSignal, detect_dexe; `detectors_flow`: detect_flow; `detectors_squeeze`: detect_squeeze; `detectors_taiko`: TaikoSignal, detect_taiko; `detectors_volume_surge`: detect_volume_surge; `sources_external`: build_fundamental_take_live, get_fundamentals
+- кому нужен: `run` (build_candidate)
+
+### analytics_coinglass
+Чтение среза Coinglass без сети: перекос ликвидаций по монете.
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `analytics_stars` (liq_bias)
+- данные: coinglass_state.json
+
+### analytics_decisions
+Журнал решений (Р-14). Записывать не только монеты, но и себя.
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `analytics_portfolio` (DECISIONS_PATH)
+- данные: decisions.json
+
+### analytics_demand
+Структурный спрос (Р-31). Обратная сторона разлоков.
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `analytics_stars` (for_symbol, phrase)
+- данные: demand.json
+
+### analytics_exit
+Правило выхода (Р-11, уточнённое Р-17). Говорит «пора смотреть».
+
+- берёт: `analytics_pulse`: PULSE_PATH
+- кому нужен: `analytics_stars` (exit_watch)
+
+### analytics_flatwatch
+Мост к пузырь-боту: список монет во флэте у дна.
+
+- берёт: `analytics_flow` (поздно): case_key, case_of; `analytics_squeeze`: absorption_for, squeeze_for; `core_config`: BASE_DIR; `core_http`: log
+- кому нужен: `render_page` (collect_flow_watch)
+- данные: flat_watch.json, flow_watch.json
+
+### analytics_flow
+FLOW · отбор, порядок и ключи семейства для потребителей отчёта.
+
+- берёт: `analytics_metrics`: base_symbol, card_data, fmt_cap; `core_models`: Candidate
+- кому нужен: `analytics_flatwatch` (case_key, case_of); `analytics_stars` (CASE_RU, case_key, case_of, flow_leader, flow_order); `render_dashboard` (case_counts, flow_candidates, flow_leader); `render_flow_report` (CASE_RU, case_key, coin_window, flow_order_windowed); `render_orbit` (CASE_RU, big_volume, case_key, case_of, flow_leader, flow_order)
+
+### analytics_hyperliquid
+Перекос китов Hyperliquid по монете — чтение готового среза.
+
+- берёт: `sources_hyperliquid`: STATE_PATH
+- кому нужен: `analytics_stars` (whale_bias)
+
+### analytics_indicators
+Технические индикаторы. Чистые функции без сетевых вызовов.
+
+- кому нужен: `analytics_intraday` (median, true_ranges, vortex_phase); `analytics_metrics` (atr_pct, bb_width_pct, bb_width_rank, drawdown_from_high, median, obv_slope_pct, pct_change, rvol …); `analytics_momentum` (obv_series); `core_binance` (bb_width_rank); `detectors_squeeze` (rsi_series); `detectors_taiko` (obv_series, rsi_series)
+
+### analytics_intraday
+Интрадей-слой: что происходит с монетой прямо сейчас.
+
+- берёт: `analytics_indicators`: median, true_ranges, vortex_phase; `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME
+- кому нужен: `analytics_metrics` (big_trades, scan)
+
+### analytics_klinger
+Клингер (KVO) по свечам — Г-16, поле знания.
+
+- кому нужен: `analytics_metrics` (klinger_state); `klinger_retro` (kvo_series)
+
+### analytics_leaders
+Отслеживание двух выборок: лидер прогона FLOW и аномальные объёмы.
+
+- берёт: `analytics_manual_fields` (поздно): stats; `core_binance` (поздно): get_first_kline_ms, get_futures_tickers; `core_config`: ANOMALY_PATH, ANOMALY_RATIO_MIN, LEADERS_ARCHIVE_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, MIN_QUOTE_VOLUME_24H, PUMP_DONE_DROP, PUMP_DONE_H, PUMP_JUMP_PCT, PUMP_LEADERS_PATH, PUMP_MIN_AGE_DAYS, PUMP_RETIRE_DROP …; `core_http`: log; `core_models`: Candidate, RunSnapshot; `detectors_flow_config`: CYCLE_COMPLETE_X, CYCLE_TREND_DONE_X, cycle_done; `sources_storage`: ensure_dirs, write_atomic
+- кому нужен: `analytics_metrics` (tracked_symbols); `analytics_portfolio` (LEADERS_PATH, read_store); `analytics_stars` (journal_expectancy, read_store); `binance_fetch` (tracked_symbols); `coinglass_fetch` (tracked_symbols); `liq_links` (tracked_symbols); `render_dashboard` (read_store); `render_orbit` (journal_summary, read_store); `run` (pump_leaders, tracked_symbols, update_leaders); `sources_coinglass` (tracked_symbols)
+
+### analytics_levels
+Поиск структурных уровней: сопротивления, поддержки, границы диапазона.
+
+- кому нужен: `analytics_metrics` (merge_liq, nearby_levels, with_reaction); `analytics_strategy` (build_stop, build_targets, clamp_stop)
+
+### analytics_link
+Связка разлока и открытого интереса (Р-12). Отметка, не вердикт.
+
+- кому нужен: `analytics_stars` (unlock_leverage_link)
+
+### analytics_liqmap
+Модельная карта ликвидаций: кластеры плеча из одних свечей.
+
+- кому нужен: `analytics_metrics` (fuel_to_cap, liq_zones, liq_zones_oi); `analytics_stars` (fuel_to_cap, stop_vs_zones); `btc_pulse` (liq_zones_oi); `liq_log` (fuel_to_cap, liq_zones, liq_zones_oi); `reputation_cq` (liq_zones)
+
+### analytics_listing
+Состояние листинга (Р-32). Что важнее разлока.
+
+- берёт: `core_models` (поздно): VetoReason
+
+### analytics_manual
+Ручная работа: что и когда делать руками (Р-33).
+
+- берёт: `core_time`: utc_today
+- кому нужен: `run` (mark_done, report)
+- данные: decisions.json, events.json, manual_state.json, predictions.json, reservoir.json, unlocks.json
+
+### analytics_manual_fields
+Поля журнала, которые код узнать не может.
+
+- кому нужен: `analytics_leaders` (stats); `analytics_stars` (labels, missing)
+
+### analytics_metrics
+Сбор метрик по монете: сырые числа плюс форматированные значения.
+
+- берёт: `analytics_indicators`: atr_pct, bb_width_pct, bb_width_rank, drawdown_from_high, median, obv_slope_pct, pct_change, rvol, stoch_rsi, volume_ratio, vortex_phase; `analytics_intraday`: big_trades, scan; `analytics_klinger`: klinger_state; `analytics_leaders` (поздно): tracked_symbols; `analytics_levels`: merge_liq, nearby_levels, with_reaction; `analytics_liqmap`: fuel_to_cap, liq_zones, liq_zones_oi; `analytics_unlocks`: for_symbol; `core_binance`: K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate, get_oi_history, get_open_interest, get_spot_ticker, klines_15m …; `core_config` (поздно): ANOMALY_WINDOW, FROZEN_MAX_CHANGE_PCT, FROZEN_TAIL_MIN, FROZEN_TAIL_PCT, LEADERS_PATH, MIN_BAR_FILL, MIN_HISTORY_DAYS, VOL_MEDIAN_WINDOW; `core_models`: Candidate
+- кому нужен: `analytics_candidate` (build_metric_rows, collect_metrics, strip_series); `analytics_flow` (base_symbol, card_data, fmt_cap); `analytics_permission` (weekend_state); `analytics_stars` (LEAD_X1, base_symbol, card_data, fmt_cap, max_vol_ratio, relative_moves, sample_medians); `analytics_veto` (fmt_big); `render_dashboard` (LEAD_X1, LEAD_X2, LEAD_X3, max_vol_ratio); `render_flow_report` (card_data, fmt_cap); `render_orbit` (LEAD_X1, LEAD_X2, LEAD_X3, base_symbol, card_data, fmt_cap, leader_chart, market_breadth …)
+
+### analytics_momentum
+Момента-величины FLOW, общие для карточки, зала, орбиты и отчёта.
+
+- берёт: `analytics_indicators`: obv_series; `analytics_pulse`: for_symbol
+- кому нужен: `analytics_stars` (star_cycle, star_divergence, star_late, star_oi, star_pulse); `detectors_flow` (oi_cycle); `render_flow_report` (oi_state); `render_orbit` (star_cycle, star_divergence, star_late, star_oi, star_pulse)
+
+### analytics_permission
+Разрешение рынка (Р-1, минимальный состав) и индекс альтсезона (Р-19).
+
+- берёт: `analytics_calendar`: calendar_state; `analytics_metrics`: weekend_state; `analytics_pulse`: PULSE_PATH; `analytics_reservoir`: reservoir_state; `core_models`: Candidate
+- кому нужен: `render_orbit` (altseason_share, market_permission)
+
+### analytics_portfolio
+Два подхода к одним монетам: HOLD и трейдинг (Р-29).
+
+- берёт: `analytics_actionlog`: ACTIONS_LOG; `analytics_decisions`: DECISIONS_PATH; `analytics_leaders`: LEADERS_PATH, read_store
+- кому нужен: `analytics_stars` (closed_trade_symbols, open_trade_positions); `render_page` (portfolios)
+
+### analytics_profile
+ПРОФИЛЬ ЛИДЕРА (17.09, владелец: «показывай только такие звёзды, убираем очередь и прочее, снимаем ограничения
+
+- берёт: `core_config` (поздно): BASE_DIR, PROFILE_BOTTOM_DAYS, PROFILE_FUND_MIN, PROFILE_LEAD_PCT, PROFILE_LIQ_RATIO, PROFILE_LOW_WINDOW_D, PROFILE_MAX_DAYS, PROFILE_MAX_LEADERS, PROFILE_MIN_MARKS, PROFILE_RETIRE_DD, PROFILE_RETIRE_OI_RUNS, PROFILE_ROOM_PCT …; `core_tail`: tail_lines; `lab_junctions` (поздно): archive_index
+- кому нужен: `render_intro` (PROFILE_RUN_MIN, stars)
+- данные: pump_leaders.json, queue_log.jsonl
+
+### analytics_pulse
+Пульс: показания монет — рабочее окно неделя + архив 30 дней.
+
+- берёт: `analytics_vortex` (поздно): divergence; `core_models`: Candidate; `sources_storage`: ensure_dirs, write_atomic
+- кому нужен: `analytics_exit` (PULSE_PATH); `analytics_momentum` (for_symbol); `analytics_permission` (PULSE_PATH); `analytics_squeeze` (PULSE_PATH); `analytics_stars` (for_symbol, vortex_state); `run` (record)
+- данные: pulse.json
+
+### analytics_regime
+МЕРЫ РЕЖИМА ПО ПОЛУЧАСОВКАМ (16.09; владелец: «у тебя есть знания физики, математики — можно ли формулами
+
+- берёт: `core_config`: REGIME_BRANCH_BARS, REGIME_CURVE_BARS, REGIME_FLOW_BARS, REGIME_HURST_BARS, REGIME_PE_BARS
+- кому нужен: `junction_log` (REGIME_BRANCH_BARS, REGIME_HURST_BARS, measures); `render_book` (measures)
+
+### analytics_reservoir
+Гейт стейблкоинов (Р-20). Вышел ли капитал из обороны.
+
+- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
+- кому нужен: `analytics_permission` (reservoir_state)
+- данные: reservoir.json
+
+### analytics_rr
+Расчёт соотношения риска к прибыли.
+
+- берёт: `core_config`: MIN_RR_TRADABLE
+- кому нужен: `render_card` (build_rr, fmt_price)
+
+### analytics_scoring
+Скоринг монеты. Каждое слагаемое именовано и сохраняется отдельно,
+
+- берёт: `core_config`: BUCKET_GOOD, BUCKET_SCOUT, BUCKET_STRONG, OBV_STRONG, RVOL_HOT, SURGE_STRONG; `core_models`: ScorePart
+- кому нужен: `analytics_candidate` (classify_bucket, score_candidate)
+
+### analytics_size
+Размер позиции как правило, а не как привычка (Р-15, с Р-4).
+
+- кому нужен: `analytics_stars` (entry_plan, position_size)
+
+### analytics_squeeze
+Пульс-детекторы топлива: заряд, разряд, перегрев, поглощение.
+
+- берёт: `analytics_pulse`: PULSE_PATH
+- кому нужен: `analytics_flatwatch` (absorption_for, squeeze_for); `analytics_stars` (absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for)
+
+### analytics_stars
+Звёзды · данные для карты долгостроя. Один расчёт на два экрана.
+
+- берёт: `analytics_action`: decide; `analytics_actionlog`: log_actions; `analytics_calendar`: calendar_state; `analytics_coinglass`: liq_bias; `analytics_demand`: for_symbol, phrase; `analytics_exit`: exit_watch; `analytics_flow`: CASE_RU, case_key, case_of, flow_leader, flow_order; `analytics_hyperliquid`: whale_bias; `analytics_leaders`: journal_expectancy, read_store; `analytics_link`: unlock_leverage_link; `analytics_liqmap`: fuel_to_cap, stop_vs_zones; `analytics_manual_fields` (поздно): labels, missing; `analytics_metrics`: LEAD_X1, base_symbol, card_data, fmt_cap, max_vol_ratio, relative_moves, sample_medians; `analytics_momentum`: star_cycle, star_divergence, star_late, star_oi, star_pulse; `analytics_portfolio`: closed_trade_symbols, open_trade_positions; `analytics_pulse`: for_symbol, vortex_state; `analytics_size`: entry_plan, position_size; `analytics_squeeze`: absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for; `analytics_unlocks`: unlock_shifts; `core_config`: LEADERS_PATH; `core_models`: Candidate; `reputation_cq` (поздно): live_refresh
+- кому нужен: `render_orbit` (build_stars); `render_page` (build_stars)
+- данные: output/reputation.json, plots_live.json, reputation.json, unlocks.json
+
+### analytics_strategy
+Построение торгового плана: уровни входа, стопа и целей.
+
+- берёт: `analytics_levels`: build_stop, build_targets, clamp_stop; `core_config`: MIN_RR_TRADABLE; `core_models`: Levels, Strategy
+- кому нужен: `analytics_candidate` (build_strategy)
+
+### analytics_unlocks
+Разлоки токенов: ручные данные о том, когда в рынок придёт предложение.
+
+- берёт: `core_http`: log; `core_time`: utc_today
+- кому нужен: `analytics_metrics` (for_symbol); `analytics_stars` (unlock_shifts)
+- данные: unlocks.json, unlocks_seen.json
+
+### analytics_veto
+Вето: причины, по которым монета не идёт в работу.
+
+- берёт: `analytics_metrics`: fmt_big; `core_config`: VETO_BLOCKING_SEVERITY, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD, VETO_MIN_SPOT_RATIO; `core_models`: VetoReason
+- кому нужен: `analytics_candidate` (evaluate_veto, is_blocking)
+
+### analytics_vortex
+Быстрый вихрь на получасовках (11.09).
+
+- берёт: `core_binance` (поздно): K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series; `core_config` (поздно): BASE_DIR, OUTPUT_DIR, VORTEX_DAY_BARS, VORTEX_DIV_EPS, VORTEX_DIV_MIN_GAP, VORTEX_DIV_WINDOW, VORTEX_ENTRY_BARS, VORTEX_ENTRY_GAP, VORTEX_EXTREME_PCT, VORTEX_HEDGE_MIN_BARS, VORTEX_HEDGE_NEAR_HIGH_PCT, VORTEX_HORIZONS …; `sources_storage` (поздно): write_atomic
+- кому нужен: `analytics_pulse` (divergence); `near_move` (compact, read_symbol)
+- данные: market_bg.jsonl
+
 ### detectors_dexe
 DEXE Post-Pump Detector.
 
@@ -1013,3 +999,19 @@ Volume Surge Detector — 1D.
 
 - берёт: `core_binance`: K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series
 - кому нужен: `analytics_candidate` (detect_volume_surge)
+
+### lab_junctions
+ЛАБОРАТОРИЯ СТЫКОВ У ЛИДЕРОВ (16.09; владелец: «видно по индикаторам и переход между сессиями как основа и
+
+- берёт: `core_binance` (поздно): get_klines; `core_config`: BASE_DIR, JUNCTION_ANSWER_BARS, JUNCTION_HIT_PCT, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR, JUNCTION_TAIL_H, JUNCTION_VX_BARS, KLINGER_30M_EMA, VORTEX_N; `near_move`: SESS_OPEN
+- кому нужен: `analytics_profile` (archive_index); `junction_log` (BAR, JUNCTION_ANSWER_BARS, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR, JUNCTION_TAIL_H …); `render_book` (BAR, klinger_lines, leverage, opens_around, sess_name, vortex_lines)
+- данные: junction_log.jsonl, near_move.json
+
+## screener/jobs
+
+### analytics_bottom
+ПУЗЫРЬ У ДНА (17.09, владелец: ENA — лонг от дна с белыми пузырями на 4ч, «хочется, чтобы такие вещи тоже
+
+- берёт: `core_config` (поздно): BASE_DIR, BOARD_END_MIN_COINS, BOARD_END_SHARE, BOTTOM_APPROACH_PCT, BOTTOM_BUBBLE_FRESH_4H, BOTTOM_BUBBLE_OI_PCT, BOTTOM_BUBBLE_SIGMA, BOTTOM_CHASE_PCT, BOTTOM_END_FRESH_BARS, BOTTOM_KL30_BARS, BOTTOM_KL4H_BARS, BOTTOM_LOOKBACK_D …
+- запускают: `run`
+- данные: near_move.json, pump_leaders.json

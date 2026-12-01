@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import project_paths
 
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 
 STATE_PATH = BASE_DIR / "output" / "coinglass_state.json"
 

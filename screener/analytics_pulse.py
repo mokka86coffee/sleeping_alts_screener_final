@@ -50,12 +50,13 @@ import gzip
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import project_paths
 
 from core_models import Candidate
 from sources_storage import ensure_dirs, write_atomic
 
 # Файл лежит рядом с модулем и ходит вместе с кодом.
-PULSE_PATH = Path(__file__).resolve().parent / "pulse.json"
+PULSE_PATH = project_paths.ROOT / "pulse.json"
 
 # Глубина рабочего окна. Неделя ([stated] 24.08: «окно с 48ч до
 # недели, дальше в архив») — при часовом прогоне ~168 снимков:
@@ -78,7 +79,7 @@ MAX_POINTS = 200
 # гит меня выкинет»). Честная оговорка: история git помнит и
 # удалённые блобы, репозиторий прирастает ~5–10 МБ в месяц навсегда;
 # если станет тесно — архив переезжает в output/ одной строкой пути.
-ARCHIVE_DIR = Path(__file__).resolve().parent / "pulse_archive"
+ARCHIVE_DIR = project_paths.ROOT / "pulse_archive"
 ARCHIVE_DAYS = 30
 
 _CACHE: dict = {"mtime": None, "data": {}}
