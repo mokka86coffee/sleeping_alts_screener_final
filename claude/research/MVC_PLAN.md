@@ -1,0 +1,60 @@
+# Вынос логики из render в analytics (MVC) — план, 01.12
+
+Правило владельца: модель — данные Binance (screener/sources, cq_v2, output/*.json); контроллер — analytics (screener/*, core/);
+вид — render/* (шаблоны, CSS, SVG, сериализация готового payload). Render не импортирует логику из других render; никто не
+импортирует логику из render. Общий вид (render_theme: esc, цвета, tv_url, tone_for_score) — допустим.
+«Ничего потерять нельзя»: шаги 1–14 НЕ меняют ни одного байта данных на страницах и в output/. Шаг за шагом.
+
+Порядок каждого шага: executor → page-tester (стенд, побайтно + скриншоты) → mvc-reviewer (дифф против этого плана) →
+живой прогон (страницы обновились, бот прошёл цикл). Главная карточка — coin.html (render_coin), её трогаем особенно аккуратно.
+
+## Стенд сверки (шаг 1)
+`claude/research/render_golden.py`: собирает ВСЕ страницы в одном процессе из замороженного входа и сравнивает с эталоном.
+- вход: pickle `(candidates, snapshot)` — выгрузка в run.py перед build_pages под переменной окружения (без неё поведение то же)
+  + копия нужных файлов output/ и cq_v2/ в scratch-папку;
+- `random.seed(0)`; сеть подменена записанными ответами (get_btc_context, get_btc_dominance; get_klines — падает → берётся архив);
+  `say` — no-op; все записи (write_text, open на запись, write_atomic) уводятся в scratch и тоже сравниваются;
+- HTML вне JSON-блоков — побайтно; JSON-блоки (ob-data, obpData, obfData, coinData, introData) — как объекты, с маской полей
+  времени (ts, at, sources.*, verdict_log.at);
+- скриншоты headless Chrome каждой страницы → claude/research/page_baseline/.
+
+## Шаги без изменения результата
+1. Стенд + эталон (см. выше).
+2. Мёртвое: импорты render_orbit.py:26–28, :44; тела после return render_intro.py:245–275, :315–335; LEAD_HOT_X/LEAD_MAX
+   (render_dashboard.py:762/765, после grep). Старая ветка collect_items/paper_first3 — только после «да» владельца.
+3. Общий вид в render_theme: tv_url (render_card), tone_for_score (render_svg), render_caption (render_blocks), _tick (render_common).
+4. source_stamps + _parse_ts (render_coin:261) → screener/analytics_coin.py; render_scheme:123 и render_coin берут оттуда.
+5. render_common: _num/_get/_pick и подписи RR_MIN/SURGE_NOTE/IMP_NOTE → screener/analytics_slices.py; FLOW_NODES → render_dashboard;
+   CASE_STRAT → CASE_STAGE (analytics_flow) + цвета (render_theme); market["strat"] — тот же словарь (порядок ключей!).
+6. build_slices, _actionable, _tradable (render_dashboard:46–282) → analytics_slices; HOURLY_RVOL=3.0 одной константой.
+7. analytics_leaders.ranked_leaders() — одно ранжирование leaders.json/anomaly_volume.json; random.shuffle пока оставить.
+8. orbit_market, _orbit_dormant, _round_dom, числа _orbit_nodes (render_orbit) → screener/analytics_market.py (сеть — туда же).
+9. screener/analytics_screens.build_view_data(candidates, snapshot, persist) ← тело render_page.build_pages:157–204 и _attach_coinglass;
+   порядок «рынок → звёзды → портфели → Coinglass → flatwatch» тот же; run зовёт контроллер, потом build_pages(data);
+   render_report по-прежнему False при сбое.
+10. render_coin: _fast_events (как есть, с get_klines), _journal, _history, _book, _bubble_oi, _pulse_series, _liq_history,
+    стыки (lab_pick_top), фонды, запись verdict_log/verdicts → analytics_coin; render_coin получает готовый payload.
+11. render_scheme/render_podium: чтение REGIME_GATE.md, whales/schedule/btc_pulse/oi_types/near_move, скан output/flow → контроллер.
+12. render_intro: функции данных, keep_first, «доска давит» → screener/analytics_intro.py; запись stars.json → bot/stars_new.write_stars();
+    WEEK_GROUP → константа (бот перестаёт читать sys.modules["render_intro"]).
+13. render_accuracy: build_data, _part1..3, _bg_at, SESSIONS → screener/analytics_accuracy.py.
+14. render_book: цикл с fast_state → bot/fast_bx.py (_bx_book, _bx_real, _goal); book_data и счёт → контроллер. Высокий риск:
+    book.html из «нельзя сломать», после шага bot_test.sh.
+
+## Меняют результат — только по «да» владельца, по одному
+15. random.shuffle лидеров → детерминированный порядок (_shuffle_key).
+16. Одна доминация BTC на страницу (сейчас два запроса: render_dashboard:372 и render_orbit:338).
+17. JS → Python: tradeGroupOf (4 копии: podium:1761, coin:3113, scheme:1103, brief:867); подмена вердикта в JS render_coin:2466–2479
+    (verdict_log пишет вердикт ДО подмены — журнал и экран расходятся); «деньги» render_coin:1560; recoveredPct/TIER_MOVE_PCT podium;
+    stageOf/GROW/MOVING scheme+brief; FUEL_SANE cardscene; moveState coin; rate orbit; сессии в JS.
+18. Объединение копий (меняет числа): сессии (9 копий) → core_time; «первые/3 подряд» (7 определений) → screener/analytics_queue.py;
+    пузыри/вортекс/клингер (4–5 реализаций) → одна функция; подписи порогов ≠ сами пороги (RR_MIN "2" vs 1.8; SURGE "≥4×" vs 3.0;
+    IMP "≥2.2×" vs 3.0); лидер FLOW в analytics_leaders:1084 мимо analytics_flow.flow_leader; render_flow_report._background мимо flow_config.
+19. Не трогать без владельца: BOT_TZ UTC+3 в render_book:113; режим рынка только на сводке; чтение всего queue_log (1.3 ГБ) в render_accuracy.
+
+## Найдено (для владельца)
+- Цепочка «FLOW → лидеры → очередь» в коде порвана: near_move не берёт FLOW и leaders.json; очередь живёт на лидерах по пампу
+  (pump_leaders.json) и на cq_v2/<монета>.json, которые не обновляются с 16.11.
+- render сам ходит в сеть (render_orbit, render_dashboard, render_coin) и пишет файлы, которые читает бот и Телеграм
+  (stars.json — render_intro; verdicts — render_coin).
+- dashboard.html на каждой сборке разный: random.shuffle без затравки, а функция детерминированного порядка не вызывается.
