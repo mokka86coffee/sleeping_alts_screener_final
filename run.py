@@ -968,6 +968,14 @@ def run_once(args: argparse.Namespace) -> int:
     started = time.monotonic()
     ISSUES.clear()
 
+    # КЭШ СВЕЧЕЙ — НА ПРОГОН (01.12): в --loop процесс живёт сутками, и KLINES_CACHE без очистки отдавал
+    # свечи первого прогона (у BTC последний бар отставал, в cq_v2/intraday/btc.jsonl пропадал fut_bar).
+    # Очистка под замком RunCache; нить прошлого прогона, если ещё идёт, просто перезапросит свои свечи.
+    from core_binance import KLINES_CACHE
+    klines_cache_size_before = KLINES_CACHE.size()
+    KLINES_CACHE.clear()
+    log(f"→ Кэш свечей очищен: было {klines_cache_size_before} записей")
+
     # КОРОТКИЙ КРУГ (01.09). Полный обход идёт шесть с половиной минут
     # и упирается в тариф Coinglass — восемьдесят запросов в минуту.
     # Учетверять его нельзя и незачем: между часовыми прогонами
