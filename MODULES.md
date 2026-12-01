@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: bot 13, core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 19
+- модулей: 158; по папкам: bot 13, core 11, render 24, screener 56, screener/jobs 21, screener/sources 16, tools 8, корень 9
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, sources_coinglass, spike_report
 
 ## корень
@@ -18,24 +18,6 @@
 - кому нужен: `fast_state` (cfg, request); `fast_tier` (on_events)
 - запускает: `core_config`, `fast_tier`
 - данные: bingx_config.json, bingx_orders.jsonl, bingx_state.json, paper_fast3.json, paper_queue.json, paper_wake.json
-
-### bubbles_now
-У кого сейчас есть пузыри рыночных заявок (бары за сутки с оборотом выше среднего на 2σ).
-
-- берёт: `core_config`: BASE_DIR
-- данные: coinglass_fetch.json
-
-### check_journal
-СЧИТАЛКА ЖУРНАЛА ОЧЕРЕДИ (15.09; правило владельца 11.09: журнал заходов смотреть ВКУПЕ С ФОНОМ, фон первым —
-
-- берёт: `core_config`: BASE_DIR
-- данные: paper_crowd.jsonl, paper_crowd_backfill.jsonl, paper_end.jsonl, paper_end_backfill.jsonl, paper_fast.jsonl, queue_log.jsonl, verdict_log.jsonl
-
-### coin_check
-ПРОВЕРКА ПО МОНЕТАМ: ЧТО ГДЕ РАБОТАЕТ (30.09, владелец: «проверь, что и где работает, а что нет по монетам»).
-
-- берёт: `fast_tier`: _liq_hourly
-- данные: _15.json, coin_check.md, spike_log.jsonl, trades.json
 
 ### core_config
 Единая точка конфигурации проекта.
@@ -67,37 +49,6 @@
 - запускают: `bingx_trader`, `run`, `watchdog`
 - данные: board_now.json, btc_clock.json, btc_fall.json, fast_entry_times.json, fast_pause.json, fast_state.json, fund7_cache.json, leaders.json, london_count.json, own_mm.json, paper_fast3.json, paper_fast3.jsonl, paper_queue.json, paper_queue.jsonl, paper_wake.json …
 
-### fill_unlocks
-Заполнение постоянных полей unlocks.json по журналу лидеров.
-
-- данные: output/leaders.json, unlocks.json
-
-### forecast_diff
-Что изменилось в прогнозах за ПОСЛЕДНИЙ прогон (03.09, просьба владельца:
-
-- кому нужен: `run` (write); `send_brief_email` (changes, text)
-- данные: output/forecast_changes.json, output/forecasts.jsonl
-
-### fundamental_revenue
-Третий фильтр, замер по журналу: откуда в монете деньги.
-
-- данные: fundamental_revenue.json, output/latest.json, output/leaders.json
-
-### klinger_retro
-Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
-
-- берёт: `analytics_klinger`: kvo_series
-
-### lab_tops
-ВЕРШИНЫ ХОДОВ — ЕСТЬ ЛИ ПРИЗНАК В МОМЕНТ ВЕРШИНЫ (25.09, владелец после ARK 14.09 и PLAY 25.09: «меряй»).
-
-- берёт: `core_config` (поздно): BASE_DIR, BINANCE_FAPI, PUMP_JUMP_PCT; `core_http` (поздно): get_json
-
-### liq_links
-Ссылки на карты ликвидаций Coinglass по монетам журнала.
-
-- берёт: `analytics_leaders` (поздно): tracked_symbols
-
 ### liq_stream
 ЖИВОЙ ПОТОК ЛИКВИДАЦИЙ (26.09, владелец: «да, подключай поток ликвидаций Binance»).
 
@@ -112,13 +63,6 @@
 - запускает: `alts_schedule`, `analytics_bottom`, `archive_intraday`, `backfill_binance`, `backfill_gaps`, `backfill_intraday`, `btc_pulse`, `depth_fetch`, `depth_tick`, `entries_score`, `fast_tier`, `intraday_archive`, `junction_log`, `lab_scan`, `liq_log`, `liq_stream`, `market_bg`, `near_move`, `oi_types`, `render_journal`
 - запускают: `watchdog`
 - данные: _published.json, accuracy.html, alerts_sent.json, archive_state.json, book.json, coinglass_fetch.json, depth.json, fast_pause.json, fast_state.json, flow.html, galaxy_state.json, gaps.jsonl, index.html, intro.html, journal.html …
-
-### send_brief_email
-Письмо-рапорт прогона: бриф и группы зала на почту.
-
-- берёт: `core_config`: BASE_DIR, REPORT_PATH; `core_http`: log; `forecast_diff` (поздно): changes, text
-- кому нужен: `run` (send_after_run)
-- данные: brief.html, email_config.json, forecasts.jsonl, index.html, near_move.json, reputation.json
 
 ### spike_collector
 СБОРЩИК ВСПЛЕСКОВ ОБЪЁМА (29.09, владелец: «у нас очень мало сделок для анализа, сделай такого же бота, который будет собирать всплески объёма
@@ -266,6 +210,13 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 ВРЕМЯ ПРОЕКТА — ТОЛЬКО UTC (16.09, владелец: «никакой привязки ко времени машины и к константам: время
 
 - кому нужен: `analytics_calendar` (utc_today); `analytics_manual` (utc_today); `analytics_reservoir` (utc_today); `analytics_unlocks` (utc_today); `cg_shot` (msg_hm); `depth_tick` (msg_hm); `forecast_log` (utc_hm, utc_today, utc_today_iso); `render_coin` (row_dt, row_ts); `render_intro` (row_dt); `render_journal` (row_dt); `reservoir_fetch` (utc_today); `send_brief_telegram` (msg_now)
+
+### send_brief_email
+Письмо-рапорт прогона: бриф и группы зала на почту.
+
+- берёт: `core_config`: BASE_DIR, REPORT_PATH; `core_http`: log; `forecast_diff` (поздно): changes, text
+- кому нужен: `run` (send_after_run)
+- данные: brief.html, email_config.json, forecasts.jsonl, index.html, near_move.json, reputation.json
 
 ### send_brief_telegram
 Сводка прогона в Телеграм — брат send_brief_email, доставка другая.
@@ -756,6 +707,12 @@ Volume Surge Detector — 1D.
 - берёт: `core_binance`: K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series
 - кому нужен: `analytics_candidate` (detect_volume_surge)
 
+### forecast_diff
+Что изменилось в прогнозах за ПОСЛЕДНИЙ прогон (03.09, просьба владельца:
+
+- кому нужен: `run` (write); `send_brief_email` (changes, text)
+- данные: output/forecast_changes.json, output/forecasts.jsonl
+
 ### lab_junctions
 ЛАБОРАТОРИЯ СТЫКОВ У ЛИДЕРОВ (16.09; владелец: «видно по индикаторам и переход между сессиями как основа и
 
@@ -1020,3 +977,48 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 - берёт: `config`: load
 - кому нужен: `run` (collect)
 - данные: reputation.json, whales.json
+
+## tools
+
+### bubbles_now
+У кого сейчас есть пузыри рыночных заявок (бары за сутки с оборотом выше среднего на 2σ).
+
+- берёт: `core_config`: BASE_DIR
+- данные: coinglass_fetch.json
+
+### check_journal
+СЧИТАЛКА ЖУРНАЛА ОЧЕРЕДИ (15.09; правило владельца 11.09: журнал заходов смотреть ВКУПЕ С ФОНОМ, фон первым —
+
+- берёт: `core_config`: BASE_DIR
+- данные: paper_crowd.jsonl, paper_crowd_backfill.jsonl, paper_end.jsonl, paper_end_backfill.jsonl, paper_fast.jsonl, queue_log.jsonl, verdict_log.jsonl
+
+### coin_check
+ПРОВЕРКА ПО МОНЕТАМ: ЧТО ГДЕ РАБОТАЕТ (30.09, владелец: «проверь, что и где работает, а что нет по монетам»).
+
+- берёт: `fast_tier`: _liq_hourly
+- данные: _15.json, coin_check.md, spike_log.jsonl, trades.json
+
+### fill_unlocks
+Заполнение постоянных полей unlocks.json по журналу лидеров.
+
+- данные: output/leaders.json, unlocks.json
+
+### fundamental_revenue
+Третий фильтр, замер по журналу: откуда в монете деньги.
+
+- данные: fundamental_revenue.json, output/latest.json, output/leaders.json
+
+### klinger_retro
+Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
+
+- берёт: `analytics_klinger`: kvo_series
+
+### lab_tops
+ВЕРШИНЫ ХОДОВ — ЕСТЬ ЛИ ПРИЗНАК В МОМЕНТ ВЕРШИНЫ (25.09, владелец после ARK 14.09 и PLAY 25.09: «меряй»).
+
+- берёт: `core_config` (поздно): BASE_DIR, BINANCE_FAPI, PUMP_JUMP_PCT; `core_http` (поздно): get_json
+
+### liq_links
+Ссылки на карты ликвидаций Coinglass по монетам журнала.
+
+- берёт: `analytics_leaders` (поздно): tracked_symbols

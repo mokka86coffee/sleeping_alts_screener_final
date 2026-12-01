@@ -16,8 +16,8 @@
 DROP_PCT и больше» (по максимуму). Горизонт и DROP_PCT — мои числа для лаборатории, не правила.
 Признак делится на трети по распределению самих баров «в ходу» — границы из данных, не мои.
 
-    .venv/bin/python lab_tops.py --fetch     # скачать 30 суток по монетам cq_v2/intraday в cq_v2/hist/tops/
-    .venv/bin/python lab_tops.py             # посчитать
+    .venv/bin/python tools/lab_tops.py --fetch     # скачать 30 суток по монетам cq_v2/intraday в cq_v2/hist/tops/
+    .venv/bin/python tools/lab_tops.py             # посчитать
 """
 from __future__ import annotations
 
@@ -27,12 +27,13 @@ import statistics as st
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+
+import project_paths
 
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 sys.path.insert(0, str(BASE_DIR))
 try:
     from core_config import PUMP_JUMP_PCT

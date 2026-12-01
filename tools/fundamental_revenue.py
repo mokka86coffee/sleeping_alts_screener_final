@@ -1,8 +1,8 @@
 """Третий фильтр, замер по журналу: откуда в монете деньги.
 
 Запуск из каталога проекта (нужна сеть):
-    python fundamental_revenue.py
-    python fundamental_revenue.py --leaders output/leaders.json --latest output/latest.json
+    .venv/bin/python tools/fundamental_revenue.py
+    .venv/bin/python tools/fundamental_revenue.py --leaders output/leaders.json --latest output/latest.json
 
 Что делает. Берёт монеты журнала лидеров, сопоставляет их с базой
 протоколов DeFiLlama по тикеру и спрашивает выручку за 24ч/7д/30д

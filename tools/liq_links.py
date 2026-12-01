@@ -11,9 +11,9 @@
 спящей монеты не «нет данных», а подтверждение фигуры: плечо ушло
 со сломом, наш портрет пустого плеча перед пампом.
 
-    python liq_links.py            # список по журналу
-    python liq_links.py --md       # markdown (в письмо/телеграм)
-    python liq_links.py PROM BLESS # руками по тикерам
+    .venv/bin/python tools/liq_links.py            # список по журналу
+    .venv/bin/python tools/liq_links.py --md       # markdown (в письмо/телеграм)
+    .venv/bin/python tools/liq_links.py PROM BLESS # руками по тикерам
 """
 
 from __future__ import annotations

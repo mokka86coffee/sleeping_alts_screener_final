@@ -16,7 +16,7 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 | `analytics_metrics` | метрики монеты: сырые числа и подписи | analytics_candidate, analytics_veto, analytics_flow, страницы | — |
 | `analytics_indicators` | технические индикаторы, чистые функции | analytics_metrics, analytics_intraday, analytics_momentum, core_binance, detectors_squeeze, detectors_taiko | — |
 | `analytics_intraday` | что с монетой прямо сейчас (внутри дня) | analytics_metrics | — |
-| `analytics_klinger` | Клингер (KVO) по свечам | analytics_metrics, klinger_retro | — |
+| `analytics_klinger` | Клингер (KVO) по свечам | analytics_metrics, tools/klinger_retro | — |
 | `analytics_levels` | уровни: сопротивления, поддержки, границы диапазона | analytics_metrics, analytics_strategy | — |
 | `analytics_liqmap` | модельная карта ликвидаций по свечам | analytics_metrics, liq_log, btc_pulse, reputation_cq | — |
 | `analytics_momentum` | момент-величины FLOW | detectors_flow, analytics_stars, render_orbit, render_flow_report | — |
@@ -31,6 +31,7 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 | `analytics_vortex` | быстрый вихрь на получасовках | analytics_pulse, near_move | — |
 | `analytics_profile` | профиль лидера для звёзд | render_intro | — |
 | `analytics_regime` | меры режима по получасовкам | render_book, junction_log | — |
+| `forecast_diff` | что изменилось в прогнозах за последний прогон: появился / сменился / осечка / снят | run | output/forecast_changes.json |
 | `lab_junctions` | стыки сессий у лидеров | render_book, analytics_profile, junction_log | — |
 | `detectors_dexe`, `detectors_taiko`, `detectors_squeeze`, `detectors_volume_surge` | отдельные детекторы | analytics_candidate | — |
 | `detectors_flow` + `detectors_flow_*` | семейство FLOW: диспетчер, ядро, контракт, пороги и подкейсы (churn, dormant, fuel, hidden, leverage, spring, taker) | analytics_candidate (через detectors_flow) | — |

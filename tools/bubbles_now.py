@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """У кого сейчас есть пузыри рыночных заявок (бары за сутки с оборотом выше среднего на 2σ).
 Читает output/coinglass_fetch.json — тот же ряд, что идёт на плиту журнала.
-    python3 bubbles_now.py
+    .venv/bin/python tools/bubbles_now.py
 """
 import json, statistics, time
-from pathlib import Path
+import project_paths
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 d = json.loads((BASE_DIR / "output" / "coinglass_fetch.json").read_text(encoding="utf-8"))
 out = []
 for sym, c in (d.get("coins") or {}).items():

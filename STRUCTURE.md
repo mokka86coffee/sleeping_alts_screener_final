@@ -10,6 +10,7 @@
   2. модули разнесены по папкам core/, screener/, screener/jobs/, screener/sources/, bot/, render/;
   3. run.py, cq_scheduler, fast_tier запускают тела по путям в папках; project_paths.pth в .venv;
   4. прокладки в корне убраны, `project_paths.shim` удалён; в шапках перенесённых файлов — команды `.venv/bin/python <папка>/x.py`.
+  5. последние модули из корня разложены: ручные инструменты — в tools/ (в DIRS), send_brief_email — в core/, forecast_diff — в screener/.
 - Не начато: дубли, лишние зависимости и связи; удаление старых страниц и модулей (список ниже) — отдельной задачей.
 - **Push в run.py выключен** (run.py:872–875, закомментировано), коммиты остаются локальными. Вернуть: раскомментировать
   блок и перезапустить run.py.
@@ -66,17 +67,16 @@
 
 `bot/bingx` остаётся в DIRS, хотя папки нет (пустая, удалена 01.12): несуществующий путь site и проверки пропускают.
 
-**Ещё не разобраны — 10 ручных инструментов в корне:** bubbles_now, check_journal, coin_check, fill_unlocks,
-fundamental_revenue, klinger_retro, lab_tops, liq_links — никто не зовёт; forecast_diff и send_brief_email — их
-импортирует run.py (почта не работала никогда — на удаление потом).
+Итого .py в корне — только эти: run, fast_tier, fast_server, fast_px, liq_stream, watchdog, spike_collector,
+bingx_trader, core_config, project_paths. Ручные инструменты — в tools/, модули run.py — в core/ и screener/.
 
 Данные в корне: страницы *.html, ручные JSON (unlocks.json, events.json, watch.json, reservoir.json …), заметки *.md.
 
 ## Дерево папок
 
 ```
-core/               общее: сеть, Binance API, модели, UTC, замки, хранение снимков, Телеграм
-screener/           анализ монет внутри прогона: analytics_*, detectors_*, lab_junctions
+core/               общее: сеть, Binance API, модели, UTC, замки, хранение снимков, Телеграм, почта
+screener/           анализ монет внутри прогона: analytics_*, detectors_*, lab_junctions, forecast_diff
 screener/jobs/      шаги прогона отдельным процессом: near_move, market_bg, intraday_archive, depth_* …
 screener/sources/   сбор данных из сети: binance_fetch, binance_crowd, cryptoquant_fetch, *_coinglass (выключены)
 bot/                быстрый бот без цикла: книги, фон, пузыри, fast_state, разборы, own_mm, cg_shot
@@ -86,6 +86,7 @@ config/             ключи и настройки (вне git): config.json, 
 output/             всё, что пишут боты: журналы, состояния, логи *.log, runs/, flow/*.svg
 cq_v2/              архив рынка: intraday/*.jsonl (главный вход бота), liq/, archive/ (gz), дневки CryptoQuant
 hourly/, cache/     часовые свечи Binance и кэш ответов
+tools/              ручные инструменты: никто не импортирует и не запускает (bubbles_now, check_journal, lab_tops …)
 claude/research/    проверки (layout_check, test_*, bot_test.sh, replay_*), mm_flush, исследования и их данные
 archive/            неиспользуемое: старый код, черновики дизайнов, исследования без ссылок
 ```

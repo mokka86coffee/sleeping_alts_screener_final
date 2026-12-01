@@ -33,11 +33,13 @@ from email.mime.text import MIMEText
 from email.utils import formatdate
 from pathlib import Path
 
+import project_paths
+
 try:
     from core_config import BASE_DIR, REPORT_PATH
     from core_http import log
 except ImportError:                      # запуск вне окружения проекта
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
     REPORT_PATH = BASE_DIR / "index.html"
     def log(msg: str) -> None:
         print(msg)

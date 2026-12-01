@@ -15,6 +15,7 @@
 | `candle_gate` | граница получасовой свечи и ожидание её закрытия у Binance | run, binance_fetch, coinglass_fetch, btc_pulse, intraday_archive, liq_log, oi_types | — |
 | `config` | ключи из config/config.json, config/cryptoquant_config.json | run, coinglass_fetch, cryptoquant_fetch, cq_scheduler, whales_coinglass | — |
 | `sources_storage` | снимки прогонов: история и последний срез, атомарная запись | run, liq_stream, analytics_leaders, analytics_pulse, analytics_vortex, depth_tick, render_intro | output/latest.json, output/runs/ |
+| `send_brief_email` | письмо-рапорт прогона на почту (почта не работала никогда — на удаление потом) | run (send_after_run) | — ; настройка — output/email_config.json |
 | `send_brief_telegram` | сводка прогона и сообщения в Телеграм (общая отправка) | run, fast_state, fast_review, cg_shot, depth_tick | tg_soon.json, config/telegram_subscribers.json; ключи — config/telegram_config.json |
 
 Телеграм остаётся (send_brief_telegram, bot/cg_shot, отправки из fast_state, fast_review, run). Сейчас ничего не
@@ -23,8 +24,9 @@
 
 ## Запуск
 
-Сами по себе не запускаются, кроме проверки Телеграма:
+Сами по себе не запускаются, кроме проверки Телеграма и почты:
 
 ```
 .venv/bin/python core/send_brief_telegram.py --dry     # печать без отправки
+.venv/bin/python core/send_brief_email.py --dry        # печать письма без отправки
 ```

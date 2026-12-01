@@ -1,8 +1,8 @@
 """Заполнение постоянных полей unlocks.json по журналу лидеров.
 
 Запуск (нужна сеть):
-    python fill_unlocks.py                 # покажет и запишет
-    python fill_unlocks.py --dry           # только показать
+    .venv/bin/python tools/fill_unlocks.py                 # покажет и запишет
+    .venv/bin/python tools/fill_unlocks.py --dry           # только показать
 
 Что заполняет и почему именно это. В unlocks.json две породы данных:
 ПОСТОЯННЫЕ величины монеты (доля обращения, отношение FDV к

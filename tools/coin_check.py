@@ -7,12 +7,12 @@
   hist90     — есть ≥ 30 дн дневной истории (иначе ×90, % от максимума не считаются);
   oi, fund, crowd — интерес, фандинг, толпа по счетам в момент всплеска (из журнала);
   bubble     — считается ли пузырь (дельта бара)
-    .venv/bin/python coin_check.py     → output/coin_check.md"""
+    .venv/bin/python tools/coin_check.py     → output/coin_check.md"""
 import json, sys
-from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
-ROOT = Path(__file__).resolve().parent; L = timezone(timedelta(hours=3))
+import project_paths
+ROOT = project_paths.ROOT; L = timezone(timedelta(hours=3))
 sys.path.insert(0, str(ROOT))
 def cl(v): return v if isinstance(v, (int, float)) and v == v else None
 # 1) монеты

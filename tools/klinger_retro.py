@@ -1,8 +1,8 @@
 """Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
 
 Запуск из каталога проекта (сеть нужна, ключей не надо):
-    python klinger_retro.py                  # BTR ONG TAC + BTC контролем
-    python klinger_retro.py MYX PROM --days 150
+    .venv/bin/python tools/klinger_retro.py                  # BTR ONG TAC + BTC контролем
+    .venv/bin/python tools/klinger_retro.py MYX PROM --days 150
 
 ЧТО ДЕЛАЕТ. Для каждой монеты тянет дневные свечи Binance Futures,
 САМ находит её ход (сильнейший разбег закрытий: минимум +25% за две

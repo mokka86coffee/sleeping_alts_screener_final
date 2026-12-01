@@ -8,7 +8,7 @@
 Внутри каждого фона — срезы по признакам: место, серия первых, режим, деньги, вортекс, хедж, приток, подхват,
 быстрые против, наблюдения obs (streak6, ladder_20_50, overheat, parabola, place2_fresh).
 Печатает таблицы: n, медиана хода к доске, доля ≥ HIT_PCT. Ничего не пишет.
-Запуск: `python3 check_journal.py`, `--hours 12`, `--days 7`, `--min 10` (минимум записей в срезе).
+Запуск: `.venv/bin/python tools/check_journal.py`, `--hours 12`, `--days 7`, `--min 10` (минимум записей в срезе).
 """
 from __future__ import annotations
 
@@ -19,12 +19,13 @@ import statistics as st
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
+
+import project_paths
 
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 sys.path.insert(0, str(BASE_DIR))
 HIT_PCT = 8.0
 

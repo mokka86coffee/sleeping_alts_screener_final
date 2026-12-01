@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIRS = ["core", "screener", "screener/jobs", "screener/sources", "bot", "bot/bingx", "render"]
+DIRS = ["core", "screener", "screener/jobs", "screener/sources", "bot", "bot/bingx", "render", "tools"]
 
 
 def _canonical_path_text(sys_path_entry: str) -> str:

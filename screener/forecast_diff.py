@@ -14,8 +14,8 @@ veto). Сравниваются два последних прогона:
             «отпустил», «раздача» (корни имён сюжетов 01.09);
   СНЯТ      шаблон был, стал пустым — монета ушла с полки.
 
-    python3 forecast_diff.py            # печать текста
-    python3 forecast_diff.py --json     # словарь
+    .venv/bin/python screener/forecast_diff.py            # печать текста
+    .venv/bin/python screener/forecast_diff.py --json     # словарь
 
 Для писем: text() отдаёт готовый абзац, changes() — словарь. Вызов из
 run.py после записи журнала; результат также кладётся в
