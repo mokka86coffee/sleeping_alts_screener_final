@@ -1,0 +1,100 @@
+"""СВЕРКА РАСКЛАДКИ МОДУЛЕЙ (01.12, рефакторинг этап 2).
+
+Назначение: сверка раскладки после каждого шага этапа 2: каждое живое имя модуля находится ровно в одном месте и там,
+где ожидается; без импорта модулей и без сети.
+
+Что считается нормой: одно тело (в корне или в одной из папок project_paths.DIRS) либо прокладка в корне
+(`project_paths.shim(`) плюс тело в папке, на которое она указывает. Два тела под одним именем — ошибка.
+
+find_spec ищет имя при корне первым в sys.path: найден должен быть файл в корне (тело или прокладка), а если в корне
+файла нет — файл в папке.
+
+Перенесённые файлы с `Path(__file__)`, `os.path.dirname(__file__)`, `parents[` печатаются предупреждением: в них
+надо проверить корень данных. Это не ошибка.
+
+Код выхода: 0 — чисто, 1 — есть ошибки.
+"""
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import project_paths  # noqa: E402
+
+SHIM_MARK = "project_paths.shim("
+SHIM_REL_PATTERN = re.compile(r"project_paths\.shim\(\s*__name__\s*,\s*[\"']([^\"']+)[\"']")
+DATA_ROOT_PATTERN = re.compile(r"Path\(__file__\)|os\.path\.dirname\(__file__\)|parents\[")
+
+
+def collect_module_files() -> dict[str, list[Path]]:
+    module_files_by_name: dict[str, list[Path]] = {}
+    for root_module_file in sorted(ROOT.glob("*.py")):
+        module_files_by_name.setdefault(root_module_file.stem, []).append(root_module_file)
+    for module_dir in project_paths.DIRS:
+        for dir_module_file in sorted((ROOT / module_dir).glob("*.py")):
+            module_files_by_name.setdefault(dir_module_file.stem, []).append(dir_module_file)
+    return module_files_by_name
+
+
+def main() -> int:
+    layout_errors: list[str] = []
+    data_root_warnings: list[str] = []
+    module_files_by_name = collect_module_files()
+    moved_module_count = 0
+    shim_count = 0
+
+    for module_name, module_files in sorted(module_files_by_name.items()):
+        root_module_file = ROOT / f"{module_name}.py"
+        root_file_present = root_module_file in module_files
+        dir_module_files = [module_file for module_file in module_files if module_file.parent != ROOT]
+        moved_module_count += len(dir_module_files)
+
+        root_is_shim = root_file_present and SHIM_MARK in root_module_file.read_text(encoding="utf-8")
+        if root_is_shim:
+            shim_count += 1
+            shim_rel_match = SHIM_REL_PATTERN.search(root_module_file.read_text(encoding="utf-8"))
+            if shim_rel_match is None:
+                layout_errors.append(f"{module_name}: прокладка без пути (не разобран аргумент shim)")
+            else:
+                shim_target_file = ROOT / shim_rel_match.group(1)
+                if shim_target_file not in dir_module_files:
+                    layout_errors.append(f"{module_name}: прокладка указывает на {shim_rel_match.group(1)}, "
+                                         f"тела там нет среди папок")
+            if len(dir_module_files) != 1:
+                layout_errors.append(f"{module_name}: прокладка в корне, тел в папках {len(dir_module_files)}: "
+                                     + ", ".join(str(module_file.relative_to(ROOT)) for module_file in dir_module_files))
+        else:
+            module_body_count = len(module_files)
+            if module_body_count > 1:
+                layout_errors.append(f"{module_name}: тел {module_body_count}: "
+                                     + ", ".join(str(module_file.relative_to(ROOT)) for module_file in module_files))
+
+        expected_origin_file = root_module_file if root_file_present else dir_module_files[0]
+        module_spec = importlib.util.find_spec(module_name)
+        found_origin_text = module_spec.origin if module_spec is not None else None
+        if found_origin_text is None or Path(found_origin_text).resolve() != expected_origin_file:
+            layout_errors.append(f"{module_name}: find_spec даёт {found_origin_text}, ожидается "
+                                 f"{expected_origin_file.relative_to(ROOT)}")
+
+        for dir_module_file in dir_module_files:
+            for line_number, line_text in enumerate(dir_module_file.read_text(encoding="utf-8").split("\n"), 1):
+                if DATA_ROOT_PATTERN.search(line_text):
+                    data_root_warnings.append(f"{dir_module_file.relative_to(ROOT)}:{line_number}: {line_text.strip()[:110]}")
+
+    for data_root_warning in data_root_warnings:
+        print("ПРОВЕРИТЬ КОРЕНЬ ДАННЫХ:", data_root_warning)
+    if layout_errors:
+        for layout_error in layout_errors:
+            print("ОШИБКА РАСКЛАДКИ:", layout_error)
+        print(f"раскладка: СБОЙ ({len(layout_errors)} ошибок)")
+        return 1
+    print(f"раскладка: ок ({len(module_files_by_name)} модулей, в папках {moved_module_count}, прокладок {shim_count})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -11,6 +11,7 @@ shim(name, rel) — прокладка в корне на будущие шаг�
 from __future__ import annotations
 
 import importlib.util
+import os
 import runpy
 import sys
 from pathlib import Path
@@ -19,16 +20,23 @@ ROOT = Path(__file__).resolve().parent
 DIRS = ["core", "screener", "screener/jobs", "screener/sources", "bot", "bot/bingx", "render"]
 
 
+def _canonical_path_text(sys_path_entry: str) -> str:
+    return os.path.realpath(sys_path_entry or os.getcwd())
+
+
 def _add_module_dirs() -> None:
     root_path_text = str(ROOT)
     for module_dir in DIRS:
         module_dir_path_text = str(ROOT / module_dir)
-        if module_dir_path_text in sys.path:
+        if any(_canonical_path_text(sys_path_entry) == module_dir_path_text for sys_path_entry in sys.path):
             continue
-        if root_path_text in sys.path:
-            insert_position = sys.path.index(root_path_text) + 1
-            while insert_position < len(sys.path) and sys.path[insert_position].startswith(root_path_text + "/") \
-                    and Path(sys.path[insert_position]).relative_to(ROOT).as_posix() in DIRS:
+        root_entry_positions = [entry_position for entry_position, sys_path_entry in enumerate(sys.path)
+                                if _canonical_path_text(sys_path_entry) == root_path_text]
+        if root_entry_positions:
+            insert_position = root_entry_positions[0] + 1
+            while insert_position < len(sys.path) \
+                    and _canonical_path_text(sys.path[insert_position]).startswith(root_path_text + "/") \
+                    and Path(_canonical_path_text(sys.path[insert_position])).relative_to(ROOT).as_posix() in DIRS:
                 insert_position += 1
             sys.path.insert(insert_position, module_dir_path_text)
         else:
@@ -40,10 +48,17 @@ _add_module_dirs()
 
 def shim(name: str, rel: str) -> None:
     module_path = ROOT / rel
+    if name != "__main__" and not module_path.exists():
+        raise ImportError(f"project_paths.shim: нет файла {module_path}")
     if name == "__main__":
         runpy.run_path(str(module_path), run_name="__main__")
         return
     module_spec = importlib.util.spec_from_file_location(name, module_path)
     module_object = importlib.util.module_from_spec(module_spec)
     sys.modules[name] = module_object
-    module_spec.loader.exec_module(module_object)
+    try:
+        module_spec.loader.exec_module(module_object)
+    except BaseException:
+        if sys.modules.get(name) is module_object:
+            del sys.modules[name]
+        raise

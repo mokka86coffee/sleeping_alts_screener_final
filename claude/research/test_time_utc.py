@@ -7,6 +7,7 @@ from pathlib import Path
 from datetime import timezone
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+import project_paths
 import core_config as cc
 import fast_tier as ft
 import surge_journal as sj
@@ -20,19 +21,29 @@ if ft.SES_WIN != (("Токио", 0, 7), ("Лондон", 7, 13), ("Нью-Йор
 if cc.FAST3_SES_EXIT_H != {"Сидней": 31, "Токио": 7, "Лондон": 13, "Нью-Йорк": 21}: bad("часы выхода сессий не в UTC")
 if cc.FAST3_NO_ENTRY_HOURS != [(6, 8), (12, 14)]: bad("часы без входов не в UTC (должно быть 6–8 и 12–14)")
 if tuple(cc.FAST3_LONDON_HOURS) != (8, 12): bad("часы Лондона не в UTC (должно быть 8–12)")
+# файл модуля по имени «x.py» (01.12, этап 2): прокладка в корне → её тело в папке; нет в корне → ищем в папках project_paths.DIRS
+SHIM_REL = re.compile(r"project_paths\.shim\(\s*__name__\s*,\s*[\"\']([^\"\']+)[\"\']")
+def module_file(file_name):
+    root_module_file = ROOT / file_name
+    if root_module_file.exists():
+        shim_rel_match = SHIM_REL.search(root_module_file.read_text(encoding="utf-8"))
+        return ROOT / shim_rel_match.group(1) if shim_rel_match else root_module_file
+    for module_dir in project_paths.DIRS:
+        if (ROOT / module_dir / file_name).exists(): return ROOT / module_dir / file_name
+    return None
 # корни рабочего кода и всё, что они подключают или запускают
 roots = ["run.py", "fast_tier.py", "fast_state.py", "fast_server.py", "liq_stream.py", "bingx_trader.py", "render_book.py", "surge_journal.py"]
-seen, todo = set(), [r for r in roots if (ROOT / r).exists()]
+seen, todo = set(), [r for r in roots if module_file(r)]
 while todo:
     f = todo.pop()
     if f in seen: continue
-    seen.add(f); src = (ROOT / f).read_text(encoding="utf-8")
+    seen.add(f); src = module_file(f).read_text(encoding="utf-8")
     for m in re.finditer(r"^\s*(?:from\s+([A-Za-z_][\w\.]*)\s+import|import\s+([A-Za-z_][\w\.]*(?:\s*,\s*[A-Za-z_][\w\.]*)*))", src, re.M):
         for n in ([m.group(1)] if m.group(1) else [x.strip() for x in m.group(2).split(",")]):
             p = n.split(".")[0] + ".py"
-            if (ROOT / p).exists(): todo.append(p)
+            if module_file(p): todo.append(p)
     for m in re.finditer(r"[\"\']([a-z_0-9]+\.py)[\"\']", src):
-        if (ROOT / m.group(1)).exists(): todo.append(m.group(1))
+        if module_file(m.group(1)): todo.append(m.group(1))
 LOCAL = {"datetime.now() без пояса": r"datetime\.now\(\s*\)", "time.localtime": r"time\.localtime\(", "time.strftime без gmtime": r"time\.strftime\((?![^\n]*gmtime)",
          "date.today()/datetime.today()": r"(?:date|datetime)\.today\(", "time.mktime": r"time\.mktime\(", ".astimezone() без пояса": r"\.astimezone\(\s*\)",
          "fromtimestamp без пояса": r"fromtimestamp\(\s*[\w\.\[\]\"\' /*+-]+\)"}
@@ -47,7 +58,7 @@ SKIP = (  # проверенные строки, где шаблон сраба�
     ("cryptoquant_fetch.py", 'merged["full_at"] = time.strftime('),               # gmtime стоит строкой ниже
 )
 for f in sorted(seen):
-    for i, line in enumerate((ROOT / f).read_text(encoding="utf-8").split("\n"), 1):
+    for i, line in enumerate(module_file(f).read_text(encoding="utf-8").split("\n"), 1):
         code = line.split("#")[0]
         if any(f == sf and ss in line for sf, ss in SKIP): continue
         for nm, pat in LOCAL.items():
