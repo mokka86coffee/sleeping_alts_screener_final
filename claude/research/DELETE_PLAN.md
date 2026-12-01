@@ -27,7 +27,7 @@
 ## Спросить владельца (не удалять без ответа)
 - COINGLASS — НЕ УБИРАТЬ НИ В КОЕМ СЛУЧАЕ (владелец 01.12). Не трогать: шаг «Киты» (401 с 29.09), etf/netflow/crowd_coinglass, sources_coinglass, unlocks/balances for_screens и analytics_coinglass
   (старые файлы 24.09/29.08 попадают в данные карточки — удаление меняет coin.html). Было слово 24.09 «coinglass-файлы не трогай».
-- CryptoQuant: токен мёртв с 16.11, cq_v2/<монета>.json — живые входы (очередь, репутации, карточка, поток). Менять токен или убирать?
+- CRYPTOQUANT — НЕ УБИРАТЬ (владелец 01.12: «аналогично» Coinglass — подписка не оплачена, вернётся). cq_scheduler, cryptoquant_fetch, cq_v2/<монета>.json — в рабочем виде.
 - tools/fill_unlocks, tools/fundamental_revenue — ручной ввод unlocks.json и fundamental_revenue.json (живые входы).
 - Скрипты под расписания в claude/research (tick, next, hourly_runners, hourly_review, fast_days, stars_journal, watch_review,
   session_first_hours) и test_btc_fall.py (нет в bot_test.sh).
