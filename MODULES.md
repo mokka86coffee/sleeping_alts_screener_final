@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: core 10, render 20, screener 55, screener/jobs 21, screener/sources 16, корень 36
+- модулей: 158; по папкам: core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 32
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -172,32 +172,6 @@
 - кому нужен: `book_fon` (ARCH, rows_of); `fast_tier` (ARCH, rows_of)
 - данные: near_move.json
 
-### render_accuracy
-ЖУРНАЛ — accuracy.html (08.09): три части на одном экране.
-
-- берёт: `core_config` (поздно): FIRST_HOLD_PLACE, FIRST_HOLD_RUNS
-- кому нужен: `run` (render_accuracy)
-- данные: accuracy.html, market_bg.jsonl, queue_log.jsonl, report.html
-
-### render_book
-ЭКРАН КНИГИ БОТА (16.09, владелец: «это торговый бот, подумай как лучше, на реальных данных без
-
-- берёт: `analytics_regime` (поздно): measures; `core_config`: BASE_DIR, BOOK_DAYS, BOOK_DEPOSIT, FAST3_SIZE, FIRST3_BE, FIRST3_PAUSE_H, FIRST3_SIZE, FIRST3_STREAK, FIRST3_TARGET, PAPER_CROWD_HOLD, PAPER_CROWD_STOP, PAPER_FAST_OI_BARS …; `fast_state` (поздно): BX_FILLS, _bx_book, _bx_real, _goal, _read; `lab_junctions` (поздно): BAR, klinger_lines, leverage, opens_around, sess_name, vortex_lines; `render_book_assets`: HUD_CSS
-- кому нужен: `fast_state` (render_book)
-- данные: book.html, depth.json, near_move.json
-
-### render_book_assets
-ШРИФТЫ И ФОН ЭКРАНА КНИГИ (16.09, из макета владельца bot_book_hud.html). Отдельным модулем, чтобы
-
-- кому нужен: `render_book` (HUD_CSS)
-
-### render_intro
-Первый экран «поведение света» (05–06.09) — прототип владельца v2_povedenie-2.html:
-
-- берёт: `analytics_profile` (поздно): PROFILE_RUN_MIN, stars; `core_config` (поздно): BASE_DIR, FIRST_HOLD_PLACE, FIRST_HOLD_RUNS, LEADER_STARS_MEDIAN_MIN, LEADER_STARS_MIN_UP, PUMP_LEADERS_PATH, SIGHT_BOARD_GATE, SIGHT_LEADER_BREAK_H, STARS_NEW_ONLY, STAR_DIM, STAR_FIRST_DAY, STAR_FIRST_STREAK …; `core_tail`: tail_lines; `core_time`: row_dt; `market_bg` (поздно): bg_note, last_row; `sources_storage` (поздно): write_atomic; `stars_new` (поздно): collect
-- кому нужен: `run` (render_intro)
-- данные: btc_pulse.json, entries_score.json, events.json, forecasts.jsonl, near_move.json, paper_fast3.json, paper_wake.json, pump_leaders.json, queue_log.jsonl, reputation.json, stars.json
-
 ### run
 Точка входа скринера.
 
@@ -311,11 +285,30 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 
 - данные: output/reputation.json, reputation.json
 
+### render_accuracy
+ЖУРНАЛ — accuracy.html (08.09): три части на одном экране.
+
+- берёт: `core_config` (поздно): FIRST_HOLD_PLACE, FIRST_HOLD_RUNS
+- кому нужен: `run` (render_accuracy)
+- данные: accuracy.html, market_bg.jsonl, queue_log.jsonl, report.html
+
 ### render_blocks
 Крупные блоки страницы: шапка, панель приборов, легенда, заголовки секций.
 
 - берёт: `core_config`: MAX_SYMBOLS, MIN_QUOTE_VOLUME_24H, MIN_RR_TRADABLE, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD; `core_models`: RunSnapshot; `render_theme`: big, esc
 - кому нужен: `render_table` (render_caption)
+
+### render_book
+ЭКРАН КНИГИ БОТА (16.09, владелец: «это торговый бот, подумай как лучше, на реальных данных без
+
+- берёт: `analytics_regime` (поздно): measures; `core_config`: BASE_DIR, BOOK_DAYS, BOOK_DEPOSIT, FAST3_SIZE, FIRST3_BE, FIRST3_PAUSE_H, FIRST3_SIZE, FIRST3_STREAK, FIRST3_TARGET, PAPER_CROWD_HOLD, PAPER_CROWD_STOP, PAPER_FAST_OI_BARS …; `fast_state` (поздно): BX_FILLS, _bx_book, _bx_real, _goal, _read; `lab_junctions` (поздно): BAR, klinger_lines, leverage, opens_around, sess_name, vortex_lines; `render_book_assets`: HUD_CSS
+- кому нужен: `fast_state` (render_book)
+- данные: book.html, depth.json, near_move.json
+
+### render_book_assets
+ШРИФТЫ И ФОН ЭКРАНА КНИГИ (16.09, из макета владельца bot_book_hud.html). Отдельным модулем, чтобы
+
+- кому нужен: `render_book` (HUD_CSS)
 
 ### render_brief
 Сводка утра — ЛИСТАЛКА.
@@ -363,6 +356,13 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 
 - берёт: `analytics_flow`: CASE_RU, case_key, coin_window, flow_order_windowed; `analytics_metrics`: card_data, fmt_cap; `analytics_momentum`: oi_state; `core_models`: Candidate; `render_theme`: esc
 - кому нужен: `render_dashboard` (render_flow_report)
+
+### render_intro
+Первый экран «поведение света» (05–06.09) — прототип владельца v2_povedenie-2.html:
+
+- берёт: `analytics_profile` (поздно): PROFILE_RUN_MIN, stars; `core_config` (поздно): BASE_DIR, FIRST_HOLD_PLACE, FIRST_HOLD_RUNS, LEADER_STARS_MEDIAN_MIN, LEADER_STARS_MIN_UP, PUMP_LEADERS_PATH, SIGHT_BOARD_GATE, SIGHT_LEADER_BREAK_H, STARS_NEW_ONLY, STAR_DIM, STAR_FIRST_DAY, STAR_FIRST_STREAK …; `core_tail`: tail_lines; `core_time`: row_dt; `market_bg` (поздно): bg_note, last_row; `sources_storage` (поздно): write_atomic; `stars_new` (поздно): collect
+- кому нужен: `run` (render_intro)
+- данные: btc_pulse.json, entries_score.json, events.json, forecasts.jsonl, near_move.json, paper_fast3.json, paper_wake.json, pump_leaders.json, queue_log.jsonl, reputation.json, stars.json
 
 ### render_journal
 Экран журнала прогнозов (01.09, переписан 03.09 в язык «восход»).
