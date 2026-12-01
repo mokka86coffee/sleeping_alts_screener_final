@@ -8,11 +8,12 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+import project_paths
 
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 ARCH = BASE_DIR / "cq_v2" / "intraday"
 FEE = 0.001
 

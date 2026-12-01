@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: bot 10, core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 22
+- модулей: 158; по папкам: bot 13, core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 19
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -18,18 +18,6 @@
 - кому нужен: `fast_state` (cfg, request); `fast_tier` (on_events)
 - запускает: `core_config`, `fast_tier`
 - данные: bingx_config.json, bingx_orders.jsonl, bingx_state.json, paper_fast3.json, paper_queue.json, paper_wake.json
-
-### book_fon
-ФОН ДЛЯ КНИГ (27.09, владелец: «вход только при фоне, где правило работало»; поля — как в claude/research/trade_context.py).
-
-- берёт: `paper_book_base` (поздно): ARCH, rows_of
-- кому нужен: `fast_tier` (coin_fon, fon)
-
-### bubbles
-ПУЗЫРИ ДЛЯ БЫСТРОГО БОТА И СБОРЩИКА (30.09, владелец «заведи и проверь, что и где работает, а что нет по монетам»).
-
-- берёт: `core_config`: FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA; `core_http`: get_json
-- кому нужен: `fast_tier` (live); `spike_collector` (feats)
 
 ### bubbles_now
 У кого сейчас есть пузыри рыночных заявок (бары за сутки с оборотом выше среднего на 2σ).
@@ -117,13 +105,6 @@
 - запускают: `run`, `watchdog`
 - данные: liq_sides.json
 
-### paper_book_base
-ОБЩИЙ КАРКАС БУМАЖНЫХ КНИГ ПО ПОЛУЧАСОВКАМ (26.09): одна позиция на монету, вход по сигналу на последнем закрытом баре архива, выход — цель по
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `book_fon` (ARCH, rows_of); `fast_tier` (ARCH, rows_of)
-- данные: near_move.json
-
 ### run
 Точка входа скринера.
 
@@ -155,10 +136,22 @@
 
 ## bot
 
+### book_fon
+ФОН ДЛЯ КНИГ (27.09, владелец: «вход только при фоне, где правило работало»; поля — как в claude/research/trade_context.py).
+
+- берёт: `paper_book_base` (поздно): ARCH, rows_of
+- кому нужен: `fast_tier` (coin_fon, fon)
+
 ### bubble_bot
 Пузырь-бот v2 «FLOW-полигон» — виртуальный полигон трёх этапов.
 
 - данные: bubble_events.jsonl, bubble_manual.json, bubble_state.json, bubble_trades.jsonl, flow_watch.json
+
+### bubbles
+ПУЗЫРИ ДЛЯ БЫСТРОГО БОТА И СБОРЩИКА (30.09, владелец «заведи и проверь, что и где работает, а что нет по монетам»).
+
+- берёт: `core_config`: FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA; `core_http`: get_json
+- кому нужен: `fast_tier` (live); `spike_collector` (feats)
 
 ### cg_shot
 СКРИН COINGLASS В ТЕЛЕГРАМ НА ВХОДЕ И ВЫХОДЕ БЫСТРЫХ СДЕЛОК (27.09, владелец: «для быстрых сделок на открытии и на закрытии присылай
@@ -202,6 +195,13 @@
 - берёт: `core_config`: BASE_DIR, OWN_MM_MANUAL
 - запускают: `fast_tier`
 - данные: own_life_stats.json, own_mm.json
+
+### paper_book_base
+ОБЩИЙ КАРКАС БУМАЖНЫХ КНИГ ПО ПОЛУЧАСОВКАМ (26.09): одна позиция на монету, вход по сигналу на последнем закрытом баре архива, выход — цель по
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `book_fon` (ARCH, rows_of); `fast_tier` (ARCH, rows_of)
+- данные: near_move.json
 
 ### spike_report
 РАЗБОР ЖУРНАЛА ВСПЛЕСКОВ (29.09, spike_collector.py): исход за 1/2/4 ч по группам фона и по монетам. → output/spike_report.md
