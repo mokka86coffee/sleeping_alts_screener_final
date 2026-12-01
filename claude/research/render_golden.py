@@ -1,14 +1,15 @@
 """СТЕНД СВЕРКИ СТРАНИЦ (01.12, шаг 1 claude/research/MVC_PLAN.md).
 
-Собирает все страницы из замороженного входа и сравнивает две сборки («до» и «после» шага выноса логики).
-Код страниц не меняет; в корень проекта и в output/ не пишет; сеть закрыта.
+Собирает все страницы из одного замороженного снимка данных и сравнивает две сборки («до» и «после» шага выноса
+логики) ПОБАЙТНО. Код страниц не меняет; в корень проекта и в output/ не пишет; сеть закрыта.
 
-    .venv/bin/python claude/research/render_golden.py --capture <dir>
-    .venv/bin/python claude/research/render_golden.py --render <dir> --out <outA>
+    .venv/bin/python claude/research/render_golden.py --capture <cap>
+    .venv/bin/python claude/research/render_golden.py --render <cap> --out <outA> [--code-rev <коммит>]
     .venv/bin/python claude/research/render_golden.py --compare <outA> <outB>
-    .venv/bin/python claude/research/render_golden.py --shots <outA>
+    .venv/bin/python claude/research/render_golden.py --shots <outA> --capture-dir <cap>
 
-Вход (candidates, snapshot) кладёт run.py под RENDER_GOLDEN_DUMP=1 в output/render_golden_input.pkl.
+Вход прогона кладёт run.py под RENDER_GOLDEN_DUMP=1: output/render_golden_input.pkl ((candidates, snapshot) до
+build_pages) и output/render_golden_klines.pkl (кэш запросов прогона после сборки страниц).
 """
 from __future__ import annotations
 
@@ -22,194 +23,131 @@ import sys
 from pathlib import Path
 
 REAL_ROOT = Path(__file__).resolve().parents[2]
+SITE_DIR = Path(__file__).resolve().parent / "render_golden_site"
 
-# Папки кода — те же, что кладёт в sys.path project_paths.DIRS. Стенд копирует их .py вместе с .py корня
-# в песочницу каждой сборки: так project_paths.ROOT, core_config.BASE_DIR и относительные пути от cwd
-# указывают на копию данных, и ни один модуль не видит настоящий корень.
+# Папки кода — как project_paths.DIRS. Их .py и .py корня берутся из проверяемого кода (рабочее дерево или
+# --code-rev) и кладутся поверх клона данных; .py из снимка данных удаляются.
 CODE_DIRS = ["core", "screener", "screener/jobs", "screener/sources", "bot", "bot/bingx", "render", "tools"]
 
 NO_INPUT_MESSAGE = "нет входа: перезапустите run.py с RENDER_GOLDEN_DUMP=1"
 INPUT_PICKLE_NAME = "render_golden_input.pkl"
+NETWORK_PICKLE_NAME = "render_golden_klines.pkl"
 
 # ─────────────────────────────────────────────────────────────
-# Захват
+# Захват: клон APFS всего проекта
 # ─────────────────────────────────────────────────────────────
-# Файлы корня, которые сборки не читают и которые стенд не копирует: ключи бирж и рассылок.
-SECRET_FILE_NAMES = {"bingx_config.json", "cryptoquant_config.json", "telegram_config.json", "email_config.json",
-                     "telegram_subscribers.json"}
-DATA_SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".csv", ".log"}
-CONFIG_FILE_NAMES = ["config.json", "favorites.json"]
-
-# Файл output/ крупнее порога: .jsonl/.log — хвост TAIL_BYTES с начала строки; .json — целиком, только если
-# его читает сборка (иначе пропуск — стенд сам покажет, если пропущенный файл понадобился, см. capture_gaps).
-BIG_FILE_BYTES = 30_000_000
+# Не клонируются: история, окружение, архив модулей.
+CAPTURE_EXCLUDED_TOP = {".git", ".venv", "archive", "__pycache__", ".DS_Store"}
+# Ключи бирж и рассылок: сборки их не читают, в песочнице их нет.
+SECRET_RELATIVE_PATHS = ["bingx_config.json", "cryptoquant_config.json", "config/telegram_config.json",
+                         "config/email_config.json", "config/telegram_subscribers.json"]
+# Журналы крупнее TAIL_BYTES — хвостом TAIL_BYTES от начала строки (queue_log 1.3 ГБ, liq_log, depth_events,
+# bingx_orders). Хвост снимается один раз в захвате — «до» и «после» читают один и тот же файл.
 TAIL_BYTES = 200_000_000
-BIG_JSON_READ_BY_RENDER = {"entries_score.json"}
-
-# Папки данных целиком: рисунки потока (render_podium перебирает output/flow/*.svg), архив пульса (stars_new).
-WHOLE_DATA_DIRS = ["output/flow", "pulse_archive", "fast_site"]
 
 
-def _copy_tail(source_path: Path, target_path: Path, tail_bytes: int) -> None:
-    with open(source_path, "rb") as source_file:
-        source_file.seek(max(0, source_path.stat().st_size - tail_bytes))
+def _cut_to_tail(file_path: Path, tail_bytes: int) -> None:
+    with open(file_path, "rb") as source_file:
+        source_file.seek(file_path.stat().st_size - tail_bytes)
         tail_data = source_file.read()
-    if source_path.stat().st_size > tail_bytes:
-        tail_data = tail_data[tail_data.index(b"\n") + 1:]
-    target_path.write_bytes(tail_data)
+    file_path.unlink()
+    file_path.write_bytes(tail_data[tail_data.index(b"\n") + 1:])
 
 
-def _queue_tail_symbols(queue_log_copy_path: Path) -> set[str]:
-    queue_symbols = set()
-    with open(queue_log_copy_path, encoding="utf-8") as queue_log_file:
-        for queue_log_line in queue_log_file:
-            queue_row = json.loads(queue_log_line)
-            queue_symbol = str(queue_row.get("sym") or "")
-            if queue_symbol and not queue_symbol.startswith("_"):
-                queue_symbols.add(queue_symbol)
-    return queue_symbols
+def _remove_code(tree_root: Path) -> None:
+    for code_file_path in list(tree_root.glob("*.py")) + [code_path for code_dir in CODE_DIRS
+                                                           for code_path in (tree_root / code_dir).glob("*.py")]:
+        code_file_path.unlink()
+    for pycache_dir in list(tree_root.rglob("__pycache__")):
+        shutil.rmtree(pycache_dir)
 
 
-def _json_keys(json_path: Path) -> set[str]:
-    if not json_path.exists():
-        return set()
-    json_value = json.loads(json_path.read_text(encoding="utf-8"))
-    return {str(json_key) for json_key in json_value} if isinstance(json_value, dict) else set()
-
-
-def _coin_base(symbol: str) -> str:
-    symbol_upper = symbol.upper()
-    return (symbol_upper[:-4] if symbol_upper.endswith("USDT") else symbol_upper).lower()
-
-
-def _input_coins(data_dir: Path, input_candidates: list | None) -> list[str]:
-    """Монеты входа: кандидаты прогона, хвост очереди, лидеры, памп-лидеры, near_move, книга, недельная очередь."""
-    input_symbols = {"BTCUSDT", "ETHUSDT"}
-    if input_candidates is not None:
-        input_symbols |= {candidate.symbol for candidate in input_candidates}
-    input_symbols |= _queue_tail_symbols(data_dir / "output" / "queue_log.jsonl")
-    for keyed_file_name in ("leaders.json", "pump_leaders.json", "book.json"):
-        input_symbols |= {json_key for json_key in _json_keys(data_dir / "output" / keyed_file_name)
-                          if not json_key.startswith("_")}
+def _flow_coins(data_dir: Path) -> list[str]:
+    """Три монеты для рисунков потока: первые и очередь near_move по порядку, у которых есть архив cq_v2/<монета>.json."""
     near_move = json.loads((data_dir / "output" / "near_move.json").read_text(encoding="utf-8"))
-    input_symbols |= {str(first_symbol) for first_symbol in near_move.get("first") or []}
-    input_symbols |= {str(queue_item if isinstance(queue_item, str) else queue_item.get("sym"))
-                      for queue_item in near_move.get("queue") or []}
-    input_symbols |= {str(coin_key) for coin_key in (near_move.get("coins") or {})}
-    queue_week_path = data_dir / "output" / "queue_week_tg.json"
-    if queue_week_path.exists():
-        input_symbols |= set((json.loads(queue_week_path.read_text(encoding="utf-8")).get("coins") or {}))
-    return sorted({_coin_base(input_symbol) for input_symbol in input_symbols if input_symbol and input_symbol != "None"})
-
-
-def _net_stub(data_dir: Path) -> dict:
-    """Ответы сети для сборки — из последних строк уже записанных журналов, не из живого запроса.
-
-    get_btc_context: цена и изменения биткоина из последней строки output/market_bg.jsonl (срез «btc»);
-    ряда для спарклайна в журнале нет — поля spark нет, как при пустом ответе биржи.
-    get_btc_dominance: доля BTC из последней строки output/market_cap.jsonl (dom.btc).
-    """
-    with open(data_dir / "output" / "market_bg.jsonl", encoding="utf-8") as market_bg_file:
-        market_bg_last = json.loads(market_bg_file.readlines()[-1])
-    with open(data_dir / "output" / "market_cap.jsonl", encoding="utf-8") as market_cap_file:
-        market_cap_last = json.loads(market_cap_file.readlines()[-1])
-    btc_slice = market_bg_last["btc"]
-    return {"get_btc_context": {"price": btc_slice["px"], "ch_24h": btc_slice["day_pct"], "ch_7d": btc_slice["week_pct"]},
-            "get_btc_dominance": market_cap_last["dom"]["btc"],
-            "_from": {"market_bg.at": market_bg_last["at"], "market_cap.at": market_cap_last["at"]}}
+    queue_symbols = list(near_move.get("first") or []) + [
+        queue_item if isinstance(queue_item, str) else queue_item.get("sym") for queue_item in near_move.get("queue") or []]
+    flow_coins = []
+    for queue_symbol in queue_symbols:
+        flow_coin = str(queue_symbol).upper().removesuffix("USDT").lower()
+        if flow_coin not in flow_coins and (data_dir / "cq_v2" / f"{flow_coin}.json").exists():
+            flow_coins.append(flow_coin)
+    return flow_coins[:3]
 
 
 def capture(capture_dir: Path) -> None:
     import pickle
 
     data_dir = capture_dir / "data"
-    if data_dir.exists():
-        raise SystemExit(f"захват уже есть: {data_dir} — возьмите новую папку")
-    (data_dir / "output").mkdir(parents=True)
-    (data_dir / "config").mkdir()
-    (data_dir / "cq_v2" / "intraday").mkdir(parents=True)
+    if capture_dir.exists():
+        raise SystemExit(f"захват уже есть: {capture_dir} — возьмите новую папку")
+    data_dir.mkdir(parents=True)
+    for top_entry in sorted(REAL_ROOT.iterdir()):
+        if top_entry.name not in CAPTURE_EXCLUDED_TOP:
+            subprocess.run(["cp", "-cpR", str(top_entry), str(data_dir / top_entry.name)], check=True)
+    for secret_relative_path in SECRET_RELATIVE_PATHS:
+        (data_dir / secret_relative_path).unlink(missing_ok=True)
+    _remove_code(data_dir)
     tailed_files = {}
+    for data_file_path in sorted((data_dir / "output").iterdir()):
+        if data_file_path.suffix in (".jsonl", ".log") and data_file_path.stat().st_size > TAIL_BYTES:
+            full_size = data_file_path.stat().st_size
+            _cut_to_tail(data_file_path, TAIL_BYTES)
+            tailed_files[f"output/{data_file_path.name}"] = {"size": full_size, "tail_bytes": data_file_path.stat().st_size}
 
-    for root_file_path in sorted(REAL_ROOT.iterdir()):
-        if root_file_path.is_file() and root_file_path.suffix in DATA_SUFFIXES and root_file_path.name not in SECRET_FILE_NAMES:
-            shutil.copy2(root_file_path, data_dir / root_file_path.name)
-    for config_file_name in CONFIG_FILE_NAMES:
-        shutil.copy2(REAL_ROOT / "config" / config_file_name, data_dir / "config" / config_file_name)
-
-    skipped_big_files = []
-    for output_file_path in sorted((REAL_ROOT / "output").iterdir()):
-        if not output_file_path.is_file() or output_file_path.suffix not in DATA_SUFFIXES:
-            continue
-        output_file_size = output_file_path.stat().st_size
-        target_path = data_dir / "output" / output_file_path.name
-        if output_file_size <= BIG_FILE_BYTES:
-            shutil.copy2(output_file_path, target_path)
-        elif output_file_path.suffix in (".jsonl", ".log"):
-            _copy_tail(output_file_path, target_path, TAIL_BYTES)
-            tailed_files[f"output/{output_file_path.name}"] = {"size": output_file_size, "tail_bytes": target_path.stat().st_size}
-        elif output_file_path.name in BIG_JSON_READ_BY_RENDER:
-            shutil.copy2(output_file_path, target_path)
-        else:
-            skipped_big_files.append(f"output/{output_file_path.name}")
-
-    for whole_data_dir in WHOLE_DATA_DIRS:
-        shutil.copytree(REAL_ROOT / whole_data_dir, data_dir / whole_data_dir,
-                        ignore=shutil.ignore_patterns("*.html", "__pycache__"))
-
-    input_pickle_path = REAL_ROOT / "output" / INPUT_PICKLE_NAME
-    input_candidates = None
-    frozen_iso = json.loads((REAL_ROOT / "output" / "latest.json").read_text(encoding="utf-8"))["timestamp"]
-    if input_pickle_path.exists():
-        shutil.copy2(input_pickle_path, capture_dir / INPUT_PICKLE_NAME)
+    frozen_iso = json.loads((data_dir / "output" / "latest.json").read_text(encoding="utf-8"))["timestamp"]
+    for pickle_name in (INPUT_PICKLE_NAME, NETWORK_PICKLE_NAME):
+        if (data_dir / "output" / pickle_name).exists():
+            shutil.move(data_dir / "output" / pickle_name, capture_dir / pickle_name)
+    if (capture_dir / INPUT_PICKLE_NAME).exists():
         with open(capture_dir / INPUT_PICKLE_NAME, "rb") as input_pickle_file:
-            input_candidates, input_snapshot = pickle.load(input_pickle_file)
-        frozen_iso = input_snapshot.timestamp
+            frozen_iso = pickle.load(input_pickle_file)[1].timestamp
 
-    input_coins = _input_coins(data_dir, input_candidates)
-    for input_coin in input_coins:
-        for coin_source_path, coin_target_path in (
-                (REAL_ROOT / "cq_v2" / f"{input_coin}.json", data_dir / "cq_v2" / f"{input_coin}.json"),
-                (REAL_ROOT / "cq_v2" / "intraday" / f"{input_coin}.jsonl", data_dir / "cq_v2" / "intraday" / f"{input_coin}.jsonl")):
-            if coin_source_path.exists():
-                shutil.copy2(coin_source_path, coin_target_path)
-    shutil.copy2(REAL_ROOT / "cq_v2" / "_summary.json", data_dir / "cq_v2" / "_summary.json")
-
-    # Рисунки потока: три монеты входа с архивом cq_v2/<монета>.json, по алфавиту — один и тот же выбор для «до» и «после».
-    flow_coins = [input_coin for input_coin in input_coins if (data_dir / "cq_v2" / f"{input_coin}.json").exists()][:3]
-
-    (capture_dir / "net.json").write_text(json.dumps(_net_stub(data_dir), ensure_ascii=False, indent=1), encoding="utf-8")
-    manifest = {"frozen_at": frozen_iso, "input_pickle": input_pickle_path.exists(), "flow_coins": flow_coins,
-                "input_coins": input_coins, "tailed": tailed_files, "skipped_big": skipped_big_files}
+    manifest = {"frozen_at": frozen_iso, "input_pickle": (capture_dir / INPUT_PICKLE_NAME).exists(),
+                "network_pickle": (capture_dir / NETWORK_PICKLE_NAME).exists(),
+                "flow_coins": _flow_coins(data_dir), "tailed": tailed_files}
     (capture_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"захват: {data_dir}")
     print(f"  время сборки (заморожено): {frozen_iso}")
-    print(f"  монет входа: {len(input_coins)}; поток: {', '.join(flow_coins)}")
-    print(f"  хвосты: {', '.join(tailed_files)}")
-    print(f"  крупные .json не скопированы: {', '.join(skipped_big_files)}")
+    print(f"  поток: {', '.join(manifest['flow_coins'])}")
+    for tailed_name, tailed_info in tailed_files.items():
+        print(f"  хвост {tailed_name}: {tailed_info['tail_bytes']} из {tailed_info['size']} байт")
     if not manifest["input_pickle"]:
         print(f"  {NO_INPUT_MESSAGE} (соберутся только intro, accuracy, journal, book, flow)")
+    elif not manifest["network_pickle"]:
+        print(f"  нет записи сети ({NETWORK_PICKLE_NAME}): любой запрос сборки — провал стенда")
 
 
 # ─────────────────────────────────────────────────────────────
-# Сборка: родитель готовит песочницу и запускает ребёнка
+# Сборка: родитель
 # ─────────────────────────────────────────────────────────────
-def _copy_code(sandbox_root: Path) -> set[str]:
+def _code_source(out_dir: Path, code_revision: str | None) -> Path:
+    if code_revision is None:
+        return REAL_ROOT
+    code_source_dir = out_dir / "code_src"
+    code_source_dir.mkdir()
+    git_archive = subprocess.run(["git", "-C", str(REAL_ROOT), "archive", code_revision], check=True, capture_output=True)
+    subprocess.run(["tar", "-x", "-C", str(code_source_dir)], input=git_archive.stdout, check=True)
+    return code_source_dir
+
+
+def _copy_code(code_source_dir: Path, sandbox_root: Path) -> set[str]:
     code_relative_paths = set()
-    code_source_paths = [code_path for code_path in REAL_ROOT.glob("*.py")]
+    code_source_paths = list(code_source_dir.glob("*.py"))
     for code_dir in CODE_DIRS:
-        code_source_paths += list((REAL_ROOT / code_dir).glob("*.py"))
+        code_source_paths += list((code_source_dir / code_dir).glob("*.py"))
     for code_source_path in code_source_paths:
-        code_relative_path = code_source_path.relative_to(REAL_ROOT)
+        code_relative_path = code_source_path.relative_to(code_source_dir).as_posix()
         (sandbox_root / code_relative_path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(code_source_path, sandbox_root / code_relative_path)
-        code_relative_paths.add(code_relative_path.as_posix())
+        code_relative_paths.add(code_relative_path)
     return code_relative_paths
 
 
 def _collect_writes(capture_data_dir: Path, sandbox_root: Path, code_relative_paths: set[str], writes_dir: Path) -> list[str]:
-    """Что сборка записала: новые и изменённые файлы песочницы против захвата.
+    """Итог записей сборки по содержимому: новые и изменённые файлы песочницы против снимка.
 
-    Файл, к которому только дописали в конец (журналы .jsonl), кладётся одним дописанным куском — <имя>.appended.
+    Файл, к которому только дописали в конец (журналы .jsonl), кладётся дописанным куском — <имя>.appended.
     Удалённые файлы — списком в writes/_deleted.txt.
     """
     written_relative_paths = []
@@ -223,6 +161,7 @@ def _collect_writes(capture_data_dir: Path, sandbox_root: Path, code_relative_pa
             continue
         captured_file_path = capture_data_dir / sandbox_relative_path
         sandbox_bytes = sandbox_file_path.read_bytes()
+        target_path = writes_dir / sandbox_relative_path
         if captured_file_path.exists():
             captured_bytes = captured_file_path.read_bytes()
             if captured_bytes == sandbox_bytes:
@@ -230,10 +169,6 @@ def _collect_writes(capture_data_dir: Path, sandbox_root: Path, code_relative_pa
             if sandbox_bytes.startswith(captured_bytes):
                 target_path = writes_dir / (sandbox_relative_path + ".appended")
                 sandbox_bytes = sandbox_bytes[len(captured_bytes):]
-            else:
-                target_path = writes_dir / sandbox_relative_path
-        else:
-            target_path = writes_dir / sandbox_relative_path
         target_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.write_bytes(sandbox_bytes)
         written_relative_paths.append(target_path.relative_to(writes_dir).as_posix())
@@ -247,360 +182,208 @@ def _collect_writes(capture_data_dir: Path, sandbox_root: Path, code_relative_pa
     return written_relative_paths
 
 
-def render(capture_dir: Path, out_dir: Path) -> int:
+def _merge_audit(out_dir: Path) -> dict:
+    merged_audit = {"reads": set(), "missing": set(), "writes": set(), "outside_reads": set(), "blocked": [], "network_misses": []}
+    for audit_file_path in sorted((out_dir / "audit").glob("*.json")):
+        process_audit = json.loads(audit_file_path.read_text(encoding="utf-8"))
+        for audit_key, audit_value in process_audit.items():
+            if isinstance(merged_audit[audit_key], set):
+                merged_audit[audit_key] |= set(audit_value)
+            else:
+                merged_audit[audit_key] += audit_value
+    shutil.rmtree(out_dir / "audit")
+    return merged_audit
+
+
+def render(capture_dir: Path, out_dir: Path, code_revision: str | None) -> int:
     capture_dir = capture_dir.resolve()
     out_dir = out_dir.resolve()
     if out_dir.exists():
         raise SystemExit(f"папка сборки уже есть: {out_dir} — возьмите новую")
-    sandbox_root = out_dir / "root"
-    # Копия данных клоном APFS (cp -c): мгновенно и без общей памяти с захватом — запись в песочнице
-    # (дописывание журнала, перезапись stars.json) захват не меняет, а второй прогон начинает с того же.
     out_dir.mkdir(parents=True)
-    subprocess.run(["cp", "-cR", str(capture_dir / "data"), str(sandbox_root)], check=True)
-    code_relative_paths = _copy_code(sandbox_root)
-    # Ребёнок: PYTHONHASHSEED=0 — порядок множеств строк одинаков между прогонами; TZ=UTC — местное время
-    # (datetime.now() без пояса, time.localtime) не зависит от машины; байткод не пишется в песочницу.
-    child_env = dict(os.environ, PYTHONHASHSEED="0", TZ="UTC", PYTHONDONTWRITEBYTECODE="1")
-    child_process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--_child",
-                                    str(capture_dir), str(out_dir)],
-                                   cwd=sandbox_root, env=child_env)
+    sandbox_root = out_dir / "root"
+    # Свежий клон снимка на КАЖДУЮ сборку: запись песочницы (verdict_log, stars.json, flow_watch) снимок не меняет.
+    subprocess.run(["cp", "-cpR", str(capture_dir / "data"), str(sandbox_root)], check=True)
+    code_relative_paths = _copy_code(_code_source(out_dir, code_revision), sandbox_root)
+    manifest = json.loads((capture_dir / "manifest.json").read_text(encoding="utf-8"))
+    from datetime import datetime
+    frozen_timestamp = datetime.fromisoformat(manifest["frozen_at"].replace("Z", "+00:00")).timestamp()
+    # PYTHONHASHSEED=0 — порядок множеств строк одинаков; TZ=UTC — местное время не зависит от машины;
+    # PYTHONPATH → render_golden_site/sitecustomize.py: заморозка, сеть, подпроцессы, аудит в КАЖДОМ процессе сборки.
+    child_env = dict(os.environ, PYTHONHASHSEED="0", TZ="UTC", PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1",
+                     PYTHONPATH=str(SITE_DIR), GOLDEN_OUT_DIR=str(out_dir), GOLDEN_REAL_ROOT=str(REAL_ROOT),
+                     GOLDEN_SANDBOX_ROOT=str(sandbox_root), GOLDEN_CODE_DIRS=",".join(CODE_DIRS),
+                     GOLDEN_FROZEN_AT=repr(frozen_timestamp))
+    child_env.pop("RENDER_GOLDEN_DUMP", None)
+    child_process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--_child", str(capture_dir), str(out_dir)],
+                                   cwd=sandbox_root, env=child_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    # Лог сборки — часть сверки: пути песочницы и папки сборки заменены метками, остальное как есть.
+    build_log = child_process.stdout.replace(str(sandbox_root), "<ROOT>").replace(str(out_dir), "<OUT>")
+    (out_dir / "log.txt").write_text(build_log, encoding="utf-8")
+    print(build_log, end="")
+
+    merged_audit = _merge_audit(out_dir)
+    (out_dir / "written_files.txt").write_text("\n".join(sorted(merged_audit["writes"])) + "\n", encoding="utf-8")
+    (out_dir / "reads.txt").write_text("\n".join(sorted(merged_audit["reads"])) + "\n", encoding="utf-8")
+    (out_dir / "missing.txt").write_text("\n".join(sorted(merged_audit["missing"])) + "\n", encoding="utf-8")
+    (out_dir / "network_misses.txt").write_text("".join(network_miss + "\n" for network_miss in merged_audit["network_misses"]),
+                                                encoding="utf-8")
+    problems = []
+    capture_gap_paths = sorted(missing_path for missing_path in merged_audit["missing"]
+                               if not missing_path.endswith(".py") and (REAL_ROOT / missing_path).exists())
+    for problem_name, problem_items in (("capture_gaps", capture_gap_paths),
+                                        ("outside_reads", sorted(merged_audit["outside_reads"])),
+                                        ("blocked", merged_audit["blocked"]),
+                                        ("network_misses", merged_audit["network_misses"])):
+        if problem_items:
+            (out_dir / f"{problem_name}.txt").write_text("\n".join(problem_items) + "\n", encoding="utf-8")
+            problems.append(f"{problem_name}: {len(problem_items)} → {out_dir / (problem_name + '.txt')}")
+
     written_relative_paths = _collect_writes(capture_dir / "data", sandbox_root, code_relative_paths, out_dir / "writes")
-    shutil.rmtree(sandbox_root)
-    print(f"записи сборки: {len(written_relative_paths)} → {out_dir / 'writes'}")
+    print(f"записано в этой сборке (аудит): {len(merged_audit['writes'])} → {out_dir / 'written_files.txt'}")
+    print(f"изменилось против снимка: {len(written_relative_paths)} → {out_dir / 'writes'}")
     for written_relative_path in written_relative_paths:
         print(f"  {written_relative_path}")
-    capture_gaps_path = out_dir / "capture_gaps.txt"
-    if capture_gaps_path.exists():
-        print(f"ВНИМАНИЕ: сборка искала файлы, которых нет в захвате, а в проекте они есть — {capture_gaps_path}")
-    return child_process.returncode
+    for problem in problems:
+        print(f"ПРОВАЛ СТЕНДА — {problem}")
+    return 1 if problems or child_process.returncode else 0
 
 
 # ─────────────────────────────────────────────────────────────
-# Сборка: ребёнок (cwd = песочница)
+# Сборка: ребёнок (cwd = песочница, sitecustomize уже заморозил время и закрыл сеть)
 # ─────────────────────────────────────────────────────────────
+# Вторая сборка в том же процессе — на час позже, на тех же данных: ловит кэши модулей (KLINES_CACHE, _BG_CACHE
+# render_accuracy), которые переживают сборку.
+BUILD_ROUNDS = ((1, 0), (2, 3600))
+
+
 def _child(capture_dir: Path, out_dir: Path) -> int:
-    import builtins
-    import datetime as datetime_module
     import pickle
-    import random
-    import runpy
-    import socket
-    import time
     import traceback
 
-    sandbox_root = Path.cwd().resolve()
-    sandbox_root_text = str(sandbox_root) + os.sep
-    out_dir_text = str(out_dir) + os.sep
-    real_root_text = str(REAL_ROOT) + os.sep
+    import sitecustomize
+
+    sandbox_root = Path.cwd()
     manifest = json.loads((capture_dir / "manifest.json").read_text(encoding="utf-8"))
-    net_stub = json.loads((capture_dir / "net.json").read_text(encoding="utf-8"))
-    frozen_timestamp = datetime_module.datetime.fromisoformat(manifest["frozen_at"].replace("Z", "+00:00")).timestamp()
+    frozen_timestamp = float(os.environ["GOLDEN_FROZEN_AT"])
 
-    # ── sys.path: только песочница. Настоящий корень и его папки (project_paths.pth в venv, папка стенда)
-    # убираются, чтобы ни один модуль не импортировался из рабочего дерева. Пакеты venv (.venv внутри корня) остаются.
-    venv_root_text = str(REAL_ROOT / ".venv") + os.sep
-    sys.path[:] = [sys_path_entry for sys_path_entry in sys.path
-                   if not (os.path.realpath(sys_path_entry or os.getcwd()) + os.sep).startswith(real_root_text)
-                   or (os.path.realpath(sys_path_entry) + os.sep).startswith(venv_root_text)]
-    sys.path[0:0] = [str(sandbox_root)] + [str(sandbox_root / code_dir) for code_dir in CODE_DIRS]
-    sys.dont_write_bytecode = True
-
-    # ── Время заморожено на моменте снимка (snapshot.timestamp; без входа — timestamp output/latest.json).
-    # Подмена до импорта модулей проекта: `from time import time` и `from datetime import datetime` берут подменённое.
-    real_gmtime, real_localtime, real_strftime, real_ctime = time.gmtime, time.localtime, time.strftime, time.ctime
-    time.time = lambda: frozen_timestamp
-    time.time_ns = lambda: int(frozen_timestamp * 1_000_000_000)
-    time.gmtime = lambda seconds=None: real_gmtime(frozen_timestamp if seconds is None else seconds)
-    time.localtime = lambda seconds=None: real_localtime(frozen_timestamp if seconds is None else seconds)
-    time.ctime = lambda seconds=None: real_ctime(frozen_timestamp if seconds is None else seconds)
-    time.strftime = lambda time_format, time_tuple=None: real_strftime(
-        time_format, real_localtime(frozen_timestamp) if time_tuple is None else time_tuple)
-    real_datetime_class, real_date_class = datetime_module.datetime, datetime_module.date
-
-    class FrozenDateTime(real_datetime_class):
-        @classmethod
-        def now(cls, tz=None):
-            return cls.fromtimestamp(frozen_timestamp, tz)
-
-        @classmethod
-        def utcnow(cls):
-            return cls.fromtimestamp(frozen_timestamp, datetime_module.timezone.utc).replace(tzinfo=None)
-
-        @classmethod
-        def today(cls):
-            return cls.fromtimestamp(frozen_timestamp)
-
-    class FrozenDate(real_date_class):
-        @classmethod
-        def today(cls):
-            return cls.fromtimestamp(frozen_timestamp)
-
-    datetime_module.datetime = FrozenDateTime
-    datetime_module.date = FrozenDate
-
-    random.seed(0)
-
-    # ── Сеть закрыта на уровне сокета: любой запрос мимо подмен ниже падает, а не уходит наружу.
-    def refuse_network(*_arguments, **_keyword_arguments):
-        raise OSError("стенд: сеть запрещена")
-
-    socket.socket.connect = refuse_network
-    socket.socket.connect_ex = refuse_network
-    socket.create_connection = refuse_network
-    socket.getaddrinfo = refuse_network
-
-    # ── Подпроцессы (say, afconvert, git) — ничего не запускается, код возврата 0, вывода нет.
-    def no_op_run(process_arguments, *_arguments, **keyword_arguments):
-        empty_output = "" if keyword_arguments.get("text") or keyword_arguments.get("encoding") else b""
-        return subprocess.CompletedProcess(process_arguments, 0, empty_output, empty_output)
-
-    def refuse_popen(*_arguments, **_keyword_arguments):
-        raise OSError("стенд: подпроцессы запрещены")
-
-    subprocess.run = no_op_run
-    subprocess.call = lambda *_arguments, **_keyword_arguments: 0
-    subprocess.check_call = lambda *_arguments, **_keyword_arguments: 0
-    subprocess.check_output = lambda *_arguments, **keyword_arguments: (
-        "" if keyword_arguments.get("text") or keyword_arguments.get("encoding") else b"")
-    subprocess.Popen = refuse_popen
-    os.system = lambda _command: 0
-
-    # ── Аудит файлов. Запись вне песочницы и папки сборки — PermissionError (в журнал blocked_writes);
-    # чтения песочницы — в reads.txt; чтение настоящего корня — в outside_reads.txt (утечка мимо песочницы);
-    # открытия и проверки отсутствующих путей песочницы — в missing.txt (по нему родитель ищет дыры захвата).
-    audit_state = {"active": True}
-    sandbox_reads, outside_reads, missing_paths, blocked_writes = set(), set(), set(), []
-    write_open_flags = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
-
-    def absolute_path_text(path_value) -> str | None:
-        if isinstance(path_value, int):
-            return None
-        if isinstance(path_value, bytes):
-            path_value = path_value.decode(errors="replace")
-        return os.path.abspath(os.fspath(path_value))
-
-    def write_allowed(path_text: str) -> bool:
-        return path_text.startswith(sandbox_root_text) or path_text.startswith(out_dir_text)
-
-    def audit_hook(event_name, event_arguments):
-        if not audit_state["active"]:
-            return
-        if event_name == "open":
-            path_text = absolute_path_text(event_arguments[0])
-            if path_text is None:
-                return
-            open_mode, open_flags = event_arguments[1], event_arguments[2]
-            is_write = (any(mode_char in open_mode for mode_char in "wax+") if isinstance(open_mode, str)
-                        else bool((open_flags or 0) & write_open_flags))
-            if is_write:
-                if not write_allowed(path_text):
-                    blocked_writes.append(path_text)
-                    raise PermissionError(f"стенд: запись вне песочницы запрещена: {path_text}")
-                return
-            if path_text.startswith(sandbox_root_text):
-                relative_path_text = path_text[len(sandbox_root_text):]
-                if os.path.exists(path_text):
-                    sandbox_reads.add(relative_path_text)
-                elif "__pycache__" not in relative_path_text:
-                    missing_paths.add(relative_path_text)
-            elif path_text.startswith(real_root_text) and not path_text.startswith(venv_root_text):
-                outside_reads.add(path_text)
-        elif event_name in ("os.rename", "os.remove", "os.rmdir", "os.mkdir", "os.truncate", "os.link", "os.symlink"):
-            for path_value in event_arguments[:2]:
-                if isinstance(path_value, (str, bytes, os.PathLike)):
-                    path_text = absolute_path_text(path_value)
-                    if not write_allowed(path_text):
-                        blocked_writes.append(path_text)
-                        raise PermissionError(f"стенд: {event_name} вне песочницы запрещён: {path_text}")
-
-    sys.addaudithook(audit_hook)
-
-    real_stat = os.stat
-
-    def recording_stat(path_value, *arguments, **keyword_arguments):
-        try:
-            return real_stat(path_value, *arguments, **keyword_arguments)
-        except FileNotFoundError:
-            path_text = absolute_path_text(path_value)
-            if audit_state["active"] and path_text is not None and path_text.startswith(sandbox_root_text) \
-                    and "__pycache__" not in path_text:
-                missing_paths.add(path_text[len(sandbox_root_text):])
-            raise
-
-    os.stat = recording_stat
-
-    # ── Подмены сети в модулях проекта: get_json → None (как сбой запроса, без ретраев и пауз),
-    # get_klines → исключение (карточка берёт архив), get_btc_* → значения захвата (net.json).
     import project_paths  # noqa: F401
-    import core_http
-    import core_binance
+    from core_binance import KLINES_CACHE
+    network_pickle_path = capture_dir / NETWORK_PICKLE_NAME
+    if network_pickle_path.exists():
+        with open(network_pickle_path, "rb") as network_pickle_file:
+            KLINES_CACHE._data.update(pickle.load(network_pickle_file))
+    from core_config import REPORT_PATH
+    from core_http import log
+    from sources_storage import write_atomic
 
-    def stub_get_json(*_arguments, **_keyword_arguments):
-        return None
-
-    def stub_get_klines(*_arguments, **_keyword_arguments):
-        raise ConnectionError("стенд: свечей с биржи нет")
-
-    def stub_get_btc_context():
-        return dict(net_stub["get_btc_context"])
-
-    def stub_get_btc_dominance():
-        return net_stub["get_btc_dominance"]
-
-    network_stubs = {"get_json": stub_get_json, "get_klines": stub_get_klines,
-                     "get_btc_context": stub_get_btc_context, "get_btc_dominance": stub_get_btc_dominance}
-    real_network_functions = {id(core_http.get_json): stub_get_json, id(core_binance.get_klines): stub_get_klines,
-                              id(core_binance.get_btc_context): stub_get_btc_context,
-                              id(core_binance.get_btc_dominance): stub_get_btc_dominance}
-    core_http.get_json = stub_get_json
-    for stub_name in ("get_json", "get_klines", "get_btc_context", "get_btc_dominance"):
-        setattr(core_binance, stub_name, network_stubs[stub_name])
-
-    # Модули, которые взяли эти функции через `from … import` при своём импорте: импортировать всё, что зовут
-    # сборки, и заменить в их пространствах имён оригиналы на подмены (ленивые импорты внутри функций берут
-    # уже подменённый атрибут core_binance).
-    for render_module_name in ("render_page", "render_intro", "render_accuracy", "render_book", "fast_state",
-                               "render_orbit", "render_dashboard", "render_coin", "lab_junctions", "lab_pick_top"):
-        __import__(render_module_name)
-    for loaded_module in list(sys.modules.values()):
-        loaded_module_file = getattr(loaded_module, "__file__", None) or ""
-        if not loaded_module_file.startswith(sandbox_root_text):
-            continue
-        for attribute_name, attribute_value in list(vars(loaded_module).items()):
-            if id(attribute_value) in real_network_functions:
-                setattr(loaded_module, attribute_name, real_network_functions[id(attribute_value)])
-
-    pages_dir = out_dir / "pages"
-    pages_dir.mkdir(parents=True)
     part_results = {}
 
     def run_part(part_name, part_function):
         try:
             part_function()
             part_results[part_name] = "ok"
-        except BaseException as part_error:  # noqa: BLE001 — сбой части пишется в parts.json и сверяется как результат
+        except Exception as part_error:  # noqa: BLE001 — сбой части пишется в parts.json и сверяется как результат
             part_results[part_name] = f"{type(part_error).__name__}: {part_error}"
-            (out_dir / "errors").mkdir(exist_ok=True)
-            (out_dir / "errors" / f"{part_name}.txt").write_text(traceback.format_exc(), encoding="utf-8")
-
-    def write_page(page_name, page_html):
-        (pages_dir / page_name).write_text(page_html, encoding="utf-8")
+            print(f"[стенд] {part_name}: {traceback.format_exc()}")
 
     input_pickle_path = capture_dir / INPUT_PICKLE_NAME
-    if input_pickle_path.exists():
-        def build_main_pages():
-            from render_page import build_pages
-            with open(input_pickle_path, "rb") as input_pickle_file:
-                input_candidates, input_snapshot = pickle.load(input_pickle_file)
-            for page_name, page_html in build_pages(input_candidates, input_snapshot).items():
-                write_page(page_name, page_html)
-        run_part("build_pages", build_main_pages)
-    else:
-        part_results["build_pages"] = NO_INPUT_MESSAGE
-        print(NO_INPUT_MESSAGE, file=sys.stderr)
+    if not input_pickle_path.exists():
+        print(NO_INPUT_MESSAGE)
 
-    def build_intro():
-        from render_intro import render_intro
-        write_page("intro.html", render_intro())
+    def run_sandbox_script(script_arguments):
+        script_process = subprocess.run([sys.executable] + script_arguments, capture_output=True, text=True)
+        print(f"[стенд] {' '.join(script_arguments[:3])} → код {script_process.returncode}")
+        print(script_process.stdout + script_process.stderr, end="")
+        if script_process.returncode != 0:
+            raise RuntimeError(f"код возврата {script_process.returncode}")
 
-    def build_accuracy():
-        from render_accuracy import render_accuracy
-        write_page("accuracy.html", render_accuracy())
+    for round_number, round_offset_seconds in BUILD_ROUNDS:
+        sitecustomize.set_frozen(frozen_timestamp + round_offset_seconds)
+        print(f"[стенд] сборка {round_number}: время +{round_offset_seconds} с")
+        round_pages_dir = out_dir / "pages" / f"round{round_number}"
+        round_pages_dir.mkdir(parents=True)
+        pages = {}
 
-    def run_script(script_relative_path, script_arguments):
-        saved_argv = sys.argv
-        sys.argv = [str(sandbox_root / script_relative_path)] + script_arguments
-        try:
-            runpy.run_path(str(sandbox_root / script_relative_path), run_name="__main__")
-        except SystemExit as script_exit:
-            if script_exit.code not in (None, 0):
-                raise
-        finally:
-            sys.argv = saved_argv
+        # Как run.render_report: build_pages → интро → точность → запись документов → журнал подпроцессом.
+        if input_pickle_path.exists():
+            def build_main_pages():
+                from render_page import build_pages
+                with open(input_pickle_path, "rb") as input_pickle_file:
+                    input_candidates, input_snapshot = pickle.load(input_pickle_file)
+                pages.update(build_pages(input_candidates, input_snapshot))
+            run_part(f"r{round_number}.build_pages", build_main_pages)
+        else:
+            part_results[f"r{round_number}.build_pages"] = NO_INPUT_MESSAGE
 
-    def build_journal():
-        # Как run.render_report: render/render_journal.py --out <каталог отчёта>/journal.html
-        run_script("render/render_journal.py", ["--out", str(sandbox_root / "journal.html")])
-        write_page("journal.html", (sandbox_root / "journal.html").read_text(encoding="utf-8"))
+        def build_intro():
+            from render_intro import render_intro
+            pages["intro.html"] = render_intro()
 
-    def build_book():
-        # Как fast_state: render_book.render_book() → book.html
-        import render_book
-        write_page("book.html", render_book.render_book())
+        def build_accuracy():
+            from render_accuracy import render_accuracy
+            pages["accuracy.html"] = render_accuracy()
 
-    run_part("intro", build_intro)
-    run_part("accuracy", build_accuracy)
-    run_part("journal", build_journal)
-    run_part("book", build_book)
+        run_part(f"r{round_number}.intro", build_intro)
+        run_part(f"r{round_number}.accuracy", build_accuracy)
+        for page_name, page_html in pages.items():
+            write_atomic(REPORT_PATH if page_name == "index.html" else REPORT_PATH.parent / page_name, page_html)
 
-    # Поток: как run.py — make_flow.py --coin <монета> --archive cq_v2 --svg-out output/flow/<монета>.svg;
-    # первая монета ещё и страницей flow.html.
-    for flow_coin_index, flow_coin in enumerate(manifest["flow_coins"]):
-        flow_arguments = ["--coin", flow_coin, "--archive", str(sandbox_root / "cq_v2"),
-                          "--svg-out", str(sandbox_root / "output" / "flow" / f"{flow_coin}.svg")]
-        if flow_coin_index == 0:
-            flow_arguments += ["--page-out", str(sandbox_root / "flow.html")]
+        def build_journal():
+            # Как run.py: render/render_journal.py --out <каталог отчёта>/journal.html подпроцессом.
+            run_sandbox_script([str(sandbox_root / "render" / "render_journal.py"), "--out", str(REPORT_PATH.parent / "journal.html")])
+            log("→ Журнал прогнозов: собран")
 
-        def build_flow(flow_arguments=flow_arguments, flow_coin_index=flow_coin_index):
-            run_script("render/make_flow.py", flow_arguments)
+        def build_book():
+            # Как fast_state: отдельный процесс, render_book.render_book() → book.html через .tmp и replace.
+            run_sandbox_script(["-c", "import project_paths, render_book\n"
+                                      "from core_config import BASE_DIR\n"
+                                      "book_path = BASE_DIR / 'book.html'; tmp_path = book_path.with_suffix('.tmp')\n"
+                                      "tmp_path.write_text(render_book.render_book(), encoding='utf-8'); tmp_path.replace(book_path)"])
+
+        run_part(f"r{round_number}.journal", build_journal)
+        run_part(f"r{round_number}.book", build_book)
+
+        # Поток — как run.py: make_flow.py --coin <монета> --archive cq_v2 --svg-out output/flow/<монета>.svg;
+        # первая монета ещё и страницей flow.html.
+        for flow_coin_index, flow_coin in enumerate(manifest["flow_coins"]):
+            flow_arguments = [str(sandbox_root / "render" / "make_flow.py"), "--coin", flow_coin,
+                              "--archive", str(sandbox_root / "cq_v2"),
+                              "--svg-out", str(sandbox_root / "output" / "flow" / f"{flow_coin}.svg")]
             if flow_coin_index == 0:
-                write_page("flow.html", (sandbox_root / "flow.html").read_text(encoding="utf-8"))
-        run_part(f"flow_{flow_coin}", build_flow)
+                flow_arguments += ["--page-out", str(sandbox_root / "flow.html")]
+            run_part(f"r{round_number}.flow_{flow_coin}", lambda flow_arguments=flow_arguments: run_sandbox_script(flow_arguments))
 
-    audit_state["active"] = False
+        for page_name in sorted(set(pages) | {"journal.html", "book.html", "flow.html"}):
+            page_path = REPORT_PATH if page_name == "index.html" else REPORT_PATH.parent / page_name
+            shutil.copy2(page_path, round_pages_dir / page_name)
+
     (out_dir / "parts.json").write_text(json.dumps(part_results, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out_dir / "reads.txt").write_text("\n".join(sorted(sandbox_reads)) + "\n", encoding="utf-8")
-    (out_dir / "missing.txt").write_text("\n".join(sorted(missing_paths)) + "\n", encoding="utf-8")
-    capture_gap_paths = sorted(missing_path for missing_path in missing_paths
-                               if not missing_path.startswith(("__pycache__", "render/", "core/", "screener/", "bot/", "tools/"))
-                               and (REAL_ROOT / missing_path).exists())
-    if capture_gap_paths:
-        (out_dir / "capture_gaps.txt").write_text("\n".join(capture_gap_paths) + "\n", encoding="utf-8")
-    if outside_reads:
-        (out_dir / "outside_reads.txt").write_text("\n".join(sorted(outside_reads)) + "\n", encoding="utf-8")
-    if blocked_writes:
-        (out_dir / "blocked_writes.txt").write_text("\n".join(blocked_writes) + "\n", encoding="utf-8")
+    print("[стенд] части:")
     for part_name, part_result in part_results.items():
         print(f"  {part_name}: {part_result}")
     return 0 if all(part_result in ("ok", NO_INPUT_MESSAGE) for part_result in part_results.values()) else 1
 
 
 # ─────────────────────────────────────────────────────────────
-# Сравнение
+# Сравнение: всё побайтно; JSON-блоки разбираются только чтобы назвать место расхождения
 # ─────────────────────────────────────────────────────────────
-# Поля времени, которые сравнение не смотрит (по плану: ts, at, sources.*). Время в стенде заморожено,
-# поэтому маска нужна только для полей, которые пишутся не от часов процесса.
-MASKED_TIME_KEYS = {"ts", "at"}
-MASKED_SUBTREE_KEYS = {"sources"}
-MASK_VALUE = "<маска времени>"
-
 JSON_SCRIPT_PATTERN = re.compile(r'<script\b[^>]*type="application/json"[^>]*>(.*?)</script>', re.S)
-# JSON в присваиваниях внутри <script>: const D=… (accuracy), const BOOK=… (book), window.__DATA… нет.
+# JSON в присваиваниях внутри <script>: const D=… (render_accuracy), const BOOK=… (render_book).
 JSON_ASSIGNMENT_PATTERN = re.compile(r"\bconst (D|BOOK)=(?=[\[{])")
+COMPARED_FILES = ("parts.json", "log.txt", "written_files.txt", "network_misses.txt")
 MAX_REPORTED_DIFFERENCES = 10
-
-
-def _mask_time(json_value):
-    if isinstance(json_value, dict):
-        return {json_key: (MASK_VALUE if json_key in MASKED_TIME_KEYS or json_key in MASKED_SUBTREE_KEYS
-                           else _mask_time(json_item)) for json_key, json_item in json_value.items()}
-    if isinstance(json_value, list):
-        return [_mask_time(json_item) for json_item in json_value]
-    return json_value
 
 
 def _split_html(html_text: str) -> tuple[str, list]:
     """HTML → (текст с метками на месте JSON-блоков, список разобранных JSON-блоков)."""
-    json_blocks = []
-    json_spans = []
-    for json_script_match in JSON_SCRIPT_PATTERN.finditer(html_text):
-        json_spans.append((json_script_match.start(1), json_script_match.end(1)))
+    json_spans = [(json_script_match.start(1), json_script_match.end(1))
+                  for json_script_match in JSON_SCRIPT_PATTERN.finditer(html_text)]
     json_decoder = json.JSONDecoder()
     for json_assignment_match in JSON_ASSIGNMENT_PATTERN.finditer(html_text):
         _json_value, json_end = json_decoder.raw_decode(html_text, json_assignment_match.end())
         json_spans.append((json_assignment_match.end(), json_end))
-    html_parts = []
-    last_end = 0
+    html_parts, json_blocks, last_end = [], [], 0
     for json_start, json_end in sorted(json_spans):
         html_parts.append(html_text[last_end:json_start])
         html_parts.append(f"@@JSON{len(json_blocks)}@@")
@@ -632,14 +415,12 @@ def _first_object_difference(left_value, right_value, object_path: str) -> str |
             if item_difference:
                 return item_difference
         return None
-    if left_value != right_value:
+    if json.dumps(left_value, ensure_ascii=False) != json.dumps(right_value, ensure_ascii=False):
         return f"{object_path}: {json.dumps(left_value, ensure_ascii=False)[:200]} ≠ {json.dumps(right_value, ensure_ascii=False)[:200]}"
     return None
 
 
-def _text_difference(left_text: str, right_text: str) -> str | None:
-    if left_text == right_text:
-        return None
+def _text_difference(left_text: str, right_text: str) -> str:
     difference_position = next((char_index for char_index, (left_char, right_char) in enumerate(zip(left_text, right_text))
                                 if left_char != right_char), min(len(left_text), len(right_text)))
     fragment_start = max(0, difference_position - 200)
@@ -648,59 +429,46 @@ def _text_difference(left_text: str, right_text: str) -> str | None:
             f"    B: …{right_text[fragment_start:difference_position + 200]!r}…")
 
 
-def _compare_file(left_path: Path, right_path: Path) -> list[str]:
-    if left_path.suffix == ".html" or left_path.name.endswith(".html.appended"):
-        left_text, right_text = left_path.read_text(encoding="utf-8"), right_path.read_text(encoding="utf-8")
+def _describe_difference(left_path: Path, right_path: Path) -> str:
+    """Файлы уже разошлись побайтно — где именно: путь в JSON-блоке или фрагмент текста ±200 символов."""
+    left_text = left_path.read_bytes().decode(errors="replace")
+    right_text = right_path.read_bytes().decode(errors="replace")
+    if left_path.suffix == ".html":
         left_html, left_blocks = _split_html(left_text)
         right_html, right_blocks = _split_html(right_text)
-        file_differences = []
-        html_difference = _text_difference(left_html, right_html)
-        if html_difference:
-            file_differences.append(f"HTML вне JSON: {html_difference}")
+        if left_html != right_html:
+            return f"HTML вне JSON: {_text_difference(left_html, right_html)}"
         if len(left_blocks) != len(right_blocks):
-            file_differences.append(f"JSON-блоков {len(left_blocks)} ≠ {len(right_blocks)}")
+            return f"JSON-блоков {len(left_blocks)} ≠ {len(right_blocks)}"
         for block_index, (left_block, right_block) in enumerate(zip(left_blocks, right_blocks)):
-            block_difference = _first_object_difference(_mask_time(left_block), _mask_time(right_block), f"JSON{block_index}")
+            block_difference = _first_object_difference(left_block, right_block, f"JSON{block_index}")
             if block_difference:
-                file_differences.append(block_difference)
-        return file_differences
+                return block_difference
     if left_path.suffix == ".json":
-        object_difference = _first_object_difference(_mask_time(json.loads(left_path.read_text(encoding="utf-8"))),
-                                                     _mask_time(json.loads(right_path.read_text(encoding="utf-8"))), "$")
-        return [object_difference] if object_difference else []
-    if left_path.suffix == ".jsonl" or left_path.name.endswith(".jsonl.appended"):
-        left_lines = left_path.read_text(encoding="utf-8").splitlines()
-        right_lines = right_path.read_text(encoding="utf-8").splitlines()
-        if len(left_lines) != len(right_lines):
-            return [f"строк {len(left_lines)} ≠ {len(right_lines)}"]
-        for line_index, (left_line, right_line) in enumerate(zip(left_lines, right_lines)):
-            line_difference = _first_object_difference(_mask_time(json.loads(left_line)), _mask_time(json.loads(right_line)),
-                                                        f"строка {line_index + 1}")
-            if line_difference:
-                return [line_difference]
-        return []
-    left_bytes, right_bytes = left_path.read_bytes(), right_path.read_bytes()
-    if left_bytes == right_bytes:
-        return []
-    return [_text_difference(left_bytes.decode(errors="replace"), right_bytes.decode(errors="replace"))]
+        object_difference = _first_object_difference(json.loads(left_text), json.loads(right_text), "$")
+        if object_difference:
+            return object_difference
+    return _text_difference(left_text, right_text)
 
 
 def compare(left_out_dir: Path, right_out_dir: Path) -> int:
-    compared_relative_paths = set()
+    compared_relative_paths = set(COMPARED_FILES)
     for compared_subdir in ("pages", "writes"):
         for out_dir in (left_out_dir, right_out_dir):
             compared_relative_paths |= {compared_path.relative_to(out_dir).as_posix()
                                         for compared_path in (out_dir / compared_subdir).rglob("*") if compared_path.is_file()}
-    compared_relative_paths.add("parts.json")
     differences = []
+    for out_label, out_dir in (("A", left_out_dir), ("B", right_out_dir)):
+        if (out_dir / "network_misses.txt").read_text(encoding="utf-8").strip():
+            differences.append(f"{out_label}: запросы мимо записи сети — {out_dir / 'network_misses.txt'}")
     for compared_relative_path in sorted(compared_relative_paths):
         left_path, right_path = left_out_dir / compared_relative_path, right_out_dir / compared_relative_path
         if not left_path.exists() or not right_path.exists():
             differences.append(f"{compared_relative_path}: есть только в {'B' if not left_path.exists() else 'A'}")
-            continue
-        differences += [f"{compared_relative_path}: {file_difference}" for file_difference in _compare_file(left_path, right_path)]
+        elif left_path.read_bytes() != right_path.read_bytes():
+            differences.append(f"{compared_relative_path}: {_describe_difference(left_path, right_path)}")
     if not differences:
-        print(f"совпадает ({len(compared_relative_paths)} файлов)")
+        print(f"совпадает ({len(compared_relative_paths)} файлов побайтно)")
         return 0
     print(f"РАСХОЖДЕНИЙ: {len(differences)}")
     for difference in differences[:MAX_REPORTED_DIFFERENCES]:
@@ -709,55 +477,73 @@ def compare(left_out_dir: Path, right_out_dir: Path) -> int:
 
 
 # ─────────────────────────────────────────────────────────────
-# Скриншоты
+# Скриншоты (вспомогательная проверка; решает побайтная сверка)
 # ─────────────────────────────────────────────────────────────
 CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
+# Первый скрипт страницы: Date на замороженном моменте сборки, Math.random с затравкой — частицы и «сейчас»
+# одинаковы между снимками. Вставляется только в копии shots/_pages/, страницы сборки не трогает.
+SHOT_FREEZE_SCRIPT = """<script>(function(){var T=%d,R=Date;function D(){if(!(this instanceof D))return new R(T).toString();
+return arguments.length?new (Function.prototype.bind.apply(R,[null].concat([].slice.call(arguments))))():new R(T);}
+D.prototype=R.prototype;D.now=function(){return T;};D.UTC=R.UTC;D.parse=R.parse;window.Date=D;
+var s=1;Math.random=function(){s=(s*16807)%%2147483647;return (s-1)/2147483646;};})();</script>"""
 
-def _coin_shot_symbols(coin_page_path: Path, capture_dir: Path) -> list[tuple[str, str]]:
-    """Монеты для coin.html#<ТИКЕР>: первая очереди, одна из недельной очереди, одна без данных (нет истории и быстрого слоя)."""
-    _coin_html, coin_blocks = _split_html(coin_page_path.read_text(encoding="utf-8"))
-    coin_data = coin_blocks[0]
+
+def _coin_shot_tickers(coin_page_path: Path, capture_dir: Path) -> list[tuple[str, str]]:
+    """coin.html#<ТИКЕР>: первая очереди, одна из недельной очереди, одна без данных (нет истории и быстрого слоя)."""
+    coin_data = _split_html(coin_page_path.read_text(encoding="utf-8"))[1][0]
     star_tickers = [str(coin_star.get("t") or "").upper() for coin_star in coin_data["stars"]]
-    shot_symbols = []
-    queue_first_ticker = next((_coin_base(first_symbol).upper() for first_symbol in coin_data.get("firsts") or []
-                               if _coin_base(first_symbol).upper() in star_tickers), star_tickers[0])
-    shot_symbols.append(("first", queue_first_ticker))
+    shot_tickers = [("first", next((first_symbol.removesuffix("USDT") for first_symbol in coin_data.get("firsts") or []
+                                    if first_symbol.removesuffix("USDT") in star_tickers), star_tickers[0]))]
     queue_week_path = capture_dir / "data" / "output" / "queue_week_tg.json"
-    week_tickers = [_coin_base(week_symbol).upper() for week_symbol in
-                    (json.loads(queue_week_path.read_text(encoding="utf-8")).get("coins") or {})] if queue_week_path.exists() else []
-    week_ticker = next((week_ticker for week_ticker in week_tickers if week_ticker in star_tickers), None)
+    week_symbols = list((json.loads(queue_week_path.read_text(encoding="utf-8")).get("coins") or {})) if queue_week_path.exists() else []
+    week_ticker = next((week_symbol.removesuffix("USDT") for week_symbol in week_symbols
+                        if week_symbol.removesuffix("USDT") in star_tickers), None)
     if week_ticker:
-        shot_symbols.append(("week", week_ticker))
+        shot_tickers.append(("week", week_ticker))
     no_data_ticker = next((star_ticker for star_ticker in star_tickers
                            if not (coin_data.get("hist") or {}).get(star_ticker)
                            and not (coin_data.get("fast") or {}).get(star_ticker + "USDT")), None)
     if no_data_ticker:
-        shot_symbols.append(("nodata", no_data_ticker))
-    return shot_symbols
+        shot_tickers.append(("nodata", no_data_ticker))
+    return shot_tickers
 
 
-def shots(out_dir: Path, capture_dir: Path | None) -> int:
+def shots(out_dir: Path, capture_dir: Path) -> int:
+    from datetime import datetime
     out_dir = out_dir.resolve()
     shots_dir = out_dir / "shots"
-    shots_dir.mkdir(exist_ok=True)
-    chrome_profile_dir = out_dir / "chrome_profile"
-    shot_targets = [(page_path.stem, page_path.as_uri()) for page_path in sorted((out_dir / "pages").glob("*.html"))]
-    coin_page_path = out_dir / "pages" / "coin.html"
-    if coin_page_path.exists():
-        if capture_dir is None:
-            raise SystemExit("для coin.html#<ТИКЕР> нужен --capture-dir (недельная очередь берётся из захвата)")
-        for shot_kind, shot_ticker in _coin_shot_symbols(coin_page_path, capture_dir):
-            shot_targets.append((f"coin_{shot_kind}_{shot_ticker}", f"{coin_page_path.as_uri()}#{shot_ticker}"))
+    # Копии страниц со скриптом заморозки кладутся в клон снимка рядом с теми же файлами, что у живой страницы
+    # (фон, fast_site); клон отдельный от песочницы сборки, чтобы не менять её содержимое после сверки записей.
+    shot_root = shots_dir / "_root"
+    shots_dir.mkdir()
+    subprocess.run(["cp", "-cpR", str(capture_dir / "data"), str(shot_root)], check=True)
+    manifest = json.loads((capture_dir / "manifest.json").read_text(encoding="utf-8"))
+    frozen_ms = int(datetime.fromisoformat(manifest["frozen_at"].replace("Z", "+00:00")).timestamp() * 1000)
+    freeze_script = SHOT_FREEZE_SCRIPT % frozen_ms
+    shot_targets = []
+    for page_path in sorted((out_dir / "pages" / "round1").glob("*.html")):
+        shot_copy_path = shot_root / page_path.name
+        page_text = page_path.read_text(encoding="utf-8")
+        head_match = re.search(r"<head[^>]*>", page_text, re.I)
+        insert_position = head_match.end() if head_match else 0
+        shot_copy_path.write_text(page_text[:insert_position] + freeze_script + page_text[insert_position:], encoding="utf-8")
+        shot_targets.append((page_path.stem, shot_copy_path.as_uri()))
+        if page_path.name == "coin.html":
+            for shot_kind, shot_ticker in _coin_shot_tickers(page_path, capture_dir):
+                shot_targets.append((f"coin_{shot_kind}_{shot_ticker}", f"{shot_copy_path.as_uri()}#{shot_ticker}"))
+    chrome_profile_dir = shots_dir / "_chrome_profile"
     for shot_name, shot_url in shot_targets:
         shot_path = shots_dir / f"{shot_name}.png"
-        # --host-resolver-rules: ни одно имя не разрешается — шрифты и прочее из сети не грузятся, сеть закрыта.
+        # --host-resolver-rules: ни одно внешнее имя не разрешается — сеть закрыта (шрифты Google не грузятся).
+        # --allow-file-access-from-files: flow.html берёт output/flow/<монета>.svg запросом, по file:// без флага пусто.
         subprocess.run([CHROME_PATH, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1600,1000",
-                        "--virtual-time-budget=4000", f"--user-data-dir={chrome_profile_dir}",
-                        "--host-resolver-rules=MAP * ~NOTFOUND", f"--screenshot={shot_path}", shot_url],
+                        "--virtual-time-budget=4000", f"--user-data-dir={chrome_profile_dir}", "--allow-file-access-from-files",
+                        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", f"--screenshot={shot_path}", shot_url],
                        check=True, capture_output=True)
         print(f"  {shot_path}")
     shutil.rmtree(chrome_profile_dir)
+    shutil.rmtree(shot_root)
     return 0
 
 
@@ -765,12 +551,13 @@ def main() -> int:
     if len(sys.argv) == 4 and sys.argv[1] == "--_child":
         return _child(Path(sys.argv[2]), Path(sys.argv[3]))
     argument_parser = argparse.ArgumentParser(description="стенд сверки страниц (MVC_PLAN, шаг 1)")
-    argument_parser.add_argument("--capture", type=Path, help="снять захват данных в папку")
-    argument_parser.add_argument("--render", type=Path, help="папка захвата для сборки")
+    argument_parser.add_argument("--capture", type=Path, help="снять снимок данных в новую папку")
+    argument_parser.add_argument("--render", type=Path, help="папка снимка для сборки")
     argument_parser.add_argument("--out", type=Path, help="папка результата сборки (новая)")
+    argument_parser.add_argument("--code-rev", help="код из коммита (git archive), по умолчанию — рабочее дерево")
     argument_parser.add_argument("--compare", type=Path, nargs=2, help="две папки сборки")
     argument_parser.add_argument("--shots", type=Path, help="папка сборки для скриншотов")
-    argument_parser.add_argument("--capture-dir", type=Path, help="захват (для --shots: недельная очередь)")
+    argument_parser.add_argument("--capture-dir", type=Path, help="снимок (для --shots)")
     parsed_arguments = argument_parser.parse_args()
     if parsed_arguments.capture:
         capture(parsed_arguments.capture.resolve())
@@ -778,11 +565,13 @@ def main() -> int:
     if parsed_arguments.render:
         if not parsed_arguments.out:
             argument_parser.error("--render требует --out")
-        return render(parsed_arguments.render, parsed_arguments.out)
+        return render(parsed_arguments.render, parsed_arguments.out, parsed_arguments.code_rev)
     if parsed_arguments.compare:
         return compare(*[compare_dir.resolve() for compare_dir in parsed_arguments.compare])
     if parsed_arguments.shots:
-        return shots(parsed_arguments.shots, parsed_arguments.capture_dir.resolve() if parsed_arguments.capture_dir else None)
+        if not parsed_arguments.capture_dir:
+            argument_parser.error("--shots требует --capture-dir")
+        return shots(parsed_arguments.shots, parsed_arguments.capture_dir.resolve())
     argument_parser.print_help()
     return 2
 

@@ -541,6 +541,21 @@ def render_report(candidates: list[Candidate], snapshot: RunSnapshot) -> bool:
     except Exception as e:
         _issue("Экран точности", f"{type(e).__name__}: {e}")
 
+    # СЕТЬ ДЛЯ СТЕНДА СВЕРКИ (01.12): под RENDER_GOLDEN_DUMP — кэш запросов прогона ПОСЛЕ сборки страниц
+    # (30m-свечи карточки, BTC 1d, доминация CoinGecko). Стенд отдаёт сеть только из этой записи.
+    if os.environ.get("RENDER_GOLDEN_DUMP"):
+        try:
+            import pickle
+            from core_binance import KLINES_CACHE
+            golden_network_path = BASE_DIR / "output" / "render_golden_klines.pkl"
+            with KLINES_CACHE._lock:
+                golden_network_records = dict(KLINES_CACHE._data)
+            with open(golden_network_path, "wb") as golden_network_file:
+                pickle.dump(golden_network_records, golden_network_file)
+            log(f"→ Сеть стенда сверки: {golden_network_path} ({KLINES_CACHE.size()} записей)")
+        except Exception as e:
+            log(f"✗ Сеть стенда сверки не записана: {type(e).__name__}: {e}")
+
     # Сборка ВСЕХ документов идёт до первой записи. Иначе падение на
     # третьем экране оставило бы на диске два новых файла и один
     # вчерашний — отчёт, склеенный из двух прогонов, где сводка
