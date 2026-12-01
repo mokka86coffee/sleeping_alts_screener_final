@@ -22174,3 +22174,16 @@
 {"t": 1796077743057, "sym": "USELESSUSDT", "side": "short", "usd": 226.86, "px": 0.0819, "src": "okx"}
 {"t": 1796077745129, "sym": "USELESSUSDT", "side": "short", "usd": 22.93, "px": 0.08191, "src": "okx"}
 {"t": 1796077824648, "sym": "BTCUSDT", "side": "long", "usd": 46503.55, "px": 58857.8, "src": "okx"}
+{"t": 1796079129145, "sym": "BTCUSDT", "side": "short", "usd": 414.03, "px": 59146.5, "src": "okx"}
+{"t": 1796079146994, "sym": "BTCUSDT", "side": "short", "usd": 1420.69, "px": 59195.4, "src": "okx"}
+{"t": 1796079178750, "sym": "BTCUSDT", "side": "short", "usd": 1871.75, "px": 59232.6, "src": "okx"}
+{"t": 1796079181221, "sym": "ETHUSDT", "side": "short", "usd": 214.0, "px": 1658.93, "src": "okx"}
+{"t": 1796079182634, "sym": "ETHUSDT", "side": "short", "usd": 673555.97, "px": 1659.34, "src": "okx"}
+{"t": 1796079279066, "sym": "RIVERUSDT", "side": "short", "usd": 0.83, "px": 0.7502, "src": "okx"}
+{"t": 1796079797475, "sym": "BTCUSDT", "side": "short", "usd": 1515.38, "px": 59426.7, "src": "okx"}
+{"t": 1796079864815, "sym": "BTCUSDT", "side": "short", "usd": 2731.23, "px": 59504.0, "src": "okx"}
+{"t": 1796079865124, "sym": "ETHUSDT", "side": "short", "usd": 8937.45, "px": 1665.26, "src": "okx"}
+{"t": 1796079865422, "sym": "BTCUSDT", "side": "short", "usd": 59.54, "px": 59541.3, "src": "okx"}
+{"t": 1796079961419, "sym": "PUMPUSDT", "side": "short", "usd": 11.05, "px": 0.002762, "src": "okx"}
+{"t": 1796079964650, "sym": "SOXLUSDT", "side": "short", "usd": 66.64, "px": 40.39, "src": "okx"}
+{"t": 1796079967470, "sym": "ZECUSDT", "side": "short", "usd": 1459.22, "px": 829.1, "src": "okx"}

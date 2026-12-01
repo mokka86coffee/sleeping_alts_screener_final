@@ -505,6 +505,19 @@ def render_report(candidates: list[Candidate], snapshot: RunSnapshot) -> bool:
         log(f"Рендер недоступен, отчёт не собран: {e}")
         return False
 
+    # ВХОД ДЛЯ СТЕНДА СВЕРКИ СТРАНИЦ (01.12, claude/research/render_golden.py): под RENDER_GOLDEN_DUMP
+    # прогон кладёт (candidates, snapshot) ДО build_pages — сборка дописывает поля в кандидатов.
+    # Без переменной ничего не пишется; сбой выгрузки не роняет отчёт.
+    if os.environ.get("RENDER_GOLDEN_DUMP"):
+        try:
+            import pickle
+            golden_input_path = BASE_DIR / "output" / "render_golden_input.pkl"
+            with open(golden_input_path, "wb") as golden_input_file:
+                pickle.dump((candidates, snapshot), golden_input_file)
+            log(f"→ Вход стенда сверки: {golden_input_path}")
+        except Exception as e:
+            log(f"✗ Вход стенда сверки не записан: {type(e).__name__}: {e}")
+
     try:
         pages = build_pages(candidates, snapshot)
     except Exception as e:
