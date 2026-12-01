@@ -27,8 +27,11 @@
 
 ## Нельзя сломать
 
-Открытие и закрытие сделок быстрым ботом (fast_tier, bot/paper_book_base, bingx_trader), книга book.html,
-орбита fast_site/index.html (8765), очередь intro.html, журнал accuracy.html.
+По важности (владелец 01.12: «важнее этой карточки ничего на сайте нет, кроме быстрого бота»):
+1. Открытие и закрытие сделок быстрым ботом (fast_tier, bot/paper_book_base, bingx_trader).
+2. Карточка монеты coin.html (render_coin) — весь функционал медленного бота; собирается цепочкой render_page.build_pages
+   (build_slices → orbit_market → build_stars), поэтому эта цепочка тоже живая, хоть дашборд и не нужен.
+3. Книга book.html, орбита fast_site/index.html (8765), очередь intro.html, журнал accuracy.html.
 
 ## Две части
 

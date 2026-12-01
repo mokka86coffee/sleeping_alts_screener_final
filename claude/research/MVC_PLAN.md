@@ -57,6 +57,17 @@ payload coinData целиком (все монеты) побайтно/как о
     IMP "≥2.2×" vs 3.0); лидер FLOW в analytics_leaders:1084 мимо analytics_flow.flow_leader; render_flow_report._background мимо flow_config.
 19. Не трогать без владельца: BOT_TZ UTC+3 в render_book:113; режим рынка только на сводке; чтение всего queue_log (1.3 ГБ) в render_accuracy.
 
+## coin.html по блокам (разбор 01.12) — где считается сейчас
+Python в render_coin: source_stamps, _fast_events (+сеть get_klines), _history (cq_v2, стоит с 16.11), _pulse_series, _liq_history,
+_bubble_oi, _journal, _book, стыки (bot/lab_pick_top), фонды; запись verdict_log/verdicts. Python в analytics_stars/action: вердикт s.act,
+уровни/стоп, rallies, oiState, liqFuel.
+JS в шаблоне (переносить шагами 17–18, с «да»): подмена вердикта (держать/снять часть/хедж) и списки за/против (:1597–1720, :2466–2479);
+patterns() плечо/поглощение/шорты-топливо/объём (:1510–1540); «деньги», набор/раздача (:1556–1571); стакан (:1580); trendBase (:1441);
+clockState/vessel (:1873); подхват стыка по сессиям и sessOf (:2684–2770, 4-я реализация подхвата); moveState (:2138); горячий разлок
+(:1785); свежесть badge (:1487); grpOf (:3113).
+Карточка знает только монеты из leaders.json (STARS); звёзды intro — из stars_new. Проверено на живых файлах 01.12: все 9 звёзд есть
+в leaders.json (293 монеты) — сейчас пустых карточек нет, но пересечение кодом не гарантировано.
+
 ## Найдено (для владельца)
 - Цепочка «FLOW → лидеры → очередь» в коде порвана: near_move не берёт FLOW и leaders.json; очередь живёт на лидерах по пампу
   (pump_leaders.json) и на cq_v2/<монета>.json, которые не обновляются с 16.11.
