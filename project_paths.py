@@ -62,3 +62,17 @@ def shim(name: str, rel: str) -> None:
         if sys.modules.get(name) is module_object:
             del sys.modules[name]
         raise
+
+
+# Установщик .pth: `.venv/bin/python project_paths.py` пишет project_paths.pth в purelib текущего интерпретатора.
+# Строки файла — корень проекта, затем папки DIRS по порядку; site добавляет их в конец sys.path при старте,
+# поэтому модули проекта находятся при запуске из любой папки и по пути к телу в папке.
+def pth_lines() -> list[str]:
+    return [str(ROOT)] + [str(ROOT / module_dir) for module_dir in DIRS]
+
+
+if __name__ == "__main__":
+    import sysconfig
+    pth_file_path = Path(sysconfig.get_paths()["purelib"]) / "project_paths.pth"
+    pth_file_path.write_text("\n".join(pth_lines()) + "\n", encoding="utf-8")
+    print(pth_file_path)
