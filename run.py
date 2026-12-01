@@ -897,13 +897,13 @@ def git_publish() -> bool:
         log(f"✗ git commit: {out}")
         return False
 
-    # 28.11 владелец: push выключен на время рефакторинга, коммит остаётся локальным
-    # code, out = _git("push")
-    # if code != 0:
-    #     log(f"✗ git push: {out}")
-    #     return False
+    # 28.11 push был выключен на время рефакторинга; 01.12 владелец: «раскомментируй пуши» — включён снова
+    code, out = _git("push")
+    if code != 0:
+        log(f"✗ git push: {out}")
+        return False
 
-    log("✓ Закоммичено локально (push выключен)")
+    log("✓ Опубликовано в git")
     return True
 
 # ─────────────────────────────────────────────────────────────
