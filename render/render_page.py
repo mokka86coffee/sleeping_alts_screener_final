@@ -38,7 +38,6 @@ from analytics_portfolio import portfolios
 from analytics_stars import build_stars
 from core_config import REPORT_PATH
 from render_css import CSS
-from render_brief import render_brief          # листалка (запасная)
 from render_scheme import render_scheme        # сводка-схема — ЛИЦО брифа
 from render_coin import render_coin            # единый экран монеты (03.09)
 from render_dashboard import build_slices, render_dashboard_page
