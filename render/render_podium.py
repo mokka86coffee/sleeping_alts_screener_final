@@ -41,6 +41,7 @@ render_shell.py) — вместе со знанием о том, что свод
 from __future__ import annotations
 
 import json
+import project_paths
 
 # Сцена карточки живёт в этом же документе, потому что открывает её
 # только зал — вызовом window.OBCARD.open() при клике по карточке.
@@ -65,7 +66,7 @@ def render_podium(stars: list[dict], market: dict) -> str:
     flows, seen = [], set()
     try:
         from pathlib import Path as _P
-        for d in (_P.cwd(), _P(__file__).resolve().parent):
+        for d in (_P.cwd(), project_paths.ROOT):
             for p in d.glob("flow_*.html"):
                 b = p.stem[5:].lower()
                 if b and b not in seen:

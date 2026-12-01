@@ -43,6 +43,7 @@ render_page зовёт либо его, либо этот модуль — од�
 from __future__ import annotations
 
 import json
+import project_paths
 
 
 def render_scheme(stars: list[dict], market: dict) -> str:
@@ -53,7 +54,7 @@ def render_scheme(stars: list[dict], market: dict) -> str:
         from pathlib import Path as _P
         _p = _P("REGIME_GATE.md")
         if not _p.exists():
-            _p = _P(__file__).resolve().parent / "REGIME_GATE.md"
+            _p = project_paths.ROOT / "REGIME_GATE.md"
         if _p.exists():
             _md = _p.read_text(encoding="utf-8")
             _v = _re.search(r"ВЕРДИКТ[^:]*:\s*(.+)", _md)
@@ -98,7 +99,7 @@ def render_scheme(stars: list[dict], market: dict) -> str:
         from pathlib import Path as _P3
         _wf = _P3("output") / "whales.json"
         if not _wf.exists():
-            _wf = _P3(__file__).resolve().parent / "output" / "whales.json"
+            _wf = project_paths.ROOT / "output" / "whales.json"
         if _wf.exists():
             _wh = _j3.loads(_wf.read_text(encoding="utf-8"))
     except Exception:
@@ -107,7 +108,7 @@ def render_scheme(stars: list[dict], market: dict) -> str:
     # alts_schedule.py --sync --regime --json. Нет файла — нет циферблата.
     _sc = None
     for _sp in (_P3("output") / "schedule.json",
-                _P3(__file__).resolve().parent / "output" / "schedule.json"):
+                project_paths.ROOT / "output" / "schedule.json"):
         if _sp.exists():
             try:
                 _sc = json.loads(_sp.read_text(encoding="utf-8"))
@@ -126,18 +127,18 @@ def render_scheme(stars: list[dict], market: dict) -> str:
     # срез биткоина по часам (05.09): строка btc_pulse — первым пузырём часов
     try:
         from pathlib import Path as _P4
-        _bp = json.loads((_P4(__file__).resolve().parent / "output" / "btc_pulse.json").read_text(encoding="utf-8"))
+        _bp = json.loads((project_paths.ROOT / "output" / "btc_pulse.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         _bp = {}
     # плечо по типу — счётчик доски (05.09, первый пункт): сколько монет с каким типом за сутки
     try:
         from pathlib import Path as _P5
-        _oit = json.loads((_P5(__file__).resolve().parent / "output" / "oi_types.json").read_text(encoding="utf-8"))
+        _oit = json.loads((project_paths.ROOT / "output" / "oi_types.json").read_text(encoding="utf-8"))
         _board = _oit.get("board") or {}
     except Exception:  # noqa: BLE001
         _board = {}
     try:
-        _near = json.loads((_P5(__file__).resolve().parent / "output" / "near_move.json").read_text(encoding="utf-8"))
+        _near = json.loads((project_paths.ROOT / "output" / "near_move.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         _near = {}
     blob = json.dumps({"stars": stars, "market": market, "whales": _wh,

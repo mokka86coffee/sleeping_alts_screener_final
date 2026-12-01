@@ -42,6 +42,7 @@ render_page.document кладёт render_css.CSS в каждый экран це
 from __future__ import annotations
 
 import json
+import project_paths
 
 
 def render_brief(stars: list[dict], market: dict) -> str:
@@ -52,7 +53,7 @@ def render_brief(stars: list[dict], market: dict) -> str:
         from pathlib import Path as _P
         _p = _P("REGIME_GATE.md")
         if not _p.exists():
-            _p = _P(__file__).resolve().parent / "REGIME_GATE.md"
+            _p = project_paths.ROOT / "REGIME_GATE.md"
         if _p.exists():
             _md = _p.read_text(encoding="utf-8")
             _v = _re.search(r"ВЕРДИКТ[^:]*:\s*(.+)", _md)

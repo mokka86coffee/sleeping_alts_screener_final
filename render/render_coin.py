@@ -36,6 +36,7 @@ output/whales.json (киты по монетам), output/forecasts.jsonl (жу�
 from __future__ import annotations
 
 import json
+import project_paths
 from collections import OrderedDict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,7 +45,7 @@ from core_tail import tail_lines   # 28.10: хвост журнала с кон�
 
 def _read_json(name: str):
     for p in (Path("output") / name,
-              Path(__file__).resolve().parent / "output" / name):
+              project_paths.ROOT / "output" / name):
         if p.exists():
             try:
                 return json.loads(p.read_text(encoding="utf-8"))
@@ -68,7 +69,7 @@ def _journal() -> dict:
     второго источника меток не заводим."""
     out: dict = {}
     for p in (Path("output") / "forecasts.jsonl",
-              Path(__file__).resolve().parent / "output" / "forecasts.jsonl"):
+              project_paths.ROOT / "output" / "forecasts.jsonl"):
         if not p.exists():
             continue
         by: dict = OrderedDict()
@@ -130,7 +131,7 @@ def _journal() -> dict:
 
 
 def _root_json(name: str):
-    for p in (Path(name), Path(__file__).resolve().parent / name):
+    for p in (Path(name), project_paths.ROOT / name):
         if p.exists():
             try:
                 return json.loads(p.read_text(encoding="utf-8"))
@@ -150,7 +151,7 @@ def _history(stars: list[dict]) -> dict:
         if not t:
             continue
         for p in (Path("cq_v2") / f"{t}.json",
-                  Path(__file__).resolve().parent / "cq_v2" / f"{t}.json"):
+                  project_paths.ROOT / "cq_v2" / f"{t}.json"):
             if not p.exists():
                 continue
             try:
@@ -212,7 +213,7 @@ def _pulse_stamp():
     """Последняя точка пульса: pulse.json — словарь тикер → список точек;
     имя поля времени в точке не фиксировано, пробуем привычные; нет
     поля — берём время файла."""
-    for p in (Path("pulse.json"), Path(__file__).resolve().parent / "pulse.json",
+    for p in (Path("pulse.json"), project_paths.ROOT / "pulse.json",
               Path("output") / "pulse.json"):
         if not p.exists():
             continue
@@ -239,7 +240,7 @@ def _pulse_stamp():
 def _quant_stamp():
     """Свежесть архива кванта: cq_v2/_summary.json (full_at — час полного
     обхода), иначе самый свежий файл архива по mtime."""
-    for base in (Path("cq_v2"), Path(__file__).resolve().parent / "cq_v2"):
+    for base in (Path("cq_v2"), project_paths.ROOT / "cq_v2"):
         if not base.exists():
             continue
         sm = base / "_summary.json"
@@ -336,7 +337,7 @@ def _fast_events(days: int | None = None, only: list | None = None) -> dict:
     _only = {str(x).upper().replace("USDT", "") for x in (only or [])} or None
     out: dict = {}
     d = next((q for q in (Path("cq_v2") / "intraday",
-                          Path(__file__).resolve().parent / "cq_v2" / "intraday") if q.exists()), None)
+                          project_paths.ROOT / "cq_v2" / "intraday") if q.exists()), None)
     if d is None:
         return out
     now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
@@ -535,7 +536,7 @@ def _fast_events(days: int | None = None, only: list | None = None) -> dict:
                 _dst[_k] = [r for r in _ser[_k] if isinstance(r, list) and len(r) >= 2 and r[0] >= since]
     # вход и хедж вихря, старт — из журнала очереди
     ql = next((q for q in (Path("output") / "queue_log.jsonl",
-                           Path(__file__).resolve().parent / "output" / "queue_log.jsonl") if q.exists()), None)
+                           project_paths.ROOT / "output" / "queue_log.jsonl") if q.exists()), None)
     if ql is not None:
         try:
             lines = tail_lines(ql, 6000)   # 28.10: хвост с конца, файл 683 МБ не читается целиком
@@ -581,7 +582,7 @@ def _bubble_oi() -> dict:
     """
     out: dict = {}
     d = next((q for q in (Path("cq_v2") / "intraday",
-                          Path(__file__).resolve().parent / "cq_v2" / "intraday") if q.exists()), None)
+                          project_paths.ROOT / "cq_v2" / "intraday") if q.exists()), None)
     if d is None:
         return out
     from datetime import datetime, timezone
@@ -619,7 +620,7 @@ def _pulse_series(days: int = 3) -> dict:
     пишет живую цену каждый прогон: sym → [[t_ms, price], …] за последние `days` дней."""
     import time as _t
     out: dict = {}
-    for p in (Path("pulse.json"), Path(__file__).resolve().parent / "pulse.json"):
+    for p in (Path("pulse.json"), project_paths.ROOT / "pulse.json"):
         if not p.exists():
             continue
         try:
@@ -666,7 +667,7 @@ def _liq_history(days: int = 14) -> dict:
     главнее дневной; нет её — дневная."""
     import time as _t
     out: dict = {}
-    p = next((q for q in (Path("output") / "liq_log.jsonl", Path(__file__).resolve().parent / "output" / "liq_log.jsonl") if q.exists()), None)
+    p = next((q for q in (Path("output") / "liq_log.jsonl", project_paths.ROOT / "output" / "liq_log.jsonl") if q.exists()), None)
     if p is None:
         return out
     since = _t.time() - days * 86400
