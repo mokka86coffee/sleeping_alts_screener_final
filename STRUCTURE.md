@@ -110,7 +110,7 @@ config/             ключи и настройки (вне git): config.json, 
 output/             всё, что пишут боты: журналы, состояния, логи *.log, runs/, flow/*.svg
 cq_v2/              архив рынка: intraday/*.jsonl (главный вход бота), liq/, archive/ (gz), дневки CryptoQuant
 hourly/, cache/     часовые свечи Binance и кэш ответов
-tools/              ручные инструменты: никто не импортирует и не запускает (bubbles_now, check_journal, lab_tops …)
+tools/              ручные инструменты: никто не импортирует и не запускает (check_journal, lab_tops …)
 claude/research/    проверки (layout_check, test_*, bot_test.sh, replay_*), mm_flush, исследования и их данные
 archive/            неиспользуемое: старый код, черновики дизайнов, исследования без ссылок
 history/            данные исследований сентября (hist 5м+фандинг, hist3m 3м+OI, tick 3м+дельта) — живой код не читает, хранится
