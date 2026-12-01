@@ -19,6 +19,9 @@ find_spec ищет имя при корне первым в sys.path: найде
 Имена модулей проекта не должны совпадать со стандартной библиотекой и с пакетами site-packages: папки из .pth стоят
 после них в sys.path, и чужой модуль закрыл бы свой.
 
+Пути запуска строкой `"core/…py"`, `"screener/…py"`, `"bot/…py"`, `"render/…py"` в run.py, fast_tier.py, bot/fast_state.py,
+screener/jobs/cq_scheduler.py должны указывать на существующий файл.
+
 Код выхода: 0 — чисто, 1 — есть ошибки.
 """
 from __future__ import annotations
@@ -36,6 +39,8 @@ import project_paths  # noqa: E402
 
 SHIM_MARK = "project_paths.shim("
 SHIM_REL_PATTERN = re.compile(r"project_paths\.shim\(\s*__name__\s*,\s*[\"']([^\"']+)[\"']")
+LAUNCH_PATH_PATTERN = re.compile(r"[\"']((?:core|screener|bot|render)/[\w/]+\.py)[\"']")
+LAUNCH_SOURCE_FILES = ["run.py", "fast_tier.py", "bot/fast_state.py", "screener/jobs/cq_scheduler.py"]
 DATA_ROOT_PATTERN = re.compile(r"Path\(__file__\)|os\.path\.dirname\(__file__\)|parents\[")
 
 
@@ -92,6 +97,18 @@ def check_name_clashes(module_names: list[str], layout_errors: list[str]) -> Non
             layout_errors.append(f"{module_name}: имя совпадает с пакетом site-packages")
 
 
+def check_launch_paths(layout_errors: list[str]) -> int:
+    launch_path_count = 0
+    for launch_source_file in LAUNCH_SOURCE_FILES:
+        launch_source_text = (ROOT / launch_source_file).read_text(encoding="utf-8")
+        for line_number, line_text in enumerate(launch_source_text.split("\n"), 1):
+            for launch_path_match in LAUNCH_PATH_PATTERN.finditer(line_text):
+                launch_path_count += 1
+                if not (ROOT / launch_path_match.group(1)).is_file():
+                    layout_errors.append(f"{launch_source_file}:{line_number}: запуск {launch_path_match.group(1)} — файла нет")
+    return launch_path_count
+
+
 def main() -> int:
     layout_errors: list[str] = []
     data_root_warnings: list[str] = []
@@ -140,6 +157,7 @@ def main() -> int:
     check_pth_file(layout_errors)
     check_find_from_outside(layout_errors)
     check_name_clashes(sorted(module_files_by_name), layout_errors)
+    launch_path_count = check_launch_paths(layout_errors)
 
     for data_root_warning in data_root_warnings:
         print("ПРОВЕРИТЬ КОРЕНЬ ДАННЫХ:", data_root_warning)
@@ -148,7 +166,7 @@ def main() -> int:
             print("ОШИБКА РАСКЛАДКИ:", layout_error)
         print(f"раскладка: СБОЙ ({len(layout_errors)} ошибок)")
         return 1
-    print(f"раскладка: ок ({len(module_files_by_name)} модулей, в папках {moved_module_count}, прокладок {shim_count})")
+    print(f"раскладка: ок ({len(module_files_by_name)} модулей, в папках {moved_module_count}, прокладок {shim_count}, путей запуска {launch_path_count})")
     return 0
 
 

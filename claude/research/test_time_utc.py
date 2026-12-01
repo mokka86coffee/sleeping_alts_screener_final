@@ -42,8 +42,9 @@ while todo:
         for n in ([m.group(1)] if m.group(1) else [x.strip() for x in m.group(2).split(",")]):
             p = n.split(".")[0] + ".py"
             if module_file(p): todo.append(p)
-    for m in re.finditer(r"[\"\']([a-z_0-9]+\.py)[\"\']", src):
-        if module_file(m.group(1)): todo.append(m.group(1))
+    for m in re.finditer(r"[\"\']([\w/]+\.py)[\"\']", src):  # и пути со слешем ("screener/jobs/x.py") — по имени файла
+        launched_file_name = m.group(1).rsplit("/", 1)[-1]
+        if module_file(launched_file_name): todo.append(launched_file_name)
 LOCAL = {"datetime.now() без пояса": r"datetime\.now\(\s*\)", "time.localtime": r"time\.localtime\(", "time.strftime без gmtime": r"time\.strftime\((?![^\n]*gmtime)",
          "date.today()/datetime.today()": r"(?:date|datetime)\.today\(", "time.mktime": r"time\.mktime\(", ".astimezone() без пояса": r"\.astimezone\(\s*\)",
          "fromtimestamp без пояса": r"fromtimestamp\(\s*[\w\.\[\]\"\' /*+-]+\)"}
