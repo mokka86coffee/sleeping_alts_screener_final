@@ -24,6 +24,7 @@
                                                # того как на одной сошлось)
     .venv/bin/python screener/jobs/liq_log.py --only BLESS --cap 22e6 # капа руками, если снимка нет
 """
+# Слой: модель — журнал ликвидности: строка на монету за прогон
 from __future__ import annotations
 
 import argparse

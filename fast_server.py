@@ -10,6 +10,7 @@ fast_tier поднимает его сам, если не жив (FAST_SERVER_PO
 
     .venv/bin/python fast_server.py
 """
+# Слой: вход — сервер живой страницы быстрого бота, порт 8765, сокет
 from __future__ import annotations
 
 import asyncio

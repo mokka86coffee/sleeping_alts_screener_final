@@ -60,6 +60,7 @@
     .venv/bin/python screener/jobs/market_bg.py --write         # строка в output/market_bg.jsonl
     .venv/bin/python screener/jobs/market_bg.py --only DOOD     # одна монета — проверка расчёта
 """
+# Слой: контроллер — фон рынка: журнал признаков дня (смешано: модель — CoinGecko, сканер TradingView, тикеры Binance)
 from __future__ import annotations
 
 import argparse

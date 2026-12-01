@@ -22,6 +22,7 @@ output/forecasts.jsonl — поэтому метка стоит ровно на 
     .venv/bin/python render/render_journal.py            # output/journal.html
     .venv/bin/python render/render_journal.py --out X    # свой путь
 """
+# Слой: вид — экран журнала прогнозов
 import argparse
 import json
 from collections import OrderedDict

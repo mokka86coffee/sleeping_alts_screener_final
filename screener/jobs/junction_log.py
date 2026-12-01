@@ -22,6 +22,7 @@ JUNCTION_TAIL_H часов после — там разворот), в output/ju
   .venv/bin/python screener/jobs/junction_log.py --only BR     # одна монета, без записи — показать, что легло бы
   .venv/bin/python screener/jobs/junction_log.py --write       # из прогона
 """
+# Слой: контроллер — журнал стыков и режима лидеров
 from __future__ import annotations
 
 import argparse

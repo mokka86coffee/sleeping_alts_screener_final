@@ -17,6 +17,7 @@
     html = render_intro()                  # читает output/near_move.json, output/reputation.json,
                                            # output/forecasts.jsonl; пусто → короткое созвездие
 """
+# Слой: вид — экран очереди intro.html (смешано: контроллер — данные очереди, запись stars.json)
 from __future__ import annotations
 
 import json

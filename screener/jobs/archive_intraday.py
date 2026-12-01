@@ -17,6 +17,7 @@
 
 `.venv/bin/python screener/jobs/archive_intraday.py` — показать, что будет сделано; `--write` — сделать; `--keep 5` — своё окно.
 """
+# Слой: модель — архив cq_v2/intraday и cq_v2/depth
 from __future__ import annotations
 
 import argparse

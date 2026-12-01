@@ -19,6 +19,7 @@ NEAR/SOL/ETH), а потом связать её с биткоином.
     .venv/bin/python screener/jobs/alts_schedule.py                # сводка + проверка наблюдений
     .venv/bin/python screener/jobs/alts_schedule.py --majors ETH SOL NEAR ARB   # кого исключить
 """
+# Слой: контроллер — сводка микрокапов: когда все разом сливают и растут
 import argparse
 import json
 import statistics as st

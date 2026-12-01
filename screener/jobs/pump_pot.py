@@ -17,6 +17,7 @@
     .venv/bin/python screener/jobs/pump_pot.py                 # сейчас
     .venv/bin/python screener/jobs/pump_pot.py --history       # все круги по архиву с его начала
 """
+# Слой: контроллер — котёл больших ростов
 from __future__ import annotations
 
 import argparse

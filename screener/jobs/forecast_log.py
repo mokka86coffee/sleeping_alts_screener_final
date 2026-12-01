@@ -24,6 +24,7 @@
 Запуск отдельно, чтобы посмотреть накопленное:
     .venv/bin/python screener/jobs/forecast_log.py --report
 """
+# Слой: контроллер — журнал прогнозов
 from __future__ import annotations
 
 import argparse

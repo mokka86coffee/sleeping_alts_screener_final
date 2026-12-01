@@ -22,6 +22,7 @@
     .venv/bin/python screener/jobs/depth_tick.py              # что ушло бы сейчас, без записи и без телеграма
     .venv/bin/python screener/jobs/depth_tick.py --write      # снимок, память, телеграм, журнал событий (так зовёт run.py)
 """
+# Слой: модель — плиты стакана раз в три минуты (смешано: контроллер — поиск плит)
 from __future__ import annotations
 
 import argparse

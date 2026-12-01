@@ -15,6 +15,7 @@ cq_v2/intraday (интерес, тип бара, фандинг, оборот) �
 Печатает верхние SCAN_TOP по краю на 6 ч — отдельно лонг и шорт, с n, медианой, долей ≥+2% и обеими половинами.
 Ничего не пишет. `.venv/bin/python screener/jobs/lab_scan.py --days 30`.
 """
+# Слой: контроллер — перебор закономерностей без подсказки
 from __future__ import annotations
 
 import argparse

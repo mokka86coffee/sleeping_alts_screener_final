@@ -13,6 +13,7 @@ _tick и т.д.),
 от dashboard, ни от orbit — и импортируются здесь на уровне модуля,
 как обычно. Ч-8 тех.долга закрыт.
 """
+# Слой: вид — орбита (смешано: модель — BTC через core_binance; контроллер — orbit_market)
 from __future__ import annotations
 import json
 

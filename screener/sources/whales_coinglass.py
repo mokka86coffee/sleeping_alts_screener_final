@@ -8,6 +8,7 @@ whale-position (все крупные позиции). Пишет output/whales.
 Схема читает файл и кормит нижнюю ленту пузырями kind="whale".
 Запуск руками: .venv/bin/python screener/sources/whales_coinglass.py · в прогоне — врезкой.
 """
+# Слой: модель — киты Hyperliquid через Coinglass
 import json
 import os
 import urllib.request

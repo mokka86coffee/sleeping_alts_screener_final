@@ -39,6 +39,7 @@
   .venv/bin/python screener/lab_junctions.py --only BR          # одна монета: её сигналы и стыки, без доски
   .venv/bin/python screener/lab_junctions.py --days 4           # все монеты сводки, последние четыре дня
 """
+# Слой: контроллер — лаборатория стыков сессий у лидеров
 from __future__ import annotations
 
 import argparse

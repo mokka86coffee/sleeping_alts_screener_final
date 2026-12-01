@@ -33,6 +33,7 @@
 
 Данные: cq_v2/<монета>.json. Зовётся из patch_run_flow_all.py.
 """
+# Слой: вид — экран-поток FLOW
 import argparse
 import json
 import math

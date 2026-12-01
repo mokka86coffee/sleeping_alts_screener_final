@@ -32,6 +32,7 @@
 Сеть, ключ, отказ внутри кода 200 — ИЗ coinglass_fetch: один сетевой
 слой на все инструменты Coinglass.
 """
+# Слой: модель — балансы бирж из Coinglass (Г-7)
 
 from __future__ import annotations
 

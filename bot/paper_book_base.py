@@ -2,6 +2,7 @@
 """ОБЩИЙ КАРКАС БУМАЖНЫХ КНИГ ПО ПОЛУЧАСОВКАМ (26.09): одна позиция на монету, вход по сигналу на последнем закрытом баре архива, выход — цель по
 максимуму бара, стоп по минимуму, срок в барах; журнал entry/exit/follow, состояние {"open", "last_exit", "last_sig"}. Используют paper_interest.py и
 paper_second.py. Данные: cq_v2/intraday/<монета>.jsonl (px, h, l, oi, funding, fut, spot, kv), output/near_move.json (nums.run_from_low7)."""
+# Слой: бот — каркас бумажных книг по получасовкам
 from __future__ import annotations
 
 import json

@@ -7,6 +7,7 @@
 
 Прокладок в корне нет (01.12, этап 4): модули в папках находятся через папки в sys.path и через project_paths.pth.
 """
+# Слой: служебное — папки модулей в sys.path и установщик project_paths.pth
 from __future__ import annotations
 
 import os

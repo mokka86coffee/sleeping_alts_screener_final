@@ -10,6 +10,7 @@
     default_utc=True — для журналов, которые и раньше писали UTC (liq_log).
 Экранам время отдаётся секундами или ISO с Z; в местное его переводит только скрипт страницы.
 """
+# Слой: служебное — время проекта, только UTC
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone

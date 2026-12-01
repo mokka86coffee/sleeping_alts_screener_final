@@ -10,6 +10,7 @@ size_usd / max_open / daily_loss_limit_usd (не null) торговли нет; 
 DELETE /trade/allOpenOrders, GET /openApi/swap/v1/positionSide/dual, /openApi/swap/v2/user/positions.
     .venv/bin/python bingx_trader.py --check      # без ордеров: проверка ключа, режима позиций, баланса, контрактов
 """
+# Слой: вход — зеркало сделок быстрого бота на BingX: ордера и стопы (смешано: модель — запросы к API BingX)
 from __future__ import annotations
 
 import hashlib

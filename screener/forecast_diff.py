@@ -22,6 +22,7 @@ run.py после записи журнала; результат также к�
 output/forecast_changes.json, чтобы рассыльщики (send_brief_email,
 send_brief_telegram) могли просто прочитать файл, не считая заново.
 """
+# Слой: контроллер — что изменилось в прогнозах за последний прогон
 from __future__ import annotations
 
 import json

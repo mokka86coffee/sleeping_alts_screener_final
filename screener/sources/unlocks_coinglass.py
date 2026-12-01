@@ -40,6 +40,7 @@ output/coinglass_unlocks.json (--write), а расхождения с ручны
 Сеть, ключ, разбор отказов внутри кода 200 — ИЗ coinglass_fetch:
 один сетевой слой на все инструменты Coinglass, второй разошёлся бы.
 """
+# Слой: модель — расписания разлоков Coinglass и сверка с unlocks.json (Г-5)
 
 from __future__ import annotations
 

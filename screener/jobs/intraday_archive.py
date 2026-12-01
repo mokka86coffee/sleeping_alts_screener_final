@@ -23,6 +23,7 @@
 `--write`. Свеча уже в файле — не дублируется. Дозабор простоя пишет сюда же через
 `--candle` (штамп свечи в ISO).
 """
+# Слой: модель — внутридневной архив cq_v2/intraday
 from __future__ import annotations
 
 import argparse

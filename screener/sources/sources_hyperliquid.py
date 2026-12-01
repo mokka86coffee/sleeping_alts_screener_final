@@ -20,6 +20,7 @@ output/hl_state.json. Дальше сеть не нужна: analytics_hyperliqu
 прогон — проверка; ручная проба формата:
     .venv/bin/python screener/sources/sources_hyperliquid.py --probe 0xАДРЕС
 """
+# Слой: модель — позиции китов Hyperliquid и контекст рынка
 
 from __future__ import annotations
 

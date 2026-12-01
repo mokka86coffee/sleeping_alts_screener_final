@@ -12,6 +12,7 @@
     .venv/bin/python spike_collector.py --loop     # живёт сам (сторож run.py следит)
     .venv/bin/python spike_collector.py            # один проход с записью
 """
+# Слой: вход — сборщик всплесков объёма (смешано: модель — запросы Binance и журнал всплесков)
 from __future__ import annotations
 
 import argparse

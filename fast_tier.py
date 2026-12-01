@@ -12,6 +12,7 @@
     python3 fast_tier.py --loop      # запускает прогон один раз (PAPER_FAST3_ENABLED), живёт сам
     python3 fast_tier.py             # один проход без записи
 """
+# Слой: вход — быстрый бот, цикл 3 минуты (смешано: модель — запросы Binance; контроллер — правила входа; бот — книги)
 from __future__ import annotations
 import re
 import argparse, json, statistics as st, sys, time

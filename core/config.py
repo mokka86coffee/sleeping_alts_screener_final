@@ -27,6 +27,7 @@ CQ_TOKEN по старому: она берёт значение из файла
 Гигиена: chmod 600 config/cryptoquant_config.json; папка config/
 и так в гитигноре.
 """
+# Слой: служебное — ключи API из config/*.json
 import json
 import os
 from pathlib import Path

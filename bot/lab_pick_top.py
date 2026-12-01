@@ -17,6 +17,7 @@
     .venv/bin/python bot/lab_pick_top.py --only LSK
     .venv/bin/python bot/lab_pick_top.py
 """
+# Слой: бот — лаборатория вершин: подхват без нового максимума
 from __future__ import annotations
 
 import argparse

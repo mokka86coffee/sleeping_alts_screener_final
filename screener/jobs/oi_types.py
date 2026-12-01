@@ -18,6 +18,7 @@
     .venv/bin/python screener/jobs/oi_types.py --only BLESS         # одна монета, печать
     .venv/bin/python screener/jobs/oi_types.py --write              # все монеты cq_v2 → output/oi_types.json
 """
+# Слой: контроллер — прирост плеча по типу
 from __future__ import annotations
 
 import argparse

@@ -13,6 +13,7 @@
 
     .venv/bin/python bot/market_bubbles.py GTCUSDT        # пузыри монеты за последние дни
 """
+# Слой: бот — пузыри рыночных заявок по получасовкам
 from __future__ import annotations
 
 import json

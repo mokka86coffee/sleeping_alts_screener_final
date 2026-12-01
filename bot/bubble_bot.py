@@ -40,6 +40,7 @@ output/flow_watch.json — СПИСОК FLOW (монеты ленты страт
     .venv/bin/python bot/bubble_bot.py --loop          вечный цикл, шаг POLL_SEC
     .venv/bin/python bot/bubble_bot.py --report        показать сводку и выйти
 """
+# Слой: бот — пузырь-бот, полигон FLOW (смешано: модель — запросы Binance)
 
 from __future__ import annotations
 

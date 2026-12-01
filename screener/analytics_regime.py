@@ -21,6 +21,7 @@
     плечо ведёт цену, «цена» — плечо догоняет.
 Окна в барах — REGIME_* в core_config. Ничего не пишет; вызывается из junction_log.
 """
+# Слой: контроллер — меры режима по получасовкам
 from __future__ import annotations
 
 import math

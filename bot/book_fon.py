@@ -4,6 +4,7 @@
   board6 / board24 — медиана хода монет за 6 ч / 24 ч (%), up24 — доля монет в плюсе за 24 ч (%), leader / leader_run48 — лидер 48 ч,
   h_since_break / broken — часы после последнего слома лидера (paper_sight.leader_break_recent), sessions / wd / hour — время UTC+3.
 """
+# Слой: бот — фон для книг из архива получасовок
 from __future__ import annotations
 import statistics as st, time
 from datetime import datetime, timezone, timedelta

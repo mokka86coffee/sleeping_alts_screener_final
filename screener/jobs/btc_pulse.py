@@ -25,6 +25,7 @@
     .venv/bin/python screener/jobs/btc_pulse.py            # печать среза
     .venv/bin/python screener/jobs/btc_pulse.py --write    # + запись output/btc_pulse.json и строки в liq_log.jsonl
 """
+# Слой: контроллер — срез биткоина на прогон: карта плеча, перевес сторон (смешано: модель — запросы Binance и Coinbase)
 from __future__ import annotations
 
 import argparse

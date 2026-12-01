@@ -21,6 +21,7 @@
     .venv/bin/python screener/jobs/analytics_bottom.py --fix-near-move       # показать, что поменялось бы в near_move.json
     .venv/bin/python screener/jobs/analytics_bottom.py --fix-near-move --write
 """
+# Слой: контроллер — пузырь у дна
 from __future__ import annotations
 
 import argparse

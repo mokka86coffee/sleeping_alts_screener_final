@@ -117,6 +117,56 @@ history/            данные исследований сентября (hist
 docs/               документы: FILES.md (опись модулей с 25.08), CONTEXT, PROJECT, SOURCES, долги, «Документация по новому дизайну» (FLOW)
 ```
 
+## Слои файлов (Ш2, 02.12)
+
+В каждом .py корня и папок DIRS сразу после docstring — строка `# Слой: <слой> — <что за файл>`; смешанный файл помечен
+`(смешано: …)` — что в нём из чужого слоя. Слои: модель (получение и хранение данных), контроллер (расчёты), вид (HTML/SVG),
+вход (запускаемые процессы корня), бот (bot/*), служебное (настройки, пути, утилиты, tools/*). Всего 152 файла:
+контроллер 67, модель 31, вид 26, бот 13, вход 8, служебное 7.
+
+- корень — вход 8, служебное 2
+- `core/` — модель 6, служебное 3, вид 2
+- `screener/` — контроллер 55
+- `screener/jobs/` — контроллер 12, модель 9
+- `screener/sources/` — модель 16
+- `bot/` — бот 13
+- `render/` — вид 24
+- `tools/` — служебное 2
+
+Смешанные (кандидаты на вынос; в скобках — чужой слой внутри):
+- `bingx_trader.py` — вход (модель — запросы к API BingX)
+- `fast_px.py` — вход (модель — цены Binance)
+- `fast_tier.py` — вход (модель — запросы Binance; контроллер — правила входа; бот — книги)
+- `liq_stream.py` — вход (модель — запись cq_v2/liq и liq_sides.json)
+- `run.py` — вход (модель — тикеры Binance; служебное — отправка в Телеграм)
+- `spike_collector.py` — вход (модель — запросы Binance и журнал всплесков)
+- `core/core_http.py` — модель (служебное — log для всех модулей)
+- `core/send_brief_email.py` — вид (служебное — отправка SMTP)
+- `core/send_brief_telegram.py` — вид (служебное — отправка в Телеграм)
+- `screener/analytics_leaders.py` — контроллер (модель — тикеры и первая свеча Binance)
+- `screener/analytics_vortex.py` — контроллер (модель — read_symbol тянет свечи Binance; вид — HTML-отчёт)
+- `screener/jobs/btc_pulse.py` — контроллер (модель — запросы Binance и Coinbase)
+- `screener/jobs/depth_fetch.py` — модель (контроллер — поиск толстых заявок)
+- `screener/jobs/depth_tick.py` — модель (контроллер — поиск плит)
+- `screener/jobs/market_bg.py` — контроллер (модель — CoinGecko, сканер TradingView, тикеры Binance)
+- `bot/bubble_bot.py` — бот (модель — запросы Binance)
+- `bot/bubbles.py` — бот (модель — интерес и свечи Binance)
+- `bot/cg_shot.py` — бот (модель — Coinglass; служебное — отправка в Телеграм)
+- `bot/fast_review.py` — бот (модель — свечи и интерес Binance)
+- `bot/fast_state.py` — бот (модель — свечи, спот и интерес Binance)
+- `bot/surge_journal.py` — бот (модель — свечи и цены BingX)
+- `render/render_accuracy.py` — вид (контроллер — build_data, части журнала, сессии)
+- `render/render_book.py` — вид (контроллер — счёт книги по fast_state)
+- `render/render_coin.py` — вид (модель — свечи Binance; контроллер — журнал, история, книга, запись verdict_log)
+- `render/render_common.py` — вид (контроллер — _num/_get/_pick)
+- `render/render_dashboard.py` — вид (контроллер — build_slices)
+- `render/render_flow_report.py` — вид (контроллер — _background)
+- `render/render_intro.py` — вид (контроллер — данные очереди, запись stars.json)
+- `render/render_orbit.py` — вид (модель — BTC через core_binance; контроллер — orbit_market)
+- `render/render_page.py` — вид (контроллер — build_pages собирает данные)
+- `render/render_podium.py` — вид (контроллер — чтение и разбор whales, btc_pulse, near_move)
+- `render/render_scheme.py` — вид (контроллер — чтение и разбор whales, btc_pulse, near_move)
+
 ## Поток данных
 
 ```

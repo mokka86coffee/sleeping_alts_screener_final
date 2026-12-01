@@ -10,6 +10,7 @@
     .venv/bin/python screener/sources/binance_crowd.py             # показать
     .venv/bin/python screener/sources/binance_crowd.py --write     # записать
 """
+# Слой: модель — расстановка толпы с Binance
 from __future__ import annotations
 
 import argparse

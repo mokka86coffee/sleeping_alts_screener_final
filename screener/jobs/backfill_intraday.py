@@ -9,6 +9,7 @@
     .venv/bin/python screener/jobs/backfill_intraday.py --only ONE
     .venv/bin/python screener/jobs/backfill_intraday.py            # все монеты списка с историей короче порога
 """
+# Слой: модель — дозабор внутридневного архива для новой монеты
 from __future__ import annotations
 
 import argparse

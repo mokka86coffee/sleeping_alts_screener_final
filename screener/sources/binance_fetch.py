@@ -18,6 +18,7 @@
     .venv/bin/python screener/sources/binance_fetch.py ENA ONE         # только названные
 В прогоне зовётся из run.py вместо coinglass_fetch.collect (та же сигнатура).
 """
+# Слой: модель — срез по монетам с Binance (binance_fetch.json и coinglass_fetch.json)
 from __future__ import annotations
 
 import argparse

@@ -17,6 +17,7 @@
     .venv/bin/python screener/jobs/reputation_cq.py                 # cq_v2 → output/reputation.json
     .venv/bin/python screener/jobs/reputation_cq.py --verbose       # + сводка в консоль
 """
+# Слой: контроллер — репутация усилий по архиву CryptoQuant (Р-2)
 import argparse
 import json
 import statistics

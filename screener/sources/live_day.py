@@ -19,6 +19,7 @@
 
 Кто пользуется: reputation_cq.live_day (шаблоны), near_move (близкие), любой новый скрипт.
 """
+# Слой: модель — живой день: срез Coinglass и пульс в формате дневки cq_v2
 from __future__ import annotations
 
 import json

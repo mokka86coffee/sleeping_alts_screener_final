@@ -31,6 +31,7 @@
 
 Сеть, ключ, отказ внутри кода 200 — ИЗ coinglass_fetch.
 """
+# Слой: модель — расстановка толпы из Coinglass (Г-4)
 
 from __future__ import annotations
 

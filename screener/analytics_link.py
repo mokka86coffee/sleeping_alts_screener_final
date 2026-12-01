@@ -26,6 +26,7 @@
 (analytics_momentum.star_oi), транш — из unlocks.json
 (analytics_unlocks.for_symbol). Новых запросов ноль.
 """
+# Слой: контроллер — связка разлока и открытого интереса (Р-12)
 
 from __future__ import annotations
 

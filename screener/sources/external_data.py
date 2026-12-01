@@ -1,6 +1,7 @@
 """
 external_data.py — интеграция CoinGecko + DefiLlama для fundamental analysis.
 """
+# Слой: модель — CoinGecko и DefiLlama для фундаментала
 from __future__ import annotations
 
 import json

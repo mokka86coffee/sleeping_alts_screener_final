@@ -16,6 +16,7 @@
 Либо из своего планировщика: from cq_scheduler import ensure_fresh
 и звать ensure_fresh(journal, out) раз в час — сама решит, пора ли.
 """
+# Слой: модель — суточный планировщик дозабора CryptoQuant
 import argparse
 import datetime as dt
 import json

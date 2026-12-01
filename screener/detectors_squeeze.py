@@ -8,6 +8,7 @@
   get_squeeze_tag(sig)    -> dict | None      тег для карточки
   detect_squeeze(symbol)  -> dict | None      адаптер для пайплайна
 """
+# Слой: контроллер — детектор пампа на выжимании шортов
 
 from __future__ import annotations
 

@@ -29,6 +29,7 @@
 
 Сеть, ключ, отказ внутри кода 200 — ИЗ coinglass_fetch.
 """
+# Слой: модель — приток к капитализации из Coinglass (Г-3)
 
 from __future__ import annotations
 

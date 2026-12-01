@@ -16,6 +16,7 @@
     .venv/bin/python render/render_accuracy.py            # печать сводки
     .venv/bin/python render/render_accuracy.py --write    # → <REPORT_PATH>/accuracy.html
 """
+# Слой: вид — журнал accuracy.html (смешано: контроллер — build_data, части журнала, сессии)
 from __future__ import annotations
 
 import argparse

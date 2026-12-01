@@ -17,6 +17,7 @@ Advanced — окна day и hour, история год, лимит 60 запр
 (как отдаёт API); сводка cq_v2/_summary.json. Запись атомарная,
 ошибки монеты не роняют прогон, пауза держит лимит тарифа.
 """
+# Слой: модель — сборщик деривативов CryptoQuant v2
 import argparse
 import json
 import os

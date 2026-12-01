@@ -18,6 +18,7 @@ RIVER — контрпример к одному только первому п�
     .venv/bin/python screener/jobs/near_move.py --write                # все монеты архива → output/near_move.json
 Пороги — наверху, калибруются по накопленным случаям (внутридневной архив).
 """
+# Слой: контроллер — близкие к ходу по дневкам cq_v2
 from __future__ import annotations
 
 import argparse

@@ -16,6 +16,7 @@
     .venv/bin/python bot/fast_review.py --backfill       # разобрать всё закрытое с 07:15 27.09 в журнал, без телеграма
     .venv/bin/python bot/fast_review.py --summary        # счёт по журналу разборов
 """
+# Слой: бот — разбор выхода быстрых сделок (смешано: модель — свечи и интерес Binance)
 from __future__ import annotations
 
 import argparse

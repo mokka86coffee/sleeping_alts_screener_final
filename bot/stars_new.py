@@ -10,6 +10,7 @@
 Экран (render_intro.collect_items) и Телеграм (send_brief_telegram._new_soon) берут список отсюда; выключатель — STARS_NEW_ONLY в core_config.
     .venv/bin/python bot/stars_new.py   # список сейчас, с причинами (из корня; прокладки в корне нет — с ней importlib.reload в render_intro не перезагружал бы тело)
 """
+# Слой: бот — звёзды «новые»
 from __future__ import annotations
 
 import gzip

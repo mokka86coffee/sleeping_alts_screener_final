@@ -32,6 +32,7 @@
 Сеть, ключ и отказ внутри кода 200 — ИЗ coinglass_fetch: один сетевой
 слой на все инструменты Coinglass.
 """
+# Слой: модель — потоки фондов ETF из Coinglass (Г-6)
 
 from __future__ import annotations
 

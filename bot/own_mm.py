@@ -10,6 +10,7 @@ output/own_mm.json — {at, coins: {SYM: {block, why, flush20, worst, rec_h, cor
 
     .venv/bin/python bot/own_mm.py
 """
+# Слой: бот — список монет со своим ММ
 from __future__ import annotations
 
 import json

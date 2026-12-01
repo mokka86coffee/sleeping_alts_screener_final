@@ -32,6 +32,7 @@ output/whales.json (киты по монетам), output/forecasts.jsonl (жу�
 документе; никаких чёрных подложек — стекло в гамме; шрифты Jost для
 цифр, IBM Plex Mono для ярлыков (набор А прототипа).
 """
+# Слой: вид — экран монеты coin.html (смешано: модель — свечи Binance; контроллер — журнал, история, книга, запись verdict_log)
 
 from __future__ import annotations
 

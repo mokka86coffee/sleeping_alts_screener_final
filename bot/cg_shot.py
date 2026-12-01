@@ -11,6 +11,7 @@
     ... --entry 0.0101 --target 0.0106 --stop 0.0096 [--exit 0.0104] --t-in <сек> [--t-out <сек>]   # линии сделки на графике
 fast_tier зовёт его отдельным процессом (не ждёт). Один снимок за раз — замок output/cg_shots/.lock.
 """
+# Слой: бот — скрин Coinglass в Телеграм на входе и выходе (смешано: модель — Coinglass; служебное — отправка в Телеграм)
 from __future__ import annotations
 
 import argparse

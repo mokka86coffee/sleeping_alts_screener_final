@@ -14,6 +14,7 @@ build() → dict, пишется в output/fast_state.json (fast_tier кажды
 
     .venv/bin/python bot/fast_state.py            # собрать и записать output/fast_state.json
 """
+# Слой: бот — данные живой страницы быстрого бота (смешано: модель — свечи, спот и интерес Binance)
 from __future__ import annotations
 
 import json

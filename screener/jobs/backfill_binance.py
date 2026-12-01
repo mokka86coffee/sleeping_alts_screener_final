@@ -15,6 +15,7 @@ Coinglass — с 22.07. Для BTC у него полгода, для мелоч
     .venv/bin/python screener/jobs/backfill_binance.py BLESS ONG SKR    # несколько
     .venv/bin/python screener/jobs/backfill_binance.py                  # все из hourly/
 """
+# Слой: модель — часовые свечи Binance Futures за полгода
 import json
 import sys
 import time

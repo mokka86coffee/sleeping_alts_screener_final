@@ -20,6 +20,7 @@
 в логе: вес 50 на монету, пять монет — 250 в полчаса, лимит биржи 2400 в минуту.
 Запуск руками: `.venv/bin/python screener/jobs/depth_fetch.py --only ARK` (печать без записи), `--write`.
 """
+# Слой: модель — стакан Binance Futures по первым (смешано: контроллер — поиск толстых заявок)
 from __future__ import annotations
 
 import argparse

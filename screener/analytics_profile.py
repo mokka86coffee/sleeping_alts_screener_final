@@ -13,6 +13,7 @@
   одна      — лидеров на доске не больше PROFILE_MAX_LEADERS, считая её (0.30)
   сверху есть куда — до максимума 30 дней от PROFILE_ROOM_PCT (0.68)
 """
+# Слой: контроллер — профиль лидера по стартам lab_leaders
 from __future__ import annotations
 
 import json

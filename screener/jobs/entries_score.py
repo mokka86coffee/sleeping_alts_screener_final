@@ -24,6 +24,7 @@
 Запуск:  .venv/bin/python screener/jobs/entries_score.py --days 7 [--write]
 Пишет:   output/entries_score.json
 """
+# Слой: контроллер — журнал заходов первых и очереди
 from __future__ import annotations
 
 import argparse
