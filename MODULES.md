@@ -6,8 +6,8 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: bot 13, core 11, render 24, screener 56, screener/jobs 21, screener/sources 16, tools 8, корень 9
-- никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, sources_coinglass, spike_report
+- модулей: 157; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 8, корень 9
+- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, sources_coinglass, spike_report
 
 ## корень
 
@@ -199,7 +199,7 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 Модели данных. Единственный источник правды о структуре кандидата.
 
 - берёт: `core_config`: MIN_RR_TRADABLE
-- кому нужен: `analytics_candidate` (Candidate); `analytics_flow` (Candidate); `analytics_leaders` (Candidate, RunSnapshot); `analytics_listing` (VetoReason); `analytics_metrics` (Candidate); `analytics_permission` (Candidate); `analytics_pulse` (Candidate); `analytics_scoring` (ScorePart); `analytics_stars` (Candidate); `analytics_strategy` (Levels, Strategy); `analytics_veto` (VetoReason); `render_blocks` (RunSnapshot); `render_card` (Candidate); `render_common` (Candidate); `render_dashboard` (Candidate, RunSnapshot); `render_flow_report` (Candidate); `render_orbit` (Candidate, RunSnapshot); `render_page` (Candidate, RunSnapshot); `render_table` (Candidate); `run` (Candidate, FunnelStage, RunSnapshot); `sources_storage` (RunSnapshot)
+- кому нужен: `analytics_candidate` (Candidate); `analytics_flow` (Candidate); `analytics_leaders` (Candidate, RunSnapshot); `analytics_metrics` (Candidate); `analytics_permission` (Candidate); `analytics_pulse` (Candidate); `analytics_scoring` (ScorePart); `analytics_stars` (Candidate); `analytics_strategy` (Levels, Strategy); `analytics_veto` (VetoReason); `render_blocks` (RunSnapshot); `render_card` (Candidate); `render_common` (Candidate); `render_dashboard` (Candidate, RunSnapshot); `render_flow_report` (Candidate); `render_orbit` (Candidate, RunSnapshot); `render_page` (Candidate, RunSnapshot); `render_table` (Candidate); `run` (Candidate, FunnelStage, RunSnapshot); `sources_storage` (RunSnapshot)
 
 ### core_tail
 ХВОСТ БОЛЬШОГО ЖУРНАЛА БЕЗ ЧТЕНИЯ ЦЕЛИКОМ (28.10).
@@ -493,11 +493,6 @@ FLOW · отбор, порядок и ключи семейства для по�
 Модельная карта ликвидаций: кластеры плеча из одних свечей.
 
 - кому нужен: `analytics_metrics` (fuel_to_cap, liq_zones, liq_zones_oi); `analytics_stars` (fuel_to_cap, stop_vs_zones); `btc_pulse` (liq_zones_oi); `liq_log` (fuel_to_cap, liq_zones, liq_zones_oi); `reputation_cq` (liq_zones)
-
-### analytics_listing
-Состояние листинга (Р-32). Что важнее разлока.
-
-- берёт: `core_models` (поздно): VetoReason
 
 ### analytics_manual
 Ручная работа: что и когда делать руками (Р-33).

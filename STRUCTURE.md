@@ -210,7 +210,7 @@ zsh claude/research/bot_test.sh                       # после любой п
 со всеми данными; открывается из орбиты intro.html по клику на звезду (render_intro.py:2310 → coin.html#SYM). Центр выноса логики в analytics.
 Страницы и генераторы: dashboard/brief/podium/index/journal.html, galaxy, lake, render_page (кроме сборки coin.html) и всё под ним.
 analytics только для страниц: analytics_stars, flatwatch, portfolio, actionlog, decisions, action, calendar, coinglass, demand,
-exit, flow, hyperliquid, link, permission, reservoir, rr, size, squeeze; analytics_listing (никто не зовёт).
+exit, flow, hyperliquid, link, permission, reservoir, rr, size, squeeze.
 Письма: send_brief_email (почта не работала никогда), forecast_diff. Coinglass (выключен флагом): *_coinglass, sources_coinglass.
 Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log, lab_scan, lab_tops, klinger_retro,
 spike_collector, spike_report, bubble_bot.

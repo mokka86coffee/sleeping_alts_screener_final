@@ -43,7 +43,6 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 (actions_log.jsonl), `analytics_decisions`, `analytics_action`, `analytics_calendar`, `analytics_coinglass`,
 `analytics_demand`, `analytics_exit`, `analytics_flow`, `analytics_hyperliquid`, `analytics_link`, `analytics_permission`,
 `analytics_reservoir`, `analytics_rr`, `analytics_size`, `analytics_squeeze`.
-Никто не зовёт: `analytics_listing`.
 
 ## Запуск
 
