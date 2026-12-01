@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: core 10, render 20, screener 55, screener/jobs 1, корень 72
+- модулей: 158; по папкам: core 10, render 20, screener 55, screener/jobs 1, screener/sources 16, корень 56
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -40,27 +40,6 @@
 
 - берёт: `core_binance`: get_klines, get_oi_history; `core_config`: BACKFILL_BARS, BACKFILL_MIN_BARS, BASE_DIR; `core_http`: log
 - запускают: `run`
-
-### balances_coinglass
-Балансы бирж (Г-7): заводы и выводы монет журнала числом.
-
-- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
-- кому нужен: `render_page` (for_screens); `run` (auto_update)
-- данные: coinglass_balances.json
-
-### binance_crowd
-Расстановка толпы с Binance — замена crowd_coinglass (24.09).
-
-- берёт: `binance_fetch`: _base_coin, _journal_coins; `core_config`: BASE_DIR, BINANCE_FAPI; `core_http`: get_json
-- кому нужен: `run` (auto_update)
-- данные: binance_crowd.json, coinglass_crowd.json
-
-### binance_fetch
-Срез по монетам с Binance — замена coinglass_fetch (24.09, владелец: «нет денег больше на coinglass»).
-
-- берёт: `analytics_leaders` (поздно): tracked_symbols; `candle_gate` (поздно): boundary, stamp, wait_closed; `core_binance`: closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines; `core_config`: BASE_DIR, BINANCE_FETCH_MAX_COINS, BINANCE_FETCH_THREADS
-- кому нужен: `binance_crowd` (_base_coin, _journal_coins); `run` (collect)
-- данные: binance_fetch.json, coinglass_fetch.json, liq_sides.json
 
 ### bingx_trader
 ТОРГОВЛЯ НА BINGX (30.09, владелец: «настрой торговлю в реале на BingX через субаккаунт»; «5 ордеров со стопами на 2 доллара на позицию»).
@@ -120,13 +99,6 @@
 - берёт: `fast_tier`: _liq_hourly
 - данные: _15.json, coin_check.md, spike_log.jsonl, trades.json
 
-### coinglass_fetch
-Сборщик Coinglass по журналу: одна команда — один срез.
-
-- берёт: `analytics_leaders` (поздно): tracked_symbols; `candle_gate` (поздно): GateTimeout, boundary, missing_stamp, stamp, target, wait_closed, wait_coinglass; `config` (поздно): get; `core_config`: BASE_DIR, CG_HEADROOM, CG_RPM; `core_http`: log
-- кому нужен: `balances_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `btc_pulse` (_key, get, parse_liq_list); `crowd_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `etf_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _key, get); `netflow_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _journal_coins, _key, get); `render_page` (for_screens); `run` (collect); `unlocks_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get)
-- данные: book.json, coinglass_fetch.json, output/book.json, output/leaders_last.json, output/positions.json, output/reputation.json
-
 ### core_config
 Единая точка конфигурации проекта.
 
@@ -139,19 +111,6 @@
 
 - берёт: `config` (поздно): load
 - данные: _summary.json
-
-### crowd_coinglass
-Расстановка толпы (Г-4): кто в лонге — счета и позиции топов.
-
-- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
-- кому нужен: `run` (auto_update)
-- данные: coinglass_crowd.json
-
-### cryptoquant_fetch
-Сборщик CryptoQuant v2 — деривативы всего журнала (30.08.2026).
-
-- берёт: `config` (поздно): load
-- данные: _summary.json, leaders.json
 
 ### depth_fetch
 СТАКАН ПО ПЕРВЫМ (15.09, владелец: «по первым каждый прогон смотреть, где примерно висят толстые заявки —
@@ -173,19 +132,6 @@
 
 - запускают: `run`
 - данные: entries_score.json, market_bg.jsonl, queue_log.jsonl
-
-### etf_coinglass
-Потоки фондов (Г-6): ETF BTC/ETH/SOL/XRP числом, без ручного поиска.
-
-- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _body, _key, get
-- кому нужен: `run` (auto_update)
-- данные: coinglass_etf.json
-
-### external_data
-external_data.py — интеграция CoinGecko + DefiLlama для fundamental analysis.
-
-- кому нужен: `liq_log` (get_fundamentals); `near_move` (get_fundamentals)
-- данные: coins_list.json, protocols_list.json
 
 ### fast_px
 ЦЕНА ИЗБРАННЫХ РАЗ В 3 МИНУТЫ, ПОКА НЕТ НОВОЙ ПОЛНОЙ СБОРКИ (18.10 01:10 UTC владелец: «давай тем что идут все таки цену
@@ -307,13 +253,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 - запускают: `run`, `watchdog`
 - данные: liq_sides.json
 
-### live_day
-ЖИВОЙ ДЕНЬ — ОДИН МОДУЛЬ НА ВСЕХ (06.09, владелец: «а как ты это забываешь постоянно?
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `near_move` (live_rows, load_live); `reputation_cq` (live_rows)
-- данные: output/coinglass_fetch.json, pulse.json
-
 ### market_bg
 ФОН РЫНКА — журнал признаков дня рядом с прогнозами (07.09, владелец: «нужно писать
 
@@ -335,13 +274,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 - кому нужен: `lab_junctions` (SESS_OPEN)
 - запускают: `run`
 - данные: circ_supply.json, coinglass_fetch.json, near_move.json, pulse.json, pump_leaders.json, queue_log.jsonl, queue_state.json, reputation.json
-
-### netflow_coinglass
-Приток к капитализации (Г-3): спотовые деньги числом.
-
-- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _body, _journal_coins, _key, get
-- кому нужен: `run` (auto_update)
-- данные: coinglass_netflow.json
 
 ### oi_types
 Прирост плеча ПО ТИПУ (05.09) — подсказал Leviathan: бар красится не
@@ -404,13 +336,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 - кому нужен: `analytics_stars` (live_refresh); `backfill_gaps` (AS_OF, AS_OF_PX, build); `run` (build)
 - данные: coinglass_crowd.json, coinglass_fetch.json, live_day.json, output/reputation.json, pulse.json
 
-### reservoir_fetch
-Помощник резервуара (Р-20) на CoinMarketCap.
-
-- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
-- кому нужен: `run` (auto_update)
-- данные: reservoir.json
-
 ### run
 Точка входа скринера.
 
@@ -425,26 +350,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 - берёт: `core_config`: BASE_DIR, REPORT_PATH; `core_http`: log; `forecast_diff` (поздно): changes, text
 - кому нужен: `run` (send_after_run)
 - данные: brief.html, email_config.json, forecasts.jsonl, index.html, near_move.json, reputation.json
-
-### sources_coinglass
-Сбор Coinglass: что рынок ДЕЛАЕТ, а не что о нём думают.
-
-- берёт: `analytics_leaders` (поздно): tracked_symbols; `core_config`: BASE_DIR; `core_http`: log
-- данные: coinglass.json
-
-### sources_external
-Интеграция CoinGecko и DefiLlama для фундаментального контекста.
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `analytics_candidate` (build_fundamental_take_live, get_fundamentals)
-- данные: coins_list.json, protocols_list.json
-
-### sources_hyperliquid
-Hyperliquid: съём позиций отслеживаемых китов и контекста рынка.
-
-- берёт: `core_config`: BASE_DIR; `core_http`: log
-- кому нужен: `analytics_hyperliquid` (STATE_PATH); `run` (collect_hyperliquid)
-- данные: hl_state.json, hl_whales.json
 
 ### spike_collector
 СБОРЩИК ВСПЛЕСКОВ ОБЪЁМА (29.09, владелец: «у нас очень мало сделок для анализа, сделай такого же бота, который будет собирать всплески объёма
@@ -471,26 +376,12 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 - кому нужен: `fast_state` (update)
 - данные: depth_mcap.json, journal.jsonl, liq_days.json, pulse.json, queue_log.jsonl, state.json
 
-### unlocks_coinglass
-Разлоки-автомат (Г-5): расписания Coinglass + сверка с unlocks.json.
-
-- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
-- кому нужен: `render_page` (for_screens); `run` (auto_update)
-- данные: coinglass_unlocks.json, unlocks.json
-
 ### watchdog
 СТОРОЖ ПРОЦЕССОВ (29.09, владелец: «добавь в прогон, чтобы он проверял такие вещи и убивал лишние процессы, а нужные запускал, если их нет»).
 
 - берёт: `core_config` (поздно): SPIKE_COLLECTOR_ENABLED
 - кому нужен: `run` (check)
 - запускает: `fast_server`, `fast_tier`, `liq_stream`, `run`, `spike_collector`
-
-### whales_coinglass
-Киты Hyperliquid через Coinglass (31.08): сводки как в телеге.
-
-- берёт: `config`: load
-- кому нужен: `run` (collect)
-- данные: reputation.json, whales.json
 
 ## core
 
@@ -1015,3 +906,114 @@ Volume Surge Detector — 1D.
 - берёт: `core_config` (поздно): BASE_DIR, BOARD_END_MIN_COINS, BOARD_END_SHARE, BOTTOM_APPROACH_PCT, BOTTOM_BUBBLE_FRESH_4H, BOTTOM_BUBBLE_OI_PCT, BOTTOM_BUBBLE_SIGMA, BOTTOM_CHASE_PCT, BOTTOM_END_FRESH_BARS, BOTTOM_KL30_BARS, BOTTOM_KL4H_BARS, BOTTOM_LOOKBACK_D …
 - запускают: `run`
 - данные: near_move.json, pump_leaders.json
+
+## screener/sources
+
+### balances_coinglass
+Балансы бирж (Г-7): заводы и выводы монет журнала числом.
+
+- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
+- кому нужен: `render_page` (for_screens); `run` (auto_update)
+- данные: coinglass_balances.json
+
+### binance_crowd
+Расстановка толпы с Binance — замена crowd_coinglass (24.09).
+
+- берёт: `binance_fetch`: _base_coin, _journal_coins; `core_config`: BASE_DIR, BINANCE_FAPI; `core_http`: get_json
+- кому нужен: `run` (auto_update)
+- данные: binance_crowd.json, coinglass_crowd.json
+
+### binance_fetch
+Срез по монетам с Binance — замена coinglass_fetch (24.09, владелец: «нет денег больше на coinglass»).
+
+- берёт: `analytics_leaders` (поздно): tracked_symbols; `candle_gate` (поздно): boundary, stamp, wait_closed; `core_binance`: closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines; `core_config`: BASE_DIR, BINANCE_FETCH_MAX_COINS, BINANCE_FETCH_THREADS
+- кому нужен: `binance_crowd` (_base_coin, _journal_coins); `run` (collect)
+- данные: binance_fetch.json, coinglass_fetch.json, liq_sides.json
+
+### coinglass_fetch
+Сборщик Coinglass по журналу: одна команда — один срез.
+
+- берёт: `analytics_leaders` (поздно): tracked_symbols; `candle_gate` (поздно): GateTimeout, boundary, missing_stamp, stamp, target, wait_closed, wait_coinglass; `config` (поздно): get; `core_config`: BASE_DIR, CG_HEADROOM, CG_RPM; `core_http`: log
+- кому нужен: `balances_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `btc_pulse` (_key, get, parse_liq_list); `crowd_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `etf_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _key, get); `netflow_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _journal_coins, _key, get); `render_page` (for_screens); `run` (collect); `unlocks_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get)
+- данные: book.json, coinglass_fetch.json, output/book.json, output/leaders_last.json, output/positions.json, output/reputation.json
+
+### crowd_coinglass
+Расстановка толпы (Г-4): кто в лонге — счета и позиции топов.
+
+- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
+- кому нужен: `run` (auto_update)
+- данные: coinglass_crowd.json
+
+### cryptoquant_fetch
+Сборщик CryptoQuant v2 — деривативы всего журнала (30.08.2026).
+
+- берёт: `config` (поздно): load
+- данные: _summary.json, leaders.json
+
+### etf_coinglass
+Потоки фондов (Г-6): ETF BTC/ETH/SOL/XRP числом, без ручного поиска.
+
+- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _body, _key, get
+- кому нужен: `run` (auto_update)
+- данные: coinglass_etf.json
+
+### external_data
+external_data.py — интеграция CoinGecko + DefiLlama для fundamental analysis.
+
+- кому нужен: `liq_log` (get_fundamentals); `near_move` (get_fundamentals)
+- данные: coins_list.json, protocols_list.json
+
+### live_day
+ЖИВОЙ ДЕНЬ — ОДИН МОДУЛЬ НА ВСЕХ (06.09, владелец: «а как ты это забываешь постоянно?
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `near_move` (live_rows, load_live); `reputation_cq` (live_rows)
+- данные: output/coinglass_fetch.json, pulse.json
+
+### netflow_coinglass
+Приток к капитализации (Г-3): спотовые деньги числом.
+
+- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _body, _journal_coins, _key, get
+- кому нужен: `run` (auto_update)
+- данные: coinglass_netflow.json
+
+### reservoir_fetch
+Помощник резервуара (Р-20) на CoinMarketCap.
+
+- берёт: `core_config`: BASE_DIR; `core_time`: utc_today
+- кому нужен: `run` (auto_update)
+- данные: reservoir.json
+
+### sources_coinglass
+Сбор Coinglass: что рынок ДЕЛАЕТ, а не что о нём думают.
+
+- берёт: `analytics_leaders` (поздно): tracked_symbols; `core_config`: BASE_DIR; `core_http`: log
+- данные: coinglass.json
+
+### sources_external
+Интеграция CoinGecko и DefiLlama для фундаментального контекста.
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `analytics_candidate` (build_fundamental_take_live, get_fundamentals)
+- данные: coins_list.json, protocols_list.json
+
+### sources_hyperliquid
+Hyperliquid: съём позиций отслеживаемых китов и контекста рынка.
+
+- берёт: `core_config`: BASE_DIR; `core_http`: log
+- кому нужен: `analytics_hyperliquid` (STATE_PATH); `run` (collect_hyperliquid)
+- данные: hl_state.json, hl_whales.json
+
+### unlocks_coinglass
+Разлоки-автомат (Г-5): расписания Coinglass + сверка с unlocks.json.
+
+- берёт: `coinglass_fetch`: BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get
+- кому нужен: `render_page` (for_screens); `run` (auto_update)
+- данные: coinglass_unlocks.json, unlocks.json
+
+### whales_coinglass
+Киты Hyperliquid через Coinglass (31.08): сводки как в телеге.
+
+- берёт: `config`: load
+- кому нужен: `run` (collect)
+- данные: reputation.json, whales.json
