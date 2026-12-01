@@ -31,6 +31,24 @@
 
 ---
 
+## План этапа 2 (01.12)
+
+Механика: плоские имена модулей + project_paths.py в корне кладёт папки core/ screener/ screener/jobs/ screener/sources/
+bot/ bot/bingx/ render/ в sys.path (подключён из core_config, run.py, fast_px). Скрипты, которые запускают по имени
+(`[sys.executable, "near_move.py"]`, watchdog, pgrep), получают прокладку в корне: `project_paths.shim(__name__, "путь")`.
+Корень данных — ROOT/BASE_DIR, все `Path(__file__).parent` в переносимом файле заменяются в том же коммите.
+НЕ переносятся на этапе 2: core_config.py (fast_tier переписывает его текст), fast_tier.py (тесты подменяют его атрибуты
+и читают исходник), bingx_trader.py (смотрит mtime файлов в корне), mm_flush.py. Имя core_paths не заводить (render_accuracy).
+Опасность — тихие сбои: в fast_tier 95 веток `except ImportError: умолчание`, bingx_trader.py:518 без BINGX_BOOKS шлёт все книги.
+
+Шаги (каждый — коммит, между прогонами run.py :05/:35, шаги бота — после цикла):
+1 каркас (папки, project_paths, 3 строки импорта) → перезапуск всех долгих процессов
+2 сверка find_spec + научить test_time_utc искать по папкам → bot_test
+3 render/ страничные (на удаление потом)   4 core/ без бота   5 core_binance   6 core_http (+bot_test, перезапуск fast_tier)
+7 detectors_*   8 analytics_* + lab_junctions   9 screener/sources   10 screener/jobs пачками   11 render/ живые
+12 bot/ без торговли   13 paper_book_base, book_fon, bubbles (+bot_test)   14 тесты в bot/tests (по желанию)
+bot_test.sh ходит в сеть (~15 мин, кэша нет) — только после шагов 1, 2, 6, 13, 14.
+
 ## Две части
 
 **Быстрый бот** — `fast_tier.py --loop`, цикл 3 мин. Книги «всплеск/вынос», «очередь», «пробуждение», зеркало на BingX.
