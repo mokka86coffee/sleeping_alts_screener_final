@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: core 10, render 20, корень 128
+- модулей: 158; по папкам: core 10, render 20, screener 15, корень 113
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -412,95 +412,6 @@ FLOW · отбор, порядок и ключи семейства для по�
 - берёт: `core_binance` (поздно): get_futures_tickers, get_klines, get_open_interest; `core_config`: BASE_DIR, BINANCE_FAPI, BINANCE_SPOT, DEPTH_LIMIT, DEPTH_SPOT, DEPTH_TICK_MIN_SNAPS, DEPTH_TICK_REMOVED_MIN_MIN, WEIGHT_SOFT_LIMIT; `core_time`: msg_hm; `depth_fetch`: fate, snapshot; `send_brief_telegram` (поздно): load_config, poll_subscribers, send_telegram; `sources_storage` (поздно): write_atomic
 - запускают: `run`
 - данные: alerts_sent.json, binance_ban.json, depth_events.jsonl, depth_mcap.json, depth_tick.json, paper_first3.json, watch.json
-
-### detectors_dexe
-DEXE Post-Pump Detector.
-
-- берёт: `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series
-- кому нужен: `analytics_candidate` (DexeSignal, detect_dexe)
-
-### detectors_flow
-FLOW · диспетчер семейства. Один сигнал на монету.
-
-- берёт: `analytics_momentum`: oi_cycle; `core_binance`: K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME, get_funding_history, get_oi_history …; `detectors_flow_churn`; `detectors_flow_config` (поздно): AGG_SCALES, CAP_CHURN, CAP_DORMANT, CAP_FUEL, CAP_HIDDEN, CAP_LEVERAGE, CAP_SPRING, CAP_TAKER, CYCLE_COMPLETE_X, FLOW_MAX_SCORE, FLOW_MIN_SCORE, FLOW_RAW_FLOOR …; `detectors_flow_core`: Bar, FlowContext, build_context; `detectors_flow_dormant`; `detectors_flow_fuel`; `detectors_flow_hidden`; `detectors_flow_leverage`; `detectors_flow_signal`: SubcaseSignal; `detectors_flow_spring`; `detectors_flow_taker`
-- кому нужен: `analytics_candidate` (detect_flow)
-
-### detectors_flow_churn
-FLOW · подкейс churn — поглощение на уровне.
-
-- берёт: `detectors_flow_config`: CHURN_DIST_PENALTY, CHURN_MIN_TIER, CHURN_NOISE_MIN_VOL, CHURN_TEST_WEIGHT, HOMOGENEITY_MIN, TIER_3_SIGMA, VORTEX_MULT_MAX, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_flow_config
-Пороги и параметры семейства FLOW.
-
-- кому нужен: `analytics_leaders` (CYCLE_COMPLETE_X, CYCLE_TREND_DONE_X, cycle_done); `detectors_flow` (AGG_SCALES, CAP_CHURN, CAP_DORMANT, CAP_FUEL, CAP_HIDDEN, CAP_LEVERAGE, CAP_SPRING, CAP_TAKER …); `detectors_flow_churn` (CHURN_DIST_PENALTY, CHURN_MIN_TIER, CHURN_NOISE_MIN_VOL, CHURN_TEST_WEIGHT, HOMOGENEITY_MIN, TIER_3_SIGMA, VORTEX_MULT_MAX, ZONE_SINGLE_SCALE_WEIGHT); `detectors_flow_core` (AGG_SCALES, BOTTOM_LOOKBACK_DAYS, BOTTOM_MIN_BARS_AFTER, DEFAULT_HORIZON_BARS, DELTA_COLLAPSE_SLOPE, DELTA_WINDOW, DROP_DISTRUST_PCT, DROP_FRESH_BARS …); `detectors_flow_dormant` (DORMANT_BACK_MAX, DORMANT_BASE_MIN, DORMANT_BIG_NEAR_BARS, DORMANT_BIG_TRADE_X, DORMANT_BOUNCE_MAX, DORMANT_BOUNCE_MIN, DORMANT_DROP_MIN, DORMANT_GROWTH_MIN …); `detectors_flow_fuel` (FUEL_BREAKOUT_HOLD_BARS, FUEL_BREAKOUT_MARGIN, FUEL_CLEAR_SKY_WEIGHT, FUEL_MAX_DISTANCE, FUEL_MIN_CLEARED, GROWTH_LOAD_PEAK_DAYS, GROWTH_LOAD_X, ZONE_SINGLE_SCALE_WEIGHT); `detectors_flow_hidden` (HIDDEN_BUY_SHARE_MIN, HIDDEN_DELTA_SLOPE_MIN, HIDDEN_HOMOGENEITY_MIN, HIDDEN_HORIZON_BARS, HIDDEN_MIN_BARS, HIDDEN_MIN_QUOTE_24H, HIDDEN_MULT_NO_ZONE, HIDDEN_MULT_RECOVERY …); `detectors_flow_leverage` (LEV_BUY_BIAS, LEV_FUNDING_EXTREME_APR, LEV_FUNDING_HOT_APR, LEV_FUNDING_NEG_APR, LEV_FUNDING_PER_DAY, LEV_HISTORY_DAYS, LEV_MIN_OI_USD, LEV_NEG_SHARE_MIN …); `detectors_flow_spring` (HOMOGENEITY_MIN, PLATEAU_MAX_RANGE, SPRING_BUY_BIAS, SPRING_MIN_EVENTS, SPRING_QUIET_MAX, SPRING_SELL_BIAS, SPRING_SQUEEZE_MAX, VORTEX_MULT_MAX …); `detectors_flow_taker` (HOMOGENEITY_MIN, TAKER_BASE_WINDOW, TAKER_GAP, TAKER_LATE_WINDOW, TAKER_MIN_EVENTS, TAKER_MIN_QUOTE_VOL, TAKER_SHIFT_MIN, TAKER_STABILITY_MAX …)
-
-### detectors_flow_core
-FLOW · ядро семейства: бары, события, зоны, поток, вортекс, контекст.
-
-- берёт: `detectors_flow_config`: AGG_SCALES, BOTTOM_LOOKBACK_DAYS, BOTTOM_MIN_BARS_AFTER, DEFAULT_HORIZON_BARS, DELTA_COLLAPSE_SLOPE, DELTA_WINDOW, DROP_DISTRUST_PCT, DROP_FRESH_BARS, EVENT_NORM_WINDOW, HOLD_TOL_PCT, IMMATURE_BODY_MAX, IMMATURE_MIN_TIER …
-- кому нужен: `detectors_flow` (Bar, FlowContext, build_context); `detectors_flow_churn` (FlowContext, Zone); `detectors_flow_dormant` (FlowContext, _clip, _median); `detectors_flow_fuel` (FlowContext, Zone); `detectors_flow_hidden` (FlowContext, _clip, _slope); `detectors_flow_leverage` (FlowContext, Zone, _median, _slope); `detectors_flow_signal` (FlowContext); `detectors_flow_spring` (Bar, FlowContext, Zone); `detectors_flow_taker` (Bar, FlowContext, Zone, _median, _slope, delta_series, homogeneity)
-
-### detectors_flow_dormant
-Спячка · монета отспала своё и стоит.
-
-- берёт: `detectors_flow_config`: DORMANT_BACK_MAX, DORMANT_BASE_MIN, DORMANT_BIG_NEAR_BARS, DORMANT_BIG_TRADE_X, DORMANT_BOUNCE_MAX, DORMANT_BOUNCE_MIN, DORMANT_DROP_MIN, DORMANT_GROWTH_MIN, DORMANT_INVALID_PCT, DORMANT_LIFE_DROP_MIN, DORMANT_LIFE_GROWTH_MIN, DORMANT_MIN_BARS …; `detectors_flow_core`: FlowContext, _clip, _median; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_flow_fuel
-FLOW · подкейс fuel — топливо сверху.
-
-- берёт: `detectors_flow_config`: FUEL_BREAKOUT_HOLD_BARS, FUEL_BREAKOUT_MARGIN, FUEL_CLEAR_SKY_WEIGHT, FUEL_MAX_DISTANCE, FUEL_MIN_CLEARED, GROWTH_LOAD_PEAK_DAYS, GROWTH_LOAD_X, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_common
-- кому нужен: `detectors_flow`
-
-### detectors_flow_hidden
-Скрытое накопление.
-
-- берёт: `detectors_flow_config`: HIDDEN_BUY_SHARE_MIN, HIDDEN_DELTA_SLOPE_MIN, HIDDEN_HOMOGENEITY_MIN, HIDDEN_HORIZON_BARS, HIDDEN_MIN_BARS, HIDDEN_MIN_QUOTE_24H, HIDDEN_MULT_NO_ZONE, HIDDEN_MULT_RECOVERY, HIDDEN_MULT_ZONE, HIDDEN_PRICE_SLOPE_MAX, HIDDEN_SCORE_BASE, HIDDEN_VOLUME_RECOVERY_MIN …; `detectors_flow_core`: FlowContext, _clip, _slope; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_flow_leverage
-FLOW · подкейс leverage — перекос в плече.
-
-- берёт: `core_binance`: get_funding_history, get_oi_history; `detectors_flow_config`: LEV_BUY_BIAS, LEV_FUNDING_EXTREME_APR, LEV_FUNDING_HOT_APR, LEV_FUNDING_NEG_APR, LEV_FUNDING_PER_DAY, LEV_HISTORY_DAYS, LEV_MIN_OI_USD, LEV_NEG_SHARE_MIN, LEV_OI_GROWTH_MIN, LEV_OI_WINDOW, LEV_PRICE_FLAT_PCT, LEV_REQUIRE_CORE …; `detectors_flow_core`: FlowContext, Zone, _median, _slope; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_flow_signal
-FLOW · контракт подкейса.
-
-- берёт: `detectors_flow_core`: FlowContext
-- кому нужен: `detectors_flow` (SubcaseSignal); `detectors_flow_churn` (SubcaseSignal, veto_bullish); `detectors_flow_dormant` (SubcaseSignal, veto_bullish); `detectors_flow_fuel` (SubcaseSignal, veto_common); `detectors_flow_hidden` (SubcaseSignal, veto_bullish); `detectors_flow_leverage` (SubcaseSignal, veto_bullish); `detectors_flow_spring` (SubcaseSignal, veto_bullish); `detectors_flow_taker` (SubcaseSignal, veto_bullish)
-
-### detectors_flow_spring
-FLOW · подкейс spring — пружина.
-
-- берёт: `detectors_flow_config`: HOMOGENEITY_MIN, PLATEAU_MAX_RANGE, SPRING_BUY_BIAS, SPRING_MIN_EVENTS, SPRING_QUIET_MAX, SPRING_SELL_BIAS, SPRING_SQUEEZE_MAX, VORTEX_MULT_MAX, ZONE_NEAR_PCT, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: Bar, FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_flow_taker
-FLOW · подкейс taker — смена стороны агрессора.
-
-- берёт: `detectors_flow_config`: HOMOGENEITY_MIN, TAKER_BASE_WINDOW, TAKER_GAP, TAKER_LATE_WINDOW, TAKER_MIN_EVENTS, TAKER_MIN_QUOTE_VOL, TAKER_SHIFT_MIN, TAKER_STABILITY_MAX, TAKER_TREND_PENALTY, VORTEX_MULT_MAX; `detectors_flow_core`: Bar, FlowContext, Zone, _median, _slope, delta_series, homogeneity; `detectors_flow_signal`: SubcaseSignal, veto_bullish
-- кому нужен: `detectors_flow`
-
-### detectors_squeeze
-Детектор manipulated squeeze — пампа на выжимании шортов.
-
-- берёт: `analytics_indicators`: rsi_series; `core_binance`: K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series
-- кому нужен: `analytics_candidate` (detect_squeeze)
-
-### detectors_taiko
-TAIKO Reversal Detector — старший таймфрейм.
-
-- берёт: `analytics_indicators`: obv_series, rsi_series; `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf, series
-- кому нужен: `analytics_candidate` (TaikoSignal, detect_taiko)
-
-### detectors_volume_surge
-Volume Surge Detector — 1D.
-
-- берёт: `core_binance`: K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series
-- кому нужен: `analytics_candidate` (detect_volume_surge)
 
 ### entries_score
 ЖУРНАЛ ЗАХОДОВ — считаем ТОЛЬКО первых и очередь (08.09).
@@ -1011,3 +922,94 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 
 - берёт: `core_http`: log
 - кому нужен: `render_page` (render_voice)
+
+## screener
+
+### detectors_dexe
+DEXE Post-Pump Detector.
+
+- берёт: `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series
+- кому нужен: `analytics_candidate` (DexeSignal, detect_dexe)
+
+### detectors_flow
+FLOW · диспетчер семейства. Один сигнал на монету.
+
+- берёт: `analytics_momentum`: oi_cycle; `core_binance`: K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME, get_funding_history, get_oi_history …; `detectors_flow_churn`; `detectors_flow_config` (поздно): AGG_SCALES, CAP_CHURN, CAP_DORMANT, CAP_FUEL, CAP_HIDDEN, CAP_LEVERAGE, CAP_SPRING, CAP_TAKER, CYCLE_COMPLETE_X, FLOW_MAX_SCORE, FLOW_MIN_SCORE, FLOW_RAW_FLOOR …; `detectors_flow_core`: Bar, FlowContext, build_context; `detectors_flow_dormant`; `detectors_flow_fuel`; `detectors_flow_hidden`; `detectors_flow_leverage`; `detectors_flow_signal`: SubcaseSignal; `detectors_flow_spring`; `detectors_flow_taker`
+- кому нужен: `analytics_candidate` (detect_flow)
+
+### detectors_flow_churn
+FLOW · подкейс churn — поглощение на уровне.
+
+- берёт: `detectors_flow_config`: CHURN_DIST_PENALTY, CHURN_MIN_TIER, CHURN_NOISE_MIN_VOL, CHURN_TEST_WEIGHT, HOMOGENEITY_MIN, TIER_3_SIGMA, VORTEX_MULT_MAX, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_flow_config
+Пороги и параметры семейства FLOW.
+
+- кому нужен: `analytics_leaders` (CYCLE_COMPLETE_X, CYCLE_TREND_DONE_X, cycle_done); `detectors_flow` (AGG_SCALES, CAP_CHURN, CAP_DORMANT, CAP_FUEL, CAP_HIDDEN, CAP_LEVERAGE, CAP_SPRING, CAP_TAKER …); `detectors_flow_churn` (CHURN_DIST_PENALTY, CHURN_MIN_TIER, CHURN_NOISE_MIN_VOL, CHURN_TEST_WEIGHT, HOMOGENEITY_MIN, TIER_3_SIGMA, VORTEX_MULT_MAX, ZONE_SINGLE_SCALE_WEIGHT); `detectors_flow_core` (AGG_SCALES, BOTTOM_LOOKBACK_DAYS, BOTTOM_MIN_BARS_AFTER, DEFAULT_HORIZON_BARS, DELTA_COLLAPSE_SLOPE, DELTA_WINDOW, DROP_DISTRUST_PCT, DROP_FRESH_BARS …); `detectors_flow_dormant` (DORMANT_BACK_MAX, DORMANT_BASE_MIN, DORMANT_BIG_NEAR_BARS, DORMANT_BIG_TRADE_X, DORMANT_BOUNCE_MAX, DORMANT_BOUNCE_MIN, DORMANT_DROP_MIN, DORMANT_GROWTH_MIN …); `detectors_flow_fuel` (FUEL_BREAKOUT_HOLD_BARS, FUEL_BREAKOUT_MARGIN, FUEL_CLEAR_SKY_WEIGHT, FUEL_MAX_DISTANCE, FUEL_MIN_CLEARED, GROWTH_LOAD_PEAK_DAYS, GROWTH_LOAD_X, ZONE_SINGLE_SCALE_WEIGHT); `detectors_flow_hidden` (HIDDEN_BUY_SHARE_MIN, HIDDEN_DELTA_SLOPE_MIN, HIDDEN_HOMOGENEITY_MIN, HIDDEN_HORIZON_BARS, HIDDEN_MIN_BARS, HIDDEN_MIN_QUOTE_24H, HIDDEN_MULT_NO_ZONE, HIDDEN_MULT_RECOVERY …); `detectors_flow_leverage` (LEV_BUY_BIAS, LEV_FUNDING_EXTREME_APR, LEV_FUNDING_HOT_APR, LEV_FUNDING_NEG_APR, LEV_FUNDING_PER_DAY, LEV_HISTORY_DAYS, LEV_MIN_OI_USD, LEV_NEG_SHARE_MIN …); `detectors_flow_spring` (HOMOGENEITY_MIN, PLATEAU_MAX_RANGE, SPRING_BUY_BIAS, SPRING_MIN_EVENTS, SPRING_QUIET_MAX, SPRING_SELL_BIAS, SPRING_SQUEEZE_MAX, VORTEX_MULT_MAX …); `detectors_flow_taker` (HOMOGENEITY_MIN, TAKER_BASE_WINDOW, TAKER_GAP, TAKER_LATE_WINDOW, TAKER_MIN_EVENTS, TAKER_MIN_QUOTE_VOL, TAKER_SHIFT_MIN, TAKER_STABILITY_MAX …)
+
+### detectors_flow_core
+FLOW · ядро семейства: бары, события, зоны, поток, вортекс, контекст.
+
+- берёт: `detectors_flow_config`: AGG_SCALES, BOTTOM_LOOKBACK_DAYS, BOTTOM_MIN_BARS_AFTER, DEFAULT_HORIZON_BARS, DELTA_COLLAPSE_SLOPE, DELTA_WINDOW, DROP_DISTRUST_PCT, DROP_FRESH_BARS, EVENT_NORM_WINDOW, HOLD_TOL_PCT, IMMATURE_BODY_MAX, IMMATURE_MIN_TIER …
+- кому нужен: `detectors_flow` (Bar, FlowContext, build_context); `detectors_flow_churn` (FlowContext, Zone); `detectors_flow_dormant` (FlowContext, _clip, _median); `detectors_flow_fuel` (FlowContext, Zone); `detectors_flow_hidden` (FlowContext, _clip, _slope); `detectors_flow_leverage` (FlowContext, Zone, _median, _slope); `detectors_flow_signal` (FlowContext); `detectors_flow_spring` (Bar, FlowContext, Zone); `detectors_flow_taker` (Bar, FlowContext, Zone, _median, _slope, delta_series, homogeneity)
+
+### detectors_flow_dormant
+Спячка · монета отспала своё и стоит.
+
+- берёт: `detectors_flow_config`: DORMANT_BACK_MAX, DORMANT_BASE_MIN, DORMANT_BIG_NEAR_BARS, DORMANT_BIG_TRADE_X, DORMANT_BOUNCE_MAX, DORMANT_BOUNCE_MIN, DORMANT_DROP_MIN, DORMANT_GROWTH_MIN, DORMANT_INVALID_PCT, DORMANT_LIFE_DROP_MIN, DORMANT_LIFE_GROWTH_MIN, DORMANT_MIN_BARS …; `detectors_flow_core`: FlowContext, _clip, _median; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_flow_fuel
+FLOW · подкейс fuel — топливо сверху.
+
+- берёт: `detectors_flow_config`: FUEL_BREAKOUT_HOLD_BARS, FUEL_BREAKOUT_MARGIN, FUEL_CLEAR_SKY_WEIGHT, FUEL_MAX_DISTANCE, FUEL_MIN_CLEARED, GROWTH_LOAD_PEAK_DAYS, GROWTH_LOAD_X, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_common
+- кому нужен: `detectors_flow`
+
+### detectors_flow_hidden
+Скрытое накопление.
+
+- берёт: `detectors_flow_config`: HIDDEN_BUY_SHARE_MIN, HIDDEN_DELTA_SLOPE_MIN, HIDDEN_HOMOGENEITY_MIN, HIDDEN_HORIZON_BARS, HIDDEN_MIN_BARS, HIDDEN_MIN_QUOTE_24H, HIDDEN_MULT_NO_ZONE, HIDDEN_MULT_RECOVERY, HIDDEN_MULT_ZONE, HIDDEN_PRICE_SLOPE_MAX, HIDDEN_SCORE_BASE, HIDDEN_VOLUME_RECOVERY_MIN …; `detectors_flow_core`: FlowContext, _clip, _slope; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_flow_leverage
+FLOW · подкейс leverage — перекос в плече.
+
+- берёт: `core_binance`: get_funding_history, get_oi_history; `detectors_flow_config`: LEV_BUY_BIAS, LEV_FUNDING_EXTREME_APR, LEV_FUNDING_HOT_APR, LEV_FUNDING_NEG_APR, LEV_FUNDING_PER_DAY, LEV_HISTORY_DAYS, LEV_MIN_OI_USD, LEV_NEG_SHARE_MIN, LEV_OI_GROWTH_MIN, LEV_OI_WINDOW, LEV_PRICE_FLAT_PCT, LEV_REQUIRE_CORE …; `detectors_flow_core`: FlowContext, Zone, _median, _slope; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_flow_signal
+FLOW · контракт подкейса.
+
+- берёт: `detectors_flow_core`: FlowContext
+- кому нужен: `detectors_flow` (SubcaseSignal); `detectors_flow_churn` (SubcaseSignal, veto_bullish); `detectors_flow_dormant` (SubcaseSignal, veto_bullish); `detectors_flow_fuel` (SubcaseSignal, veto_common); `detectors_flow_hidden` (SubcaseSignal, veto_bullish); `detectors_flow_leverage` (SubcaseSignal, veto_bullish); `detectors_flow_spring` (SubcaseSignal, veto_bullish); `detectors_flow_taker` (SubcaseSignal, veto_bullish)
+
+### detectors_flow_spring
+FLOW · подкейс spring — пружина.
+
+- берёт: `detectors_flow_config`: HOMOGENEITY_MIN, PLATEAU_MAX_RANGE, SPRING_BUY_BIAS, SPRING_MIN_EVENTS, SPRING_QUIET_MAX, SPRING_SELL_BIAS, SPRING_SQUEEZE_MAX, VORTEX_MULT_MAX, ZONE_NEAR_PCT, ZONE_SINGLE_SCALE_WEIGHT; `detectors_flow_core`: Bar, FlowContext, Zone; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_flow_taker
+FLOW · подкейс taker — смена стороны агрессора.
+
+- берёт: `detectors_flow_config`: HOMOGENEITY_MIN, TAKER_BASE_WINDOW, TAKER_GAP, TAKER_LATE_WINDOW, TAKER_MIN_EVENTS, TAKER_MIN_QUOTE_VOL, TAKER_SHIFT_MIN, TAKER_STABILITY_MAX, TAKER_TREND_PENALTY, VORTEX_MULT_MAX; `detectors_flow_core`: Bar, FlowContext, Zone, _median, _slope, delta_series, homogeneity; `detectors_flow_signal`: SubcaseSignal, veto_bullish
+- кому нужен: `detectors_flow`
+
+### detectors_squeeze
+Детектор manipulated squeeze — пампа на выжимании шортов.
+
+- берёт: `analytics_indicators`: rsi_series; `core_binance`: K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series
+- кому нужен: `analytics_candidate` (detect_squeeze)
+
+### detectors_taiko
+TAIKO Reversal Detector — старший таймфрейм.
+
+- берёт: `analytics_indicators`: obv_series, rsi_series; `core_binance`: K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf, series
+- кому нужен: `analytics_candidate` (TaikoSignal, detect_taiko)
+
+### detectors_volume_surge
+Volume Surge Detector — 1D.
+
+- берёт: `core_binance`: K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series
+- кому нужен: `analytics_candidate` (detect_volume_surge)
