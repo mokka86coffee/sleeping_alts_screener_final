@@ -33,7 +33,7 @@
   session_first_hours) и test_btc_fall.py (нет в bot_test.sh).
 - render_intro.py:369–863 старая ветка collect_items (при STARS_NEW_ONLY=True мёртвая) + analytics_profile; verdict_log.jsonl (140 МБ) и verdicts.json
   в render_coin.py:708–729 (журнал вердиктов, читал только check_journal).
-- cq_v2/hist (108 МБ), hist3m (109 МБ), tick (142 МБ) — никто живой не читает, но не восстановить.
+- cq_v2/hist, hist3m, tick → перенесены в history/ (01.12, владелец: «пусть лежат»).
 - Корневые .md (CONTEXT, PROJECT, LIQ_TECHDOLG, PROMPT_DAILY_NEWS, SOURCES, TARIFFS_EXIT, techdebt-coinglass, ДОЛГ_ЖУРНАЛ, 00-HANDOFF-context).
 
 ## Найдено попутно
