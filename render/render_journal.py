@@ -19,8 +19,8 @@ output/forecasts.jsonl — поэтому метка стоит ровно на 
 Данные вшиты в JSON, экран рисует сам (как coin.html); стили в
 документе, шрифты Jost и IBM Plex Mono, как у экрана монеты.
 
-    python3 render_journal.py            # output/journal.html
-    python3 render_journal.py --out X    # свой путь
+    .venv/bin/python render/render_journal.py            # output/journal.html
+    .venv/bin/python render/render_journal.py --out X    # свой путь
 """
 import argparse
 import json

@@ -14,8 +14,8 @@
 что цена сделала через 6, 12 и 24 бара и против медианы доски, отдельно для «подхват без максимума ×1», «×2 подряд»,
 «×3+», «подхват с максимумом», «не подхватил». Ничего не ставит в правила — печатает таблицу.
 
-    python3 lab_pick_top.py --only LSK
-    python3 lab_pick_top.py
+    .venv/bin/python bot/lab_pick_top.py --only LSK
+    .venv/bin/python bot/lab_pick_top.py
 """
 from __future__ import annotations
 

@@ -1,9 +1,9 @@
 """Расстановка толпы (Г-4): кто в лонге — счета и позиции топов.
 
 Запуск из каталога проекта (сеть нужна, ключ в COINGLASS_KEY):
-    python crowd_coinglass.py             # показать
-    python crowd_coinglass.py --write     # записать срез
-    python crowd_coinglass.py ENA BTC     # только названные
+    .venv/bin/python screener/sources/crowd_coinglass.py             # показать
+    .venv/bin/python screener/sources/crowd_coinglass.py --write     # записать срез
+    .venv/bin/python screener/sources/crowd_coinglass.py ENA BTC     # только названные
 
 ДВЕ ПЕРСПЕКТИВЫ на монету, обе парой symbol+USDT на Binance:
   - глобальные СЧЕТА (толпа головами): доля лонг-счетов среди всех;

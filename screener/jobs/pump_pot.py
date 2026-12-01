@@ -14,8 +14,8 @@
 Начало первого круга — начало архива (или сохранённое начало круга из output/pump_pot.json, чтобы счёт не съезжал, когда архив подрезают).
 Монеты в обороте — output/circ_supply.json (сверена ценой; claude/research/circ_table.py). Время — UTC. Ничего не решает и в бота не идёт:
 журнал output/pump_pot.jsonl (строка на прогон) и снимок output/pump_pot.json.
-    .venv/bin/python pump_pot.py                 # сейчас
-    .venv/bin/python pump_pot.py --history       # все круги по архиву с его начала
+    .venv/bin/python screener/jobs/pump_pot.py                 # сейчас
+    .venv/bin/python screener/jobs/pump_pot.py --history       # все круги по архиву с его начала
 """
 from __future__ import annotations
 

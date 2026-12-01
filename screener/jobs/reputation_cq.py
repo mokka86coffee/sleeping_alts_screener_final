@@ -14,8 +14,8 @@
 
 Пороги ниже — первичная калибровка ночного разбора BTR/PROM/ONG;
 уточнятся измерением по журналу (В-3). Запуск:
-    python3 reputation_cq.py                 # cq_v2 → output/reputation.json
-    python3 reputation_cq.py --verbose       # + сводка в консоль
+    .venv/bin/python screener/jobs/reputation_cq.py                 # cq_v2 → output/reputation.json
+    .venv/bin/python screener/jobs/reputation_cq.py --verbose       # + сводка в консоль
 """
 import argparse
 import json

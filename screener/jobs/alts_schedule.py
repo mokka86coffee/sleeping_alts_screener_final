@@ -16,8 +16,8 @@ NEAR/SOL/ETH), а потом связать её с биткоином.
 БИТКОИН отдельно: его часовой ход и связь с шириной альтов —
 корреляция и доля часов, где направление совпало.
 
-    python3 alts_schedule.py                # сводка + проверка наблюдений
-    python3 alts_schedule.py --majors ETH SOL NEAR ARB   # кого исключить
+    .venv/bin/python screener/jobs/alts_schedule.py                # сводка + проверка наблюдений
+    .venv/bin/python screener/jobs/alts_schedule.py --majors ETH SOL NEAR ARB   # кого исключить
 """
 import argparse
 import json

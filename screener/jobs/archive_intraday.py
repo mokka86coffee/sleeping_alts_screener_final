@@ -15,7 +15,7 @@
 всё удалённое уже лежит в архиве. Ничего не удаляется, пока архив за этот день не записан и не прочитан
 обратно (проверка чтением).
 
-`python3 archive_intraday.py` — показать, что будет сделано; `--write` — сделать; `--keep 5` — своё окно.
+`.venv/bin/python screener/jobs/archive_intraday.py` — показать, что будет сделано; `--write` — сделать; `--keep 5` — своё окно.
 """
 from __future__ import annotations
 

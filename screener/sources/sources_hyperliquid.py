@@ -18,7 +18,7 @@ output/hl_state.json. Дальше сеть не нужна: analytics_hyperliqu
 Вызывается из run.py рядом с пульсом; любой сбой — лог и пропуск,
 прогон не роняется. Формат ответа API обложен get'ами: первый живой
 прогон — проверка; ручная проба формата:
-    python sources_hyperliquid.py --probe 0xАДРЕС
+    .venv/bin/python screener/sources/sources_hyperliquid.py --probe 0xАДРЕС
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ except ImportError:                      # запуск вне окружени�
 HL_INFO_URL = "https://api.hyperliquid.xyz/info"
 # Неофициальный, но публичный срез лидерборда (официальный info-API
 # списка топов не отдаёт). Схема обложена get'ами; сверка руками:
-#     python sources_hyperliquid.py --probe-board
+#     .venv/bin/python screener/sources/sources_hyperliquid.py --probe-board
 HL_BOARD_URL = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 WHALES_PATH = BASE_DIR / "hl_whales.json"          # ручной файл, в корне
 STATE_PATH = BASE_DIR / "output" / "hl_state.json" # срез, вне git

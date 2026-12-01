@@ -4,10 +4,10 @@
 
 Шесть индикаторов Coinglass показывает сам (объём SMA 9, CVD фьючерсов и спота, фандинг, интерес, дельта заявок); ликвидации, базис и
 соотношение заявок в профиле не сохранились (владелец 27.09) — _indicators() добавляет их на каждом снимке. Профиль output/cg_profile:
-    .venv/bin/python cg_shot.py --setup            # окно с графиком: войти в Coinglass / добавить индикаторы, 3 мин, закрыть окно
+    .venv/bin/python bot/cg_shot.py --setup            # окно с графиком: войти в Coinglass / добавить индикаторы, 3 мин, закрыть окно
 Дальше без окна:
-    .venv/bin/python cg_shot.py PENGUUSDT --caption "текст"     # снимок и фото в телеграм
-    .venv/bin/python cg_shot.py PENGUUSDT --no-send             # только снимок → output/cg_shots/
+    .venv/bin/python bot/cg_shot.py PENGUUSDT --caption "текст"     # снимок и фото в телеграм
+    .venv/bin/python bot/cg_shot.py PENGUUSDT --no-send             # только снимок → output/cg_shots/
     ... --entry 0.0101 --target 0.0106 --stop 0.0096 [--exit 0.0104] --t-in <сек> [--t-out <сек>]   # линии сделки на графике
 fast_tier зовёт его отдельным процессом (не ждёт). Один снимок за раз — замок output/cg_shots/.lock.
 """

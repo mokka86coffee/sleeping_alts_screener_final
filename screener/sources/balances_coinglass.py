@@ -1,9 +1,9 @@
 """Балансы бирж (Г-7): заводы и выводы монет журнала числом.
 
 Запуск из каталога проекта (сеть нужна, ключ в COINGLASS_KEY):
-    python balances_coinglass.py             # показать
-    python balances_coinglass.py --write     # записать срез
-    python balances_coinglass.py H HYPE      # только названные
+    .venv/bin/python screener/sources/balances_coinglass.py             # показать
+    .venv/bin/python screener/sources/balances_coinglass.py --write     # записать срез
+    .venv/bin/python screener/sources/balances_coinglass.py H HYPE      # только названные
 
 ЗАЧЕМ. «Наблюдаемы действия, не намерения»: перевод на биржу —
 подготовка продажи, вывод — уход в холод. Прямой датчик для кандидата

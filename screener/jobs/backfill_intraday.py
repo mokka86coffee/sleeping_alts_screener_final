@@ -6,8 +6,8 @@
 Фандинга в истории нет — поле пустое; строки помечены backfill: true. Живые строки не трогаются: файл
 переписывается как объединение по свече, живая строка главнее.
 Сеть — через core_binance (общий лимитер). Запуск из прогона по всем файлам с короткой историей; руками:
-    python3 backfill_intraday.py --only ONE
-    python3 backfill_intraday.py            # все монеты списка с историей короче порога
+    .venv/bin/python screener/jobs/backfill_intraday.py --only ONE
+    .venv/bin/python screener/jobs/backfill_intraday.py            # все монеты списка с историей короче порога
 """
 from __future__ import annotations
 

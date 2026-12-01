@@ -1,9 +1,9 @@
 """Разлоки-автомат (Г-5): расписания Coinglass + сверка с unlocks.json.
 
 Запуск из каталога проекта (сеть нужна, ключ в COINGLASS_KEY):
-    python unlocks_coinglass.py             # показать и сверить
-    python unlocks_coinglass.py --write     # записать срез
-    python unlocks_coinglass.py H HYPE      # только названные монеты
+    .venv/bin/python screener/sources/unlocks_coinglass.py             # показать и сверить
+    .venv/bin/python screener/sources/unlocks_coinglass.py --write     # записать срез
+    .venv/bin/python screener/sources/unlocks_coinglass.py H HYPE      # только названные монеты
 
 ЧТО ДЕЛАЕТ. Один запрос забирает общий список разлоков (ближайший
 транш: дата, деньги, токены, доля обращения). Монетам журнала, которых

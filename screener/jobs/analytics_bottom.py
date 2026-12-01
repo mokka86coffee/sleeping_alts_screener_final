@@ -17,9 +17,9 @@
      Исходное значение сохраняется в leaving_kind_raw — факты не отсекаются.
 
 Ничего не торгует само: сигнал читает бумажный бот paper_bottom.py, звёзды и экран книги.
-    python3 analytics_bottom.py --only ENA            # разбор монеты сейчас
-    python3 analytics_bottom.py --fix-near-move       # показать, что поменялось бы в near_move.json
-    python3 analytics_bottom.py --fix-near-move --write
+    .venv/bin/python screener/jobs/analytics_bottom.py --only ENA            # разбор монеты сейчас
+    .venv/bin/python screener/jobs/analytics_bottom.py --fix-near-move       # показать, что поменялось бы в near_move.json
+    .venv/bin/python screener/jobs/analytics_bottom.py --fix-near-move --write
 """
 from __future__ import annotations
 

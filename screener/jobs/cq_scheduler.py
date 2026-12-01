@@ -10,7 +10,7 @@
 
 Запуск фоном:
     export CQ_TOKEN="..."
-    nohup python3 cq_scheduler.py \
+    nohup .venv/bin/python screener/jobs/cq_scheduler.py \
         --journal /путь/leaders.json --out /путь/cq_v2 >/dev/null 2>&1 &
 
 Либо из своего планировщика: from cq_scheduler import ensure_fresh

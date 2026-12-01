@@ -7,8 +7,8 @@
 Пишет output/binance_crowd.json и тот же срез в output/coinglass_crowd.json — его читают экраны
 (crowd_coinglass.for_screens), вид среза прежний. Файл crowd_coinglass.py не трогается.
 
-    python3 binance_crowd.py             # показать
-    python3 binance_crowd.py --write     # записать
+    .venv/bin/python screener/sources/binance_crowd.py             # показать
+    .venv/bin/python screener/sources/binance_crowd.py --write     # записать
 """
 from __future__ import annotations
 

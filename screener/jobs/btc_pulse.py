@@ -22,8 +22,8 @@
 
 Сбои источников не роняют: чего нет — null и причина в "missing".
 
-    python3 btc_pulse.py            # печать среза
-    python3 btc_pulse.py --write    # + запись output/btc_pulse.json и строки в liq_log.jsonl
+    .venv/bin/python screener/jobs/btc_pulse.py            # печать среза
+    .venv/bin/python screener/jobs/btc_pulse.py --write    # + запись output/btc_pulse.json и строки в liq_log.jsonl
 """
 from __future__ import annotations
 

@@ -6,10 +6,10 @@ funding-rate, open-interest, liquidation, ohlcv, trade; на тарифе
 Advanced — окна day и hour, история год, лимит 60 запросов в минуту.
 
 Режимы:
-  python3 cryptoquant_fetch.py --daily              # 30 дн всем (по умолчанию)
-  python3 cryptoquant_fetch.py --daily --days 365   # ГОД дневок всем (~6 мин)
-  python3 cryptoquant_fetch.py --only ena,btr --days 3   # смоук
-  python3 cryptoquant_fetch.py --hourly btr --days 365   # год ПОЧАСОВО одной
+  .venv/bin/python screener/sources/cryptoquant_fetch.py --daily              # 30 дн всем (по умолчанию)
+  .venv/bin/python screener/sources/cryptoquant_fetch.py --daily --days 365   # ГОД дневок всем (~6 мин)
+  .venv/bin/python screener/sources/cryptoquant_fetch.py --only ena,btr --days 3   # смоук
+  .venv/bin/python screener/sources/cryptoquant_fetch.py --hourly btr --days 365   # год ПОЧАСОВО одной
 
 Вход: env CQ_TOKEN; leaders.json в корне проекта (базы = тикеры журнала).
 Выход: cq_v2/<base>.json — {"funding":[...], "oi":[...],

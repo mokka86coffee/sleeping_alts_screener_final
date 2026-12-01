@@ -11,9 +11,9 @@
 Что НЕ восстанавливается (снимки, которых не было): пульс, своя премия Coinbase, киты —
 для них остаётся отрезок в output/gaps.jsonl; читающие обязаны его видеть.
 
-    python3 backfill_gaps.py --from 2026-09-05T08:00Z --to 2026-09-05T15:30Z --only BLESS   # одна монета, проверка
-    python3 backfill_gaps.py                                                              # последний отрезок из gaps.jsonl, все монеты
-    python3 backfill_gaps.py --dry                                                        # только показать свечи и монеты
+    .venv/bin/python screener/jobs/backfill_gaps.py --from 2026-09-05T08:00Z --to 2026-09-05T15:30Z --only BLESS   # одна монета, проверка
+    .venv/bin/python screener/jobs/backfill_gaps.py                                                              # последний отрезок из gaps.jsonl, все монеты
+    .venv/bin/python screener/jobs/backfill_gaps.py --dry                                                        # только показать свечи и монеты
 
 Свеча уже есть в файле (штамп совпал) — пропуск, дважды не пишет.
 """

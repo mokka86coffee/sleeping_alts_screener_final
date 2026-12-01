@@ -1,8 +1,8 @@
 """Потоки фондов (Г-6): ETF BTC/ETH/SOL/XRP числом, без ручного поиска.
 
 Запуск из каталога проекта (сеть нужна, ключ в COINGLASS_KEY):
-    python etf_coinglass.py             # показать
-    python etf_coinglass.py --write     # записать срез
+    .venv/bin/python screener/sources/etf_coinglass.py             # показать
+    .venv/bin/python screener/sources/etf_coinglass.py --write     # записать срез
 
 ЧТО ДЕЛАЕТ. Пять запросов: четыре ленты дневных потоков (биткоин,
 эфир, солана, рипл) и список биткоин-фондов ради ЗАПАСА монет. По

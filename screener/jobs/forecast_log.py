@@ -22,7 +22,7 @@
 пороги. Считает и показывает; выводы — человеку.
 
 Запуск отдельно, чтобы посмотреть накопленное:
-    python3 forecast_log.py --report
+    .venv/bin/python screener/jobs/forecast_log.py --report
 """
 from __future__ import annotations
 

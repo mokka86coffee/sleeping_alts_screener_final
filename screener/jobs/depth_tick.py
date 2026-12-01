@@ -19,8 +19,8 @@
 (обращение Binance × цена, кэш на час output/depth_mcap.json). Это данные для счёта; книги журнал пока не читают.
 Сбор в 4 потока (последовательно 80 монет ≈ 160 с, а прогон даёт шагу 150 с), через DEADLINE_S что не успело — пропуск.
 
-    python3 depth_tick.py              # что ушло бы сейчас, без записи и без телеграма
-    python3 depth_tick.py --write      # снимок, память, телеграм, журнал событий (так зовёт run.py)
+    .venv/bin/python screener/jobs/depth_tick.py              # что ушло бы сейчас, без записи и без телеграма
+    .venv/bin/python screener/jobs/depth_tick.py --write      # снимок, память, телеграм, журнал событий (так зовёт run.py)
 """
 from __future__ import annotations
 

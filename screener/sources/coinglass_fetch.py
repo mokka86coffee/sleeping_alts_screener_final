@@ -1,9 +1,9 @@
 """Сборщик Coinglass по журналу: одна команда — один срез.
 
     config/config.json: {"COINGLASS_KEY": "..."}   # ключ НЕ в коде и НЕ в окружении
-    python coinglass_fetch.py             # журнал + BTC: показать и НЕ писать
-    python coinglass_fetch.py MAGMA HEMI  # только названные монеты
-    python coinglass_fetch.py --write     # ещё и записать output/coinglass_fetch.json
+    .venv/bin/python screener/sources/coinglass_fetch.py             # журнал + BTC: показать и НЕ писать
+    .venv/bin/python screener/sources/coinglass_fetch.py MAGMA HEMI  # только названные монеты
+    .venv/bin/python screener/sources/coinglass_fetch.py --write     # ещё и записать output/coinglass_fetch.json
 
 ПРАВИЛО РЕЗЕРВУАРА: по умолчанию сборщик ПОКАЗЫВАЕТ и ничего не
 пишет. Запись — только флагом --write; врезка в run.py — отдельным

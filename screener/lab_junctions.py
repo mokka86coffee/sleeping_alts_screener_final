@@ -36,8 +36,8 @@
 ход минус медиана доски за то же окно. Попадание — ход ≥ --hit процентов.
 
 Время — только UTC. Ничего не пишет. Свечи — биржа (core_binance.get_klines, 30м) через общий лимитер.
-  python3 lab_junctions.py --only BR          # одна монета: её сигналы и стыки, без доски
-  python3 lab_junctions.py --days 4           # все монеты сводки, последние четыре дня
+  .venv/bin/python screener/lab_junctions.py --only BR          # одна монета: её сигналы и стыки, без доски
+  .venv/bin/python screener/lab_junctions.py --days 4           # все монеты сводки, последние четыре дня
 """
 from __future__ import annotations
 

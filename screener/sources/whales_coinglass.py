@@ -6,7 +6,7 @@ whale-position (все крупные позиции). Пишет output/whales.
   alerts: человеческие строки «КИТ: открыл лонг BTC $1.0M @ 78620»
   by_coin: суммарный расклад китов по монетам ЖУРНАЛА (лонг/шорт $)
 Схема читает файл и кормит нижнюю ленту пузырями kind="whale".
-Запуск руками: python3 whales_coinglass.py · в прогоне — врезкой.
+Запуск руками: .venv/bin/python screener/sources/whales_coinglass.py · в прогоне — врезкой.
 """
 import json
 import os

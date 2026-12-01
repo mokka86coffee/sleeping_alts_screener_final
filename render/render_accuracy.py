@@ -13,8 +13,8 @@
 Третья — пузыри и уровни: спорные считаются ОТДЕЛЬНОЙ группой, а не промахом анализа; при наведении
 на плашку — список случаев для разбора.
 
-    python3 render_accuracy.py            # печать сводки
-    python3 render_accuracy.py --write    # → <REPORT_PATH>/accuracy.html
+    .venv/bin/python render/render_accuracy.py            # печать сводки
+    .venv/bin/python render/render_accuracy.py --write    # → <REPORT_PATH>/accuracy.html
 """
 from __future__ import annotations
 

@@ -56,9 +56,9 @@
 Ничего не решает и ни на что не влияет — только копит, чтобы через неделю считать
 закономерности по числам, а не на глаз.
 
-    python3 market_bg.py                 # печать без записи
-    python3 market_bg.py --write         # строка в output/market_bg.jsonl
-    python3 market_bg.py --only DOOD     # одна монета — проверка расчёта
+    .venv/bin/python screener/jobs/market_bg.py                 # печать без записи
+    .venv/bin/python screener/jobs/market_bg.py --write         # строка в output/market_bg.jsonl
+    .venv/bin/python screener/jobs/market_bg.py --only DOOD     # одна монета — проверка расчёта
 """
 from __future__ import annotations
 

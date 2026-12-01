@@ -15,8 +15,8 @@
                                     "last24": {type: часов}, "dominant": type,
                                     "read": "строка словами"}}}
 
-    python3 oi_types.py --only BLESS         # одна монета, печать
-    python3 oi_types.py --write              # все монеты cq_v2 → output/oi_types.json
+    .venv/bin/python screener/jobs/oi_types.py --only BLESS         # одна монета, печать
+    .venv/bin/python screener/jobs/oi_types.py --write              # все монеты cq_v2 → output/oi_types.json
 """
 from __future__ import annotations
 

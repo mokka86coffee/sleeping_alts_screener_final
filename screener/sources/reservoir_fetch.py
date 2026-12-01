@@ -1,8 +1,8 @@
 """Помощник резервуара (Р-20) на CoinMarketCap.
 
 Запуск из каталога проекта (нужна сеть):
-    python reservoir_fetch.py           # только показать
-    python reservoir_fetch.py --write   # дописать в reservoir.json
+    .venv/bin/python screener/sources/reservoir_fetch.py           # только показать
+    .venv/bin/python screener/sources/reservoir_fetch.py --write   # дописать в reservoir.json
 
 ЧТО ЭТО. Резервуар — единственное место проекта, где правило «ноль
 запросов» нарушено осознанно: одно число в неделю, руками. Скрипт

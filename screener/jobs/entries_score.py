@@ -21,7 +21,7 @@
 Тогда вопрос «когда выборка не срабатывает» считается прямо: берём заходы, где хода не было, и
 смотрим, чем отличался их фон от тех, где ход был.
 
-Запуск:  python3 entries_score.py --days 7 [--write]
+Запуск:  .venv/bin/python screener/jobs/entries_score.py --days 7 [--write]
 Пишет:   output/entries_score.json
 """
 from __future__ import annotations

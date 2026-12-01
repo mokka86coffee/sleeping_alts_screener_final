@@ -1,8 +1,8 @@
 """Приток к капитализации (Г-3): спотовые деньги числом.
 
 Запуск из каталога проекта (сеть нужна, ключ в COINGLASS_KEY):
-    python netflow_coinglass.py             # показать
-    python netflow_coinglass.py --write     # записать срез
+    .venv/bin/python screener/sources/netflow_coinglass.py             # показать
+    .venv/bin/python screener/sources/netflow_coinglass.py --write     # записать срез
 
 ЗАЧЕМ. Клетка «деньги» дневного среза: чистый СПОТОВЫЙ приток за
 сутки и неделю долей капитализации. Спот — живые деньги; фьючерсную

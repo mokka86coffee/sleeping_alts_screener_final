@@ -12,9 +12,9 @@
 Сообщение в телеграм (всем подписчикам), строка в output/fast_reviews.jsonl. Пороговых решений здесь нет — только факты; правку
 стопа/цели приносит счёт по журналу (--summary).
 
-    python3 fast_review.py --write          # так зовёт fast_tier каждые 3 мин: разобрать созревшие, отправить
-    python3 fast_review.py --backfill       # разобрать всё закрытое с 07:15 27.09 в журнал, без телеграма
-    python3 fast_review.py --summary        # счёт по журналу разборов
+    .venv/bin/python bot/fast_review.py --write          # так зовёт fast_tier каждые 3 мин: разобрать созревшие, отправить
+    .venv/bin/python bot/fast_review.py --backfill       # разобрать всё закрытое с 07:15 27.09 в журнал, без телеграма
+    .venv/bin/python bot/fast_review.py --summary        # счёт по журналу разборов
 """
 from __future__ import annotations
 

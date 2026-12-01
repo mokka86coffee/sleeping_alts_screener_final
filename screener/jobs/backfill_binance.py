@@ -11,9 +11,9 @@ Coinglass — с 22.07. Для BTC у него полгода, для мелоч
 Формат файла тот же, что у coinglass_hourly: hourly/<coin>.json со
 списком {"t","o","h","l","c","v"}. Дописывает только недостающее.
 
-    python3 backfill_binance.py BLESS            # одна
-    python3 backfill_binance.py BLESS ONG SKR    # несколько
-    python3 backfill_binance.py                  # все из hourly/
+    .venv/bin/python screener/jobs/backfill_binance.py BLESS            # одна
+    .venv/bin/python screener/jobs/backfill_binance.py BLESS ONG SKR    # несколько
+    .venv/bin/python screener/jobs/backfill_binance.py                  # все из hourly/
 """
 import json
 import sys

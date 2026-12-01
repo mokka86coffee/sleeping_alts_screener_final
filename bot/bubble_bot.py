@@ -36,9 +36,9 @@ output/flow_watch.json — СПИСОК FLOW (монеты ленты страт
 отменяет, а у бота без частички это стоп — кандидат калибровки.
 
 Запуск:
-    python bubble_bot.py                 один цикл (для крона)
-    python bubble_bot.py --loop          вечный цикл, шаг POLL_SEC
-    python bubble_bot.py --report        показать сводку и выйти
+    .venv/bin/python bot/bubble_bot.py                 один цикл (для крона)
+    .venv/bin/python bot/bubble_bot.py --loop          вечный цикл, шаг POLL_SEC
+    .venv/bin/python bot/bubble_bot.py --report        показать сводку и выйти
 """
 
 from __future__ import annotations

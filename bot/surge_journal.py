@@ -9,7 +9,7 @@
     доска и BTC (последняя строка _BG в queue_log), в «первых» ли монета, сессия;
   • что стало с ценой через 2, 4, 6, 8 и 24 часа: по показаниям прогона (шаг ~30 мин), крайние значения за отрезок — по часовым свечам BingX;
   • поле read — моё чтение графика (стадия, кто зажат, что сломает), его пишу я отдельным проходом, скрипт его не трогает.
-Запуск: из fast_state.py каждые 3 минуты (update()). Сводка: .venv/bin/python surge_journal.py --report"""
+Запуск: из fast_state.py каждые 3 минуты (update()). Сводка: .venv/bin/python bot/surge_journal.py --report"""
 from __future__ import annotations
 
 import json

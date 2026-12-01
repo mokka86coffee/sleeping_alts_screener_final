@@ -13,9 +13,9 @@
             сбора, а отсутствие источника; признак в срезе: "liq_source": null.
 
 ЗАПУСК
-    python3 binance_fetch.py                 # показать по журналу
-    python3 binance_fetch.py --write         # записать срез
-    python3 binance_fetch.py ENA ONE         # только названные
+    .venv/bin/python screener/sources/binance_fetch.py                 # показать по журналу
+    .venv/bin/python screener/sources/binance_fetch.py --write         # записать срез
+    .venv/bin/python screener/sources/binance_fetch.py ENA ONE         # только названные
 В прогоне зовётся из run.py вместо coinglass_fetch.collect (та же сигнатура).
 """
 from __future__ import annotations

@@ -18,11 +18,11 @@
 чего нет — пишется null и попадает в список «нет данных» в конце строки.
 Так первый прогон на одной монете сам покажет, какие поля не нашлись.
 
-    python3 liq_log.py --only BLESS            # одна монета, печать строки
-    python3 liq_log.py --only BLESS --write    # то же + дописать в лог
-    python3 liq_log.py --write                 # все монеты cq_v2/ (после
+    .venv/bin/python screener/jobs/liq_log.py --only BLESS            # одна монета, печать строки
+    .venv/bin/python screener/jobs/liq_log.py --only BLESS --write    # то же + дописать в лог
+    .venv/bin/python screener/jobs/liq_log.py --write                 # все монеты cq_v2/ (после
                                                # того как на одной сошлось)
-    python3 liq_log.py --only BLESS --cap 22e6 # капа руками, если снимка нет
+    .venv/bin/python screener/jobs/liq_log.py --only BLESS --cap 22e6 # капа руками, если снимка нет
 """
 from __future__ import annotations
 

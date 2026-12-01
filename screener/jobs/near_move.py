@@ -14,8 +14,8 @@ RIVER — контрпример к одному только первому п�
 Скор — сколько из пяти; «близкая» — все пять. Пишет output/near_move.json:
   {"at":…, "rule":…, "coins": {"4USDT": {"score":5, "near":true, "why":[…], "nums":{…}}}}
 
-    python3 near_move.py --only 4,arb,bless     # печать по монетам
-    python3 near_move.py --write                # все монеты архива → output/near_move.json
+    .venv/bin/python screener/jobs/near_move.py --only 4,arb,bless     # печать по монетам
+    .venv/bin/python screener/jobs/near_move.py --write                # все монеты архива → output/near_move.json
 Пороги — наверху, калибруются по накопленным случаям (внутридневной архив).
 """
 from __future__ import annotations

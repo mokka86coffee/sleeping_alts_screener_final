@@ -18,7 +18,7 @@
 
 Сеть — через core_binance.get_depth, если он есть (общий лимитер); нет — свой запрос к тому же адресу с пометкой
 в логе: вес 50 на монету, пять монет — 250 в полчаса, лимит биржи 2400 в минуту.
-Запуск руками: `python3 depth_fetch.py --only ARK` (печать без записи), `--write`.
+Запуск руками: `.venv/bin/python screener/jobs/depth_fetch.py --only ARK` (печать без записи), `--write`.
 """
 from __future__ import annotations
 

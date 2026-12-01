@@ -12,7 +12,7 @@ build() → dict, пишется в output/fast_state.json (fast_tier кажды
              ликвидации по сторонам (наш поток cq_v2/liq)
   score    — счёт дня по книгам
 
-    .venv/bin/python fast_state.py            # собрать и записать output/fast_state.json
+    .venv/bin/python bot/fast_state.py            # собрать и записать output/fast_state.json
 """
 from __future__ import annotations
 

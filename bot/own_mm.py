@@ -8,7 +8,7 @@ output/own_mm.json — {at, coins: {SYM: {block, why, flush20, worst, rec_h, cor
   block=False — пометка: правила на монете хуже обычного на 20+ п. при ≥ 5 сделках (own_life_stats.json) — «свой ММ», в счёт правил не идёт.
 Пересчёт раз в сутки — fast_tier зовёт, если файлу больше OWN_MM_MAX_AGE_H.
 
-    .venv/bin/python own_mm.py
+    .venv/bin/python bot/own_mm.py
 """
 from __future__ import annotations
 

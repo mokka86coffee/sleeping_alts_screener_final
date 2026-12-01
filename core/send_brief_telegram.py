@@ -14,9 +14,9 @@ brief.html), меняется только транспорт: Telegram Bot API 
      создастся при первом запуске; файл в output — в паблик не
      попадает, как и почтовый конфиг).
 
-Проверка:  python send_brief_telegram.py --dry   (печать без отправки)
-Живьём:    python send_brief_telegram.py
-Любой файл: python send_brief_telegram.py --file output/bubble_report.txt
+Проверка:  .venv/bin/python core/send_brief_telegram.py --dry   (печать без отправки)
+Живьём:    .venv/bin/python core/send_brief_telegram.py
+Любой файл: .venv/bin/python core/send_brief_telegram.py --file output/bubble_report.txt
             (так удобно слать сводку пузырь-бота)
 
 В прогоне зовётся из run.py после письма; сбой Телеграма прогон не

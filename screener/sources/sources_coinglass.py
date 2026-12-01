@@ -1,8 +1,8 @@
 """Сбор Coinglass: что рынок ДЕЛАЕТ, а не что о нём думают.
 
-    python sources_coinglass.py            # показать по журналу
-    python sources_coinglass.py --write    # записать coinglass.json
-    python sources_coinglass.py --probe ONGUSDT   # одна монета подробно
+    .venv/bin/python screener/sources/sources_coinglass.py            # показать по журналу
+    .venv/bin/python screener/sources/sources_coinglass.py --write    # записать coinglass.json
+    .venv/bin/python screener/sources/sources_coinglass.py --probe ONGUSDT   # одна монета подробно
 
 ЧЕМ ЭТО ОТЛИЧАЕТСЯ ОТ ВСЕГО ОСТАЛЬНОГО В ПРОЕКТЕ. Наши датчики
 считают по свечам: объём, размах, фигуры. Свеча показывает ИТОГ —

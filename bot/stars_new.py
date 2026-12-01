@@ -8,7 +8,7 @@
   2. СКАЧОК ИНТЕРЕСА: интерес в монетах к тому, что был 5 дней назад, — от STARS_NEW_OI5D_X раз.
 Источник — пульс скринера (pulse.json: неделя, шаг — прогон; старше — pulse_archive/). Интерес в монетах = oi_usd / price. Время — UTC (секунды эпохи).
 Экран (render_intro.collect_items) и Телеграм (send_brief_telegram._new_soon) берут список отсюда; выключатель — STARS_NEW_ONLY в core_config.
-    PYTHONPATH=. .venv/bin/python bot/stars_new.py   # список сейчас, с причинами (из корня; прокладки в корне нет — с ней importlib.reload в render_intro не перезагружал бы тело)
+    .venv/bin/python bot/stars_new.py   # список сейчас, с причинами (из корня; прокладки в корне нет — с ней importlib.reload в render_intro не перезагружал бы тело)
 """
 from __future__ import annotations
 
