@@ -317,34 +317,24 @@ def _child(capture_dir: Path, out_dir: Path) -> int:
         round_pages_dir.mkdir(parents=True)
         pages = {}
 
-        # Как run.render_report: build_pages → интро → точность → запись документов → журнал подпроцессом.
+        # Ш1б (02.12): сам run.render_report — порядок и обработка сбоев те же, что в прогоне, без копии руками
+        # (build_pages → интро → точность → запись документов → журнал подпроцессом). Записанные страницы ловятся через
+        # подмену run.write_atomic на запись с отметкой имени.
         if input_pickle_path.exists():
-            def build_main_pages():
-                from render_page import build_pages
+            def build_report():
+                import run as run_module
                 with open(input_pickle_path, "rb") as input_pickle_file:
                     input_candidates, input_snapshot = pickle.load(input_pickle_file)
-                pages.update(build_pages(input_candidates, input_snapshot))
-            run_part(f"r{round_number}.build_pages", build_main_pages)
+
+                def write_and_note(page_path, page_text, *write_args, **write_kwargs):
+                    pages[Path(page_path).name] = True
+                    return write_atomic(page_path, page_text, *write_args, **write_kwargs)
+                run_module.write_atomic = write_and_note
+                if not run_module.render_report(input_candidates, input_snapshot):
+                    raise RuntimeError("render_report вернул False")
+            run_part(f"r{round_number}.render_report", build_report)
         else:
-            part_results[f"r{round_number}.build_pages"] = NO_INPUT_MESSAGE
-
-        def build_intro():
-            from render_intro import render_intro
-            pages["intro.html"] = render_intro()
-
-        def build_accuracy():
-            from render_accuracy import render_accuracy
-            pages["accuracy.html"] = render_accuracy()
-
-        run_part(f"r{round_number}.intro", build_intro)
-        run_part(f"r{round_number}.accuracy", build_accuracy)
-        for page_name, page_html in pages.items():
-            write_atomic(REPORT_PATH if page_name == "index.html" else REPORT_PATH.parent / page_name, page_html)
-
-        def build_journal():
-            # Как run.py: render/render_journal.py --out <каталог отчёта>/journal.html подпроцессом.
-            run_sandbox_script([str(sandbox_root / "render" / "render_journal.py"), "--out", str(REPORT_PATH.parent / "journal.html")])
-            log("→ Журнал прогнозов: собран")
+            part_results[f"r{round_number}.render_report"] = NO_INPUT_MESSAGE
 
         def build_book():
             # Как fast_state: отдельный процесс, render_book.render_book() → book.html через .tmp и replace.
@@ -353,7 +343,6 @@ def _child(capture_dir: Path, out_dir: Path) -> int:
                                       "book_path = BASE_DIR / 'book.html'; tmp_path = book_path.with_suffix('.tmp')\n"
                                       "tmp_path.write_text(render_book.render_book(), encoding='utf-8'); tmp_path.replace(book_path)"])
 
-        run_part(f"r{round_number}.journal", build_journal)
         run_part(f"r{round_number}.book", build_book)
 
         # Поток — как run.py: make_flow.py --coin <монета> --archive cq_v2 --svg-out output/flow/<монета>.svg;
@@ -367,7 +356,7 @@ def _child(capture_dir: Path, out_dir: Path) -> int:
             run_part(f"r{round_number}.flow_{flow_coin}", lambda flow_arguments=flow_arguments: run_sandbox_script(flow_arguments))
 
         for page_name in sorted(set(pages) | {"journal.html", "book.html", "flow.html"}):
-            page_path = REPORT_PATH if page_name == "index.html" else REPORT_PATH.parent / page_name
+            page_path = REPORT_PATH.parent / page_name
             shutil.copy2(page_path, round_pages_dir / page_name)
 
     (out_dir / "parts.json").write_text(json.dumps(part_results, ensure_ascii=False, indent=1), encoding="utf-8")

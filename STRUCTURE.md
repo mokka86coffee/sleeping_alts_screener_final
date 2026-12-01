@@ -220,6 +220,8 @@ fast_px запускает fast_state; spike_collector выключен. Пер�
 .venv/bin/python claude/research/test_time_utc.py     # время только UTC во всём рабочем коде
 .venv/bin/python claude/research/module_map.py        # пересобрать MODULES.md после переноса
 zsh claude/research/bot_test.sh                       # после любой правки кода бота (ходит в сеть, ~15 мин)
+.venv/bin/python claude/research/bot_golden.py ...    # бот «до/после»: --capture <cap> (сеть только здесь) → --run <cap> --out <A>
+                                                      # [--code-rev <коммит>] → --compare <A> <B>; побайтно, без сети и без записи в output/
 ```
 
 Процессы: run.py --loop (один), fast_tier --loop, liq_stream, fast_server, fast_px, http.server 8799.
