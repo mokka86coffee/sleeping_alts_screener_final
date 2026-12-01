@@ -8186,7 +8186,7 @@ x-rm.dn{color:#f0a89b;text-shadow:0 0 7px rgba(240,168,155,.35)}
     function aiLink(s) {
       var b = String(s.t).replace(/USDT$/, '').toLowerCase();
       if (FLOWS && FLOWS.indexOf(b) < 0) return '';
-      return '<a class="ai-mini" href="flow_' + b + '.html" ' +
+      return '<a class="ai-mini" href="flow.html?coin=' + b + '" ' +
         'title="экран-поток" onclick="event.stopPropagation()">ai</a>';
     }
     out += '<div class="obr-list">';

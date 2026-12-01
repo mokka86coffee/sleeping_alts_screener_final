@@ -1353,7 +1353,8 @@ def run_once(args: argparse.Namespace) -> int:
                              if v is _loud)[:-4].lower()
         except Exception:
             pass
-        # flow_ для всех монет архива: кнопки ai в списке зала
+        # рисунки потока для всех монет архива (01.12: файлы данных
+        # output/flow/<монета>.svg, одна страница flow.html?coin=)
         _okn, _bad = 0, 0
         for _fp in sorted((_base3 / "cq_v2").glob("*.json")):
             if _fp.name.startswith("_"):
@@ -1362,7 +1363,8 @@ def run_once(args: argparse.Namespace) -> int:
             _rr = _sp.run([_sys.executable, str(_base3 / "make_flow.py"),
                            "--coin", _b,
                            "--archive", str(_base3 / "cq_v2"),
-                           "--out", str(_base3 / f"flow_{_b}.html")],
+                           "--svg-out",
+                           str(_base3 / "output" / "flow" / f"{_b}.svg")],
                           capture_output=True, text=True, timeout=60)
             _okn += (_rr.returncode == 0)
             _bad += (_rr.returncode != 0)
@@ -1372,7 +1374,9 @@ def run_once(args: argparse.Namespace) -> int:
         _r3 = _sp.run([_sys.executable, str(_base3 / "make_flow.py"),
                        "--coin", _coin,
                        "--archive", str(_base3 / "cq_v2"),
-                       "--out", str(_base3 / "flow.html")],
+                       "--svg-out",
+                       str(_base3 / "output" / "flow" / f"{_coin}.svg"),
+                       "--page-out", str(_base3 / "flow.html")],
                       capture_output=True, text=True, timeout=120)
         if _r3.returncode == 0:
             log(f"→ Экран-поток: flow.html собран ({_coin.upper()})")

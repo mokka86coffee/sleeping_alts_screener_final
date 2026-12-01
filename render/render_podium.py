@@ -54,7 +54,8 @@ from render_cardscene import render_cardscene
 def render_podium(stars: list[dict], market: dict) -> str:
     """Тело документа зала. Данные вшиваются, а не читаются из окна."""
     # ГОТОВЫЕ ЭКРАНЫ-ПОТОКИ (31.08). Кнопка «ai» у монеты ведёт на
-    # flow_<base>.html, а собираются эти файлы только по монетам
+    # flow.html?coin=<base> (01.12; раньше flow_<base>.html), а рисунки
+    # output/flow/<base>.svg собираются только по монетам
     # архива cq_v2. Новая монета приходит в зал раньше, чем у неё
     # появляются данные, и кнопка вела в 404 — обещание того, чего
     # нет (живой случай: ZORA стала лидером 30.08).
@@ -62,13 +63,12 @@ def render_podium(stars: list[dict], market: dict) -> str:
     # Список снимается с диска ЗДЕСЬ, на сборке: рисовалка не ходит
     # в файловую систему и знать о ней не должна. Пустой список —
     # законный ответ: ни одного экрана нет, ни одной кнопки.
-    # Глобальный flow.html отсеивается сам — у него пустая база.
     flows, seen = [], set()
     try:
         from pathlib import Path as _P
         for d in (_P.cwd(), project_paths.ROOT):
-            for p in d.glob("flow_*.html"):
-                b = p.stem[5:].lower()
+            for p in (d / "output" / "flow").glob("*.svg"):
+                b = p.stem.lower()
                 if b and b not in seen:
                     seen.add(b)
                     flows.append(b)
@@ -3214,7 +3214,7 @@ PODIUM_JS = """
     function aiLink(s) {
       var b = String(s.t).replace(/USDT$/, '').toLowerCase();
       if (FLOWS && FLOWS.indexOf(b) < 0) return '';
-      return '<a class="ai-mini" href="flow_' + b + '.html" ' +
+      return '<a class="ai-mini" href="flow.html?coin=' + b + '" ' +
         'title="экран-поток" onclick="event.stopPropagation()">ai</a>';
     }
     out += '<div class="obr-list">';

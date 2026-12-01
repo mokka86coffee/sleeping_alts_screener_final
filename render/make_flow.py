@@ -44,6 +44,12 @@ AP = argparse.ArgumentParser()
 AP.add_argument('--coin', default='skr')
 AP.add_argument('--layout', default='b', choices=('a', 'b'))
 AP.add_argument('--out', default=None)
+# ОДНА СТРАНИЦА ВМЕСТО 280 (01.12). --svg-out пишет только рисунок
+# монеты файлом данных (output/flow/<монета>.svg); --page-out пишет
+# обёртку flow.html, которая берёт ?coin= из адреса и грузит этот
+# файл. Монета по умолчанию у обёртки — та, что в --coin.
+AP.add_argument('--svg-out', default=None)
+AP.add_argument('--page-out', default=None)
 # Прогон зовёт сборщик С ЭТИМ ФЛАГОМ (run.py, блок «Потоки монет»).
 # При переписывании 01.09 я его потерял, и argparse завершал процесс
 # кодом два: все семьдесят монет ушли бы в «сбоев». Поймано тем, что
@@ -487,9 +493,10 @@ svg = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <rect width="{W}" height="{H}" fill="url(#vig)"/>
 </svg>'''
 
-html = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
+def wrap(title, body, extra_css=''):
+    return f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{A.coin.upper()} · поток · раскладка {A.layout.upper()}</title><style>
+<title>{title}</title><style>
 *{{box-sizing:border-box;margin:0}}html,body{{height:100%}}
 body{{background:#000306;overflow:hidden}}
 svg{{display:block;width:100vw;height:100vh}}
@@ -497,10 +504,46 @@ svg{{display:block;width:100vw;height:100vh}}
 letter-spacing:.14em;color:#ffb44a;text-decoration:none;
 border:1px solid rgba(255,180,74,.35);border-radius:8px;padding:5px 11px;
 opacity:.55}}.back:hover{{opacity:1}}
-</style></head><body><a class="back" href="podium.html">\u2190 зал</a>
-{svg}</body></html>'''
+{extra_css}</style></head><body><a class="back" href="podium.html">\u2190 зал</a>
+{body}</body></html>'''
 
-out = Path(A.out) if A.out else Path(f'flow_{A.coin}.html')
-out.write_text(html, encoding='utf-8')
-print(f'{A.coin}: поток собран, {len(html)} байт · дней {N} · '
-      f'зазор {gap*100:+.0f}% · вердикт {verdict}')
+
+title = f'{A.coin.upper()} · поток · раскладка {A.layout.upper()}'
+
+if A.svg_out:
+    svg_path = Path(A.svg_out)
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text(svg, encoding='utf-8')
+    print(f'{A.coin}: рисунок потока {svg_path}, {len(svg)} байт')
+
+# ОБЁРТКА flow.html: монета из ?coin= (нижний регистр, только
+# a-z0-9), иначе вписанная при сборке; рисунок — output/flow/<монета>.svg.
+if A.page_out:
+    flow_page_script = f'''<div id="flow"></div><script>
+(function () {{
+  var q = new URLSearchParams(location.search).get('coin') || '';
+  var coin = q.toLowerCase().replace(/[^a-z0-9]/g, '') || '{A.coin}';
+  var label = coin.toUpperCase();
+  var box = document.getElementById('flow');
+  document.title = label + ' · поток · раскладка {A.layout.upper()}';
+  fetch('output/flow/' + coin + '.svg').then(function (r) {{
+    return r.ok ? r.text() : null;
+  }}).then(function (text) {{
+    if (text) {{ box.innerHTML = text; return; }}
+    box.innerHTML = '<div class="none">нет потока для ' + label + '</div>';
+  }});
+}})();
+</script>'''
+    page_path = Path(A.page_out)
+    none_css = ('.none{position:fixed;left:118px;top:50%;font:800 26px Arial;'
+                'letter-spacing:.10em;color:#ffb44a}\n')
+    page_path.write_text(wrap(title, flow_page_script, none_css),
+                         encoding='utf-8')
+    print(f'{A.coin}: страница потока {page_path} (монета по умолчанию)')
+
+if A.out or not (A.svg_out or A.page_out):
+    html = wrap(title, svg)
+    out = Path(A.out) if A.out else Path(f'flow_{A.coin}.html')
+    out.write_text(html, encoding='utf-8')
+    print(f'{A.coin}: поток собран, {len(html)} байт · дней {N} · '
+          f'зазор {gap*100:+.0f}% · вердикт {verdict}')
