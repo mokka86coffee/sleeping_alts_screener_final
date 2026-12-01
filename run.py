@@ -554,13 +554,15 @@ def render_report(candidates: list[Candidate], snapshot: RunSnapshot) -> bool:
     # не обновится, остальные экраны от неё не зависят.
     try:
         import subprocess as _sp
-        _jr = Path(__file__).resolve().parent / "render_journal.py"
+        _jr = BASE_DIR / "render" / "render_journal.py"
         if _jr.exists():
-            _r = _sp.run(["python3", str(_jr), "--out",
+            _r = _sp.run([sys.executable, str(_jr), "--out",
                           str(out_dir / "journal.html")],
                          capture_output=True, text=True, timeout=60)
             _t = (_r.stdout or _r.stderr).strip().splitlines()
             log("→ Журнал прогнозов: " + (_t[-1] if _t else "тихо"))
+        else:
+            _issue("Журнал", "нет render/render_journal.py")
     except Exception as e:
         log(f"→ Журнал прогнозов пропущен: {type(e).__name__}: {e}")
 
@@ -597,7 +599,7 @@ AFTER_CANDLE_S = 300               # запас после закрытия св
 # Суточная пересборка расписания «когда растёт» (05.09): часовые свечи с Binance,
 # затем сводка пробегов по режиму биткоина → output/schedule.json. Флаги — те, что
 # запускались руками; поправить здесь, если скрипт их сменит.
-SCHEDULE_REFRESH = [["backfill_binance.py"], ["alts_schedule.py", "--sync", "--regime", "--json"]]
+SCHEDULE_REFRESH = [["screener/jobs/backfill_binance.py"], ["screener/jobs/alts_schedule.py", "--sync", "--regime", "--json"]]
 ANALYZE_FAIL_SHARE = 0.20          # доля монет с ошибкой анализа, дальше — не верим выборке
 
 
@@ -1176,7 +1178,7 @@ def run_once(args: argparse.Namespace) -> int:
     # ── БЛИЗКИЕ К ХОДУ (05.09): фильтр по дневкам — сбор, оборот в затишье, плечо, шорты,
     # удержание; output/near_move.json → сводка («Близкие» вместо «Пойдёт?») и подсветка в списке монет ──
     try:
-        _rn = subprocess.run([sys.executable, "near_move.py", "--write"], cwd=BASE_DIR,
+        _rn = subprocess.run([sys.executable, "screener/jobs/near_move.py", "--write"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=180)
         _tn = [ln for ln in (_rn.stdout or "").strip().splitlines() if ln.startswith("близких:")]
         log(f"→ Близкие к ходу: {_tn[0][9:] if _tn else 'пусто'}")
@@ -1189,7 +1191,7 @@ def run_once(args: argparse.Namespace) -> int:
     #    Правка near_move.json сразу после записи: «вынос доски» вместо конца, «рука вернулась» — флаг снят.
     #    Исходное значение — в leaving_kind_raw. Сбой прогон не роняет. ──
     try:
-        _rb = subprocess.run([sys.executable, "analytics_bottom.py", "--fix-near-move", "--write"], cwd=BASE_DIR,
+        _rb = subprocess.run([sys.executable, "screener/jobs/analytics_bottom.py", "--fix-near-move", "--write"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=180)
         for _l in (_rb.stdout or "").strip().splitlines():
             log(f"→ {_l[:300]}")
@@ -1360,7 +1362,7 @@ def run_once(args: argparse.Namespace) -> int:
             if _fp.name.startswith("_"):
                 continue
             _b = _fp.stem
-            _rr = _sp.run([_sys.executable, str(_base3 / "make_flow.py"),
+            _rr = _sp.run([_sys.executable, str(_base3 / "render" / "make_flow.py"),
                            "--coin", _b,
                            "--archive", str(_base3 / "cq_v2"),
                            "--svg-out",
@@ -1371,7 +1373,7 @@ def run_once(args: argparse.Namespace) -> int:
         log(f"→ Потоки монет: собрано {_okn}, сбоев {_bad}")
         if _bad:
             _issue("Потоки монет", f"сбоев {_bad} из {_okn + _bad}")
-        _r3 = _sp.run([_sys.executable, str(_base3 / "make_flow.py"),
+        _r3 = _sp.run([_sys.executable, str(_base3 / "render" / "make_flow.py"),
                        "--coin", _coin,
                        "--archive", str(_base3 / "cq_v2"),
                        "--svg-out",
@@ -1391,9 +1393,9 @@ def run_once(args: argparse.Namespace) -> int:
     # subprocess импортирован на уровне модуля (06.09: локальный импорт ниже делал имя локальным
     # для всей функции, и вызов near_move выше падал с UnboundLocalError)
     _jobs = {
-        "Лог ликвидности": (["liq_log.py", "--write"], 900),
-        "Плечо по типу": (["oi_types.py", "--write"], 600),
-        "Биткоин": (["btc_pulse.py", "--write"], 300),
+        "Лог ликвидности": (["screener/jobs/liq_log.py", "--write"], 900),
+        "Плечо по типу": (["screener/jobs/oi_types.py", "--write"], 600),
+        "Биткоин": (["screener/jobs/btc_pulse.py", "--write"], 300),
     }
     try:                                                              # 01.10 владелец «liq_log.jsonl это нахер»: шаг «Лог ликвидности» выключен (LIQ_LOG_ENABLED = False в core_config), файл не трогаем
         import core_config as _cc_ll
@@ -1402,7 +1404,7 @@ def run_once(args: argparse.Namespace) -> int:
     except Exception:  # noqa: BLE001
         pass
     try:                                                              # 01.10 владелец: раз в сутки убрать из liq_log.jsonl записи старше 14 дней (до веера, пока никто не дописывает)
-        _tr = subprocess.run([sys.executable, "liq_log.py", "--trim"], cwd=BASE_DIR, capture_output=True, text=True, timeout=180)
+        _tr = subprocess.run([sys.executable, "screener/jobs/liq_log.py", "--trim"], cwd=BASE_DIR, capture_output=True, text=True, timeout=180)
         _tl = (_tr.stdout or "").strip().splitlines()
         if _tl and "уже чистили" not in _tl[-1]:
             log(f"→ Чистка liq_log: {_tl[-1][:160]}")
@@ -1459,7 +1461,7 @@ def run_once(args: argparse.Namespace) -> int:
     # ── ВНУТРИДНЕВНОЙ АРХИВ (05.09, владелец): одна строка на закрытую свечу по монете —
     # cq_v2/intraday/<база>.jsonl; ничего не считает, только сохраняет собранное. ──
     try:
-        _ri = subprocess.run([sys.executable, "intraday_archive.py", "--write"], cwd=BASE_DIR,
+        _ri = subprocess.run([sys.executable, "screener/jobs/intraday_archive.py", "--write"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=300)
         _ti = (_ri.stdout or "").strip().splitlines()
         log(f"→ Внутридневной архив: {_ti[-1] if _ti else 'пусто'}")
@@ -1470,7 +1472,7 @@ def run_once(args: argparse.Namespace) -> int:
     # ── ДОЗАБОР АРХИВА НОВЫМ МОНЕТАМ (17.09, случай ONE: попала в список 17.09 14:30, и всё, что смотрит в историю,
     #    её не видело). После записи архива — по каждому файлу короче BACKFILL_MIN_BARS тянем историю с биржи. ──
     try:
-        _rb3 = subprocess.run([sys.executable, "backfill_intraday.py"], cwd=BASE_DIR, capture_output=True, text=True, timeout=600)
+        _rb3 = subprocess.run([sys.executable, "screener/jobs/backfill_intraday.py"], cwd=BASE_DIR, capture_output=True, text=True, timeout=600)
         _tb = [ln for ln in (_rb3.stdout or "").strip().splitlines() if ln.startswith("дозабор:") and "монет" in ln]
         if _tb and not _tb[-1].endswith("строк 0"):
             log(f"→ {_tb[-1][:200]}")
@@ -1485,7 +1487,7 @@ def run_once(args: argparse.Namespace) -> int:
         _wat = (json.loads(_wp.read_text(encoding="utf-8")).get("at") if _wp.exists() else "") or ""
         _today = time.strftime("%Y-%m-%d", time.gmtime())
         if time.gmtime().tm_hour >= LAB_SCAN_HOUR and not _wat.startswith(_today):
-            _rs = subprocess.run([sys.executable, "lab_scan.py", "--days", "30", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=1500)
+            _rs = subprocess.run([sys.executable, "screener/jobs/lab_scan.py", "--days", "30", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=1500)
             _ts = (_rs.stdout or "").strip().splitlines()
             log(f"→ Перебор окон: {_ts[-1][:200] if _ts else 'пусто'}")
             if _rs.returncode:
@@ -1495,7 +1497,7 @@ def run_once(args: argparse.Namespace) -> int:
     # ── СТАКАН ПО ПЕРВЫМ (15.09): снимок толстых заявок по звёздам, первым очереди и книге; архив и состояние
     #    для карточки; судьба стен — съели / сняли. Сбой стакана прогон не роняет. ──
     try:
-        _rd = subprocess.run([sys.executable, "depth_fetch.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=300)
+        _rd = subprocess.run([sys.executable, "screener/jobs/depth_fetch.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=300)
         _td = (_rd.stdout or "").strip().splitlines()
         for _l in _td[:8]:
             log(f"→ {_l[:300]}")
@@ -1518,7 +1520,7 @@ def run_once(args: argparse.Namespace) -> int:
     #    не распространяется»): сигналы быстрых по линиям у стыков сессий, меры режима (analytics_regime) и исходы
     #    через 12 ч — в output/junction_log.jsonl. Ни один бот его не читает. Сбой прогон не роняет. ──
     try:
-        _rj = subprocess.run([sys.executable, "junction_log.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=600)
+        _rj = subprocess.run([sys.executable, "screener/jobs/junction_log.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=600)
         for _l in (_rj.stdout or "").strip().splitlines():
             log(f"→ {_l[:300]}")
         if _rj.returncode:
@@ -1533,7 +1535,7 @@ def run_once(args: argparse.Namespace) -> int:
         _last = (json.loads(_ap.read_text(encoding="utf-8")).get("at") if _ap.exists() else "") or ""
         _today = time.strftime("%Y-%m-%d", time.gmtime())
         if not _last.startswith(_today):
-            _ra = subprocess.run([sys.executable, "archive_intraday.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=900)
+            _ra = subprocess.run([sys.executable, "screener/jobs/archive_intraday.py", "--write"], cwd=BASE_DIR, capture_output=True, text=True, timeout=900)
             _ta = (_ra.stdout or "").strip().splitlines()
             log(f"→ Архив: {_ta[-1][:200] if _ta else 'пусто'}")
             if _ra.returncode:
@@ -1558,7 +1560,7 @@ def run_once(args: argparse.Namespace) -> int:
     # считает покрытие за сутки: дыры, строки без размаха и без среза — в лог и в реестр сбоев, чтобы
     # дыра в архиве не была тихой (ARK 14.09: двенадцать часов на пике никто не заметил). ──
     try:
-        _rf = subprocess.run([sys.executable, "intraday_archive.py", "--fill"], cwd=BASE_DIR,
+        _rf = subprocess.run([sys.executable, "screener/jobs/intraday_archive.py", "--fill"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=600)
         _tf = (_rf.stdout or "").strip().splitlines()
         log(f"→ Долив архива: {_tf[-1][:300] if _tf else 'пусто'}")
@@ -1567,7 +1569,7 @@ def run_once(args: argparse.Namespace) -> int:
     except Exception as e:  # noqa: BLE001
         _issue("Долив архива", f"{type(e).__name__}: {e}")
     try:
-        _rh = subprocess.run([sys.executable, "intraday_archive.py", "--health"], cwd=BASE_DIR,
+        _rh = subprocess.run([sys.executable, "screener/jobs/intraday_archive.py", "--health"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=300)
         _th = (_rh.stdout or "").strip().splitlines()
         _hl = _th[-1] if _th else ""
@@ -1596,7 +1598,7 @@ def run_once(args: argparse.Namespace) -> int:
     # закономерности будем по журналу, а не на глаз. Идёт ПОСЛЕ внутридневного архива —
     # читает его же строки за сегодня. ──
     try:
-        _rm = subprocess.run([sys.executable, "market_bg.py", "--write"], cwd=BASE_DIR,
+        _rm = subprocess.run([sys.executable, "screener/jobs/market_bg.py", "--write"], cwd=BASE_DIR,
                              capture_output=True, text=True, timeout=300)
         _tm = (_rm.stdout or "").strip().splitlines()
         log("→ Фон рынка: " + next((l for l in _tm if l.startswith("risk on")), _tm[-1] if _tm else "пусто"))
@@ -1629,7 +1631,7 @@ def run_once(args: argparse.Namespace) -> int:
     # водит маркетмейкер) и давала бессмысленные 23%: монета, которую система верно вела весь день
     # одним шаблоном, давала одну запись и выпадала из счёта. Пишет output/entries_score.json. ──
     try:
-        _rf = subprocess.run([sys.executable, "entries_score.py", "--days", "14", "--write"],
+        _rf = subprocess.run([sys.executable, "screener/jobs/entries_score.py", "--days", "14", "--write"],
                              cwd=BASE_DIR, capture_output=True, text=True, timeout=600)
         _tf = (_rf.stdout or "").strip().splitlines()
         log("→ Точность прогнозов: " + next((l for l in _tf if l.startswith("за ")), _tf[-1] if _tf else "пусто"))
@@ -1649,7 +1651,7 @@ def run_once(args: argparse.Namespace) -> int:
             # истории (backfill_gaps.py), здесь, чтобы отчёт не ждал; уже снятые свечи он пропустит.
             if _gap_range and _gap_range[0] and _gap_range[1]:
                 try:
-                    _rb = subprocess.run([sys.executable, "backfill_gaps.py", "--from", _gap_range[0], "--to", _gap_range[1]],
+                    _rb = subprocess.run([sys.executable, "screener/jobs/backfill_gaps.py", "--from", _gap_range[0], "--to", _gap_range[1]],
                                          cwd=BASE_DIR, capture_output=True, text=True, timeout=3600)
                     _tb = (_rb.stdout or "").strip().splitlines()
                     log(f"→ Дозабор простоя: {_tb[-1] if _tb else 'пусто'}")
@@ -1688,7 +1690,7 @@ def run_once(args: argparse.Namespace) -> int:
                     # 10.10 02:45 UTC (владелец: «каждые 30 мин должно ходить»): обход кванта шёл здесь же, в потоке прогона — полное обновление
                     # дневок 01:44–02:20 (36 мин), а при недоступном кванте повторы по 30 мин; прогон ждал поток до 20 мин и шёл раз в 40–50 мин.
                     # Теперь обход — отдельный процесс (cq_scheduler.py --once, замок cq_v2/_fetch.lock), прогон его не ждёт; итог — в cq_v2/_fetch.log.
-                    subprocess.Popen([sys.executable, str(_base / "cq_scheduler.py"), "--once", "--journal", str(_j), "--out", str(_base / "cq_v2")],
+                    subprocess.Popen([sys.executable, str(_base / "screener" / "jobs" / "cq_scheduler.py"), "--once", "--journal", str(_j), "--out", str(_base / "cq_v2")],
                                      cwd=BASE_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
                     log("→ CryptoQuant: обход запущен отдельным процессом (cq_scheduler --once), прогон его не ждёт")
             except Exception as e:
@@ -1902,7 +1904,7 @@ def _start_depth_tick() -> None:
         while True:
             time.sleep(180 - time.time() % 180 + 5)
             try:
-                r = subprocess.run([sys.executable, "depth_tick.py", "--write"], cwd=BASE_DIR,
+                r = subprocess.run([sys.executable, "screener/jobs/depth_tick.py", "--write"], cwd=BASE_DIR,
                                    capture_output=True, text=True, timeout=150)
                 for _l in (r.stdout or "").splitlines():
                     if "съели" in _l or "убрали" in _l or "не ушёл" in _l:

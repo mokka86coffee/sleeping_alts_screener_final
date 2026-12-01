@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 import project_paths
 
-FETCH = project_paths.ROOT / "cryptoquant_fetch.py"
+FETCH = project_paths.ROOT / "screener" / "sources" / "cryptoquant_fetch.py"
 RUN_AT_UTC = (1, 10)          # час, минута
 # 05.09: суточный обход по КАЛЕНДАРЮ (ветка «отставание» ниже — нет
 # последнего закрытого дня → тянуть), а не по возрасту. Возрастной порог
