@@ -3,18 +3,17 @@
 Назначение: сверка раскладки после каждого шага этапа 2: каждое живое имя модуля находится ровно в одном месте и там,
 где ожидается; без импорта модулей и без сети.
 
-Что считается нормой: одно тело (в корне или в одной из папок project_paths.DIRS) либо прокладка в корне
-(`project_paths.shim(`) плюс тело в папке, на которое она указывает. Два тела под одним именем — ошибка.
+Что считается нормой: одно тело (в корне или в одной из папок project_paths.DIRS). Два тела под одним именем — ошибка.
+Прокладка в корне (файл с `project_paths.shim(`) — ошибка: прокладки убраны 01.12 (этап 4), shim из project_paths удалён.
 
-find_spec ищет имя при корне первым в sys.path: найден должен быть файл в корне (тело или прокладка), а если в корне
-файла нет — файл в папке.
+find_spec ищет имя при корне первым в sys.path: найден должен быть единственный файл этого имени.
 
 Перенесённые файлы с `Path(__file__)`, `os.path.dirname(__file__)`, `parents[` печатаются предупреждением: в них
 надо проверить корень данных. Это не ошибка.
 
 Файл project_paths.pth (ставит `python project_paths.py`) должен лежать в purelib текущего интерпретатора и содержать
 ровно корень и папки DIRS по порядку. site кладёт эти строки в конец sys.path, корень раньше папок: из чужой папки имя
-находится в корне (прокладка или тело), а если в корне файла нет — в папке.
+находится в корне, а если в корне файла нет — в папке.
 
 Имена модулей проекта не должны совпадать со стандартной библиотекой и с пакетами site-packages: папки из .pth стоят
 после них в sys.path, и чужой модуль закрыл бы свой.
@@ -38,7 +37,6 @@ sys.path.insert(0, str(ROOT))
 import project_paths  # noqa: E402
 
 SHIM_MARK = "project_paths.shim("
-SHIM_REL_PATTERN = re.compile(r"project_paths\.shim\(\s*__name__\s*,\s*[\"']([^\"']+)[\"']")
 LAUNCH_PATH_PATTERN = re.compile(r"[\"']((?:core|screener|bot|render)/[\w/]+\.py)[\"']")
 LAUNCH_SOURCE_FILES = ["run.py", "fast_tier.py", "bot/fast_state.py", "screener/jobs/cq_scheduler.py"]
 DATA_ROOT_PATTERN = re.compile(r"Path\(__file__\)|os\.path\.dirname\(__file__\)|parents\[")
@@ -69,8 +67,7 @@ def check_find_from_outside(layout_errors: list[str]) -> None:
         [sys.executable, "-c", "import importlib.util;print(importlib.util.find_spec('near_move').origin)"],
         cwd="/tmp", capture_output=True, text=True)
     found_origin_text = probe_result.stdout.strip()
-    root_module_file = ROOT / "near_move.py"
-    expected_origin_file = root_module_file if root_module_file.exists() else ROOT / "screener" / "jobs" / "near_move.py"
+    expected_origin_file = ROOT / "screener" / "jobs" / "near_move.py"
     if probe_result.returncode != 0 or Path(found_origin_text).resolve() != expected_origin_file:
         layout_errors.append(f"near_move из /tmp: find_spec даёт {found_origin_text or probe_result.stderr.strip()[-200:]}, "
                              f"ожидается {expected_origin_file.relative_to(ROOT)}")
@@ -114,7 +111,6 @@ def main() -> int:
     data_root_warnings: list[str] = []
     module_files_by_name = collect_module_files()
     moved_module_count = 0
-    shim_count = 0
 
     for module_name, module_files in sorted(module_files_by_name.items()):
         root_module_file = ROOT / f"{module_name}.py"
@@ -122,25 +118,12 @@ def main() -> int:
         dir_module_files = [module_file for module_file in module_files if module_file.parent != ROOT]
         moved_module_count += len(dir_module_files)
 
-        root_is_shim = root_file_present and SHIM_MARK in root_module_file.read_text(encoding="utf-8")
-        if root_is_shim:
-            shim_count += 1
-            shim_rel_match = SHIM_REL_PATTERN.search(root_module_file.read_text(encoding="utf-8"))
-            if shim_rel_match is None:
-                layout_errors.append(f"{module_name}: прокладка без пути (не разобран аргумент shim)")
-            else:
-                shim_target_file = ROOT / shim_rel_match.group(1)
-                if shim_target_file not in dir_module_files:
-                    layout_errors.append(f"{module_name}: прокладка указывает на {shim_rel_match.group(1)}, "
-                                         f"тела там нет среди папок")
-            if len(dir_module_files) != 1:
-                layout_errors.append(f"{module_name}: прокладка в корне, тел в папках {len(dir_module_files)}: "
-                                     + ", ".join(str(module_file.relative_to(ROOT)) for module_file in dir_module_files))
-        else:
-            module_body_count = len(module_files)
-            if module_body_count > 1:
-                layout_errors.append(f"{module_name}: тел {module_body_count}: "
-                                     + ", ".join(str(module_file.relative_to(ROOT)) for module_file in module_files))
+        if root_file_present and SHIM_MARK in root_module_file.read_text(encoding="utf-8"):
+            layout_errors.append(f"{module_name}: прокладка в корне ({root_module_file.name}) — прокладки убраны, файл удалить")
+        module_body_count = len(module_files)
+        if module_body_count > 1:
+            layout_errors.append(f"{module_name}: тел {module_body_count}: "
+                                 + ", ".join(str(module_file.relative_to(ROOT)) for module_file in module_files))
 
         expected_origin_file = root_module_file if root_file_present else dir_module_files[0]
         module_spec = importlib.util.find_spec(module_name)
@@ -166,7 +149,7 @@ def main() -> int:
             print("ОШИБКА РАСКЛАДКИ:", layout_error)
         print(f"раскладка: СБОЙ ({len(layout_errors)} ошибок)")
         return 1
-    print(f"раскладка: ок ({len(module_files_by_name)} модулей, в папках {moved_module_count}, прокладок {shim_count}, путей запуска {launch_path_count})")
+    print(f"раскладка: ок ({len(module_files_by_name)} модулей, в папках {moved_module_count}, путей запуска {launch_path_count})")
     return 0
 
 

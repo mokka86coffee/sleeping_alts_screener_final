@@ -1,18 +1,15 @@
 """ПАПКИ МОДУЛЕЙ В sys.path (01.12, рефакторинг этап 2).
 
 Рефакторинг: модули разнесены по папкам с плоскими именами; этот модуль кладёт папки в sys.path, чтобы `import core_http`
-и т.п. работали как прежде; входы и прокладки остаются в корне.
+и т.п. работали как прежде; входы остаются в корне.
 
-Папки встают сразу за корнем проекта (не в начало sys.path): корень остаётся выше папок, поэтому прокладки в корне и сам
-корень находятся как раньше. Повторный импорт ничего не добавляет.
+Папки встают сразу за корнем проекта (не в начало sys.path): корень остаётся выше папок. Повторный импорт ничего не добавляет.
 
-shim(name, rel) — прокладка в корне на будущие шаги: под старым именем исполняет модуль, переехавший в папку.
+Прокладок в корне нет (01.12, этап 4): модули в папках находятся через папки в sys.path и через project_paths.pth.
 """
 from __future__ import annotations
 
-import importlib.util
 import os
-import runpy
 import sys
 from pathlib import Path
 
@@ -44,24 +41,6 @@ def _add_module_dirs() -> None:
 
 
 _add_module_dirs()
-
-
-def shim(name: str, rel: str) -> None:
-    module_path = ROOT / rel
-    if name != "__main__" and not module_path.exists():
-        raise ImportError(f"project_paths.shim: нет файла {module_path}")
-    if name == "__main__":
-        runpy.run_path(str(module_path), run_name="__main__")
-        return
-    module_spec = importlib.util.spec_from_file_location(name, module_path)
-    module_object = importlib.util.module_from_spec(module_spec)
-    sys.modules[name] = module_object
-    try:
-        module_spec.loader.exec_module(module_object)
-    except BaseException:
-        if sys.modules.get(name) is module_object:
-            del sys.modules[name]
-        raise
 
 
 # Установщик .pth: `.venv/bin/python project_paths.py` пишет project_paths.pth в purelib текущего интерпретатора.

@@ -21,13 +21,11 @@ if ft.SES_WIN != (("Токио", 0, 7), ("Лондон", 7, 13), ("Нью-Йор
 if cc.FAST3_SES_EXIT_H != {"Сидней": 31, "Токио": 7, "Лондон": 13, "Нью-Йорк": 21}: bad("часы выхода сессий не в UTC")
 if cc.FAST3_NO_ENTRY_HOURS != [(6, 8), (12, 14)]: bad("часы без входов не в UTC (должно быть 6–8 и 12–14)")
 if tuple(cc.FAST3_LONDON_HOURS) != (8, 12): bad("часы Лондона не в UTC (должно быть 8–12)")
-# файл модуля по имени «x.py» (01.12, этап 2): прокладка в корне → её тело в папке; нет в корне → ищем в папках project_paths.DIRS
-SHIM_REL = re.compile(r"project_paths\.shim\(\s*__name__\s*,\s*[\"\']([^\"\']+)[\"\']")
+# файл модуля по имени «x.py» (01.12, этап 4: прокладок нет): сначала корень, затем папки project_paths.DIRS
 def module_file(file_name):
     root_module_file = ROOT / file_name
     if root_module_file.exists():
-        shim_rel_match = SHIM_REL.search(root_module_file.read_text(encoding="utf-8"))
-        return ROOT / shim_rel_match.group(1) if shim_rel_match else root_module_file
+        return root_module_file
     for module_dir in project_paths.DIRS:
         if (ROOT / module_dir / file_name).exists(): return ROOT / module_dir / file_name
     return None

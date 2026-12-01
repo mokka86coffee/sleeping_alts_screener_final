@@ -7,7 +7,7 @@
 ## Сводка
 
 - модулей: 158; по папкам: bot 13, core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 19
-- никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
+- никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, sources_coinglass, spike_report
 
 ## корень
 
@@ -109,7 +109,7 @@
 Точка входа скринера.
 
 - берёт: `analytics_candidate`: build_candidate; `analytics_leaders`: pump_leaders, tracked_symbols, update_leaders; `analytics_manual`: mark_done, report; `analytics_pulse`: record; `balances_coinglass` (поздно): auto_update; `binance_crowd` (поздно): auto_update; `binance_fetch` (поздно): collect; `candle_gate` (поздно): INTERVAL_S, boundary, target, wait_binance, wait_closed; `coinglass_fetch` (поздно): collect; `config` (поздно): load; `core_binance`: get_futures_tickers; `core_config` (поздно): BASE_DIR, COINGLASS_ENABLED, COMMIT_MSG, EXCLUDE_TOKENS, FAST_PAUSE_MAX_SEC, FAST_PAUSE_RESUME_SEC, GIT_ADD_ALL_CHANGED, GIT_TIMEOUT_SEC, LAB_SCAN_HOUR, LIQ_STREAM_ENABLED, LOOP_INTERVAL_SEC, MAX_SYMBOLS …; `core_http`: log; `core_models`: Candidate, FunnelStage, RunSnapshot; `crowd_coinglass` (поздно): auto_update; `etf_coinglass` (поздно): auto_update; `forecast_diff` (поздно): write; `forecast_log` (поздно): record, score; `netflow_coinglass` (поздно): auto_update; `render_accuracy` (поздно): render_accuracy; `render_intro` (поздно): render_intro; `render_page` (поздно): build_pages; `reputation_cq` (поздно): build; `reservoir_fetch` (поздно): auto_update; `send_brief_email` (поздно): send_after_run; `send_brief_telegram` (поздно): send_after_run; `sources_hyperliquid` (поздно): collect_hyperliquid; `sources_storage`: compare_with_previous, save_snapshot, write_atomic; `unlocks_coinglass` (поздно): auto_update; `watchdog` (поздно): check; `whales_coinglass` (поздно): collect
-- запускает: `alts_schedule`, `analytics_bottom`, `archive_intraday`, `backfill_binance`, `backfill_gaps`, `backfill_intraday`, `btc_pulse`, `depth_fetch`, `depth_tick`, `entries_score`, `fast_tier`, `intraday_archive`, `junction_log`, `lab_scan`, `liq_log`, `liq_stream`, `market_bg`, `near_move`, `oi_types`
+- запускает: `alts_schedule`, `analytics_bottom`, `archive_intraday`, `backfill_binance`, `backfill_gaps`, `backfill_intraday`, `btc_pulse`, `depth_fetch`, `depth_tick`, `entries_score`, `fast_tier`, `intraday_archive`, `junction_log`, `lab_scan`, `liq_log`, `liq_stream`, `market_bg`, `near_move`, `oi_types`, `render_journal`
 - запускают: `watchdog`
 - данные: _published.json, accuracy.html, alerts_sent.json, archive_state.json, book.json, coinglass_fetch.json, depth.json, fast_pause.json, fast_state.json, flow.html, galaxy_state.json, gaps.jsonl, index.html, intro.html, journal.html …
 
@@ -370,6 +370,7 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 Экран журнала прогнозов (01.09, переписан 03.09 в язык «восход»).
 
 - берёт: `core_time`: row_dt
+- запускают: `run`
 - данные: output/forecasts.jsonl, output/journal.html
 
 ### render_orbit

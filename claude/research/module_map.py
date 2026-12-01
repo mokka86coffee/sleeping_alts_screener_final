@@ -8,7 +8,6 @@
   - кто импортирует его и что именно берут;
   - какие скрипты проекта он запускает подпроцессом (строка "x.py");
   - какие файлы данных упоминает (output/…, *.json, *.jsonl, *.html).
-Прокладки в корне (project_paths.shim) сводятся к телу.
 
     .venv/bin/python claude/research/module_map.py          → пишет MODULES.md в корень
 """
@@ -29,21 +28,12 @@ DATA_RE = re.compile(r"(output/[\w./-]+|[\w./-]+\.(?:jsonl|json|html|md))$")
 
 def files() -> dict[str, Path]:
     found: dict[str, Path] = {}
-    shims: dict[str, str] = {}
     for p in sorted(ROOT.glob("*.py")):
-        txt = p.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r'project_paths\.shim\(\s*__name__\s*,\s*["\']([^"\']+)["\']', txt)
-        if m:
-            shims[p.stem] = m.group(1)
-        else:
-            found[p.stem] = p
+        found[p.stem] = p
     for d in project_paths.DIRS:
         for p in sorted((ROOT / d).glob("*.py")):
             if p.stem != "__init__":
                 found.setdefault(p.stem, p)
-    for name, rel in shims.items():
-        if (ROOT / rel).exists():
-            found[name] = ROOT / rel
     found.pop("project_paths", None)
     return found
 
