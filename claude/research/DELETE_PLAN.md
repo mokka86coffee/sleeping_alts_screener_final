@@ -25,7 +25,7 @@
 22. мёртвые константы core_config (68 шт., SIGHT_*, FIRST3_END_*, END_*, SECOND_*, FOLLOW_*, WATCH_*, SIDE_*, …) (+bot).
 
 ## Спросить владельца (не удалять без ответа)
-- Coinglass целиком: шаг «Киты» (401 с 29.09), etf/netflow/crowd_coinglass, sources_coinglass, unlocks/balances for_screens и analytics_coinglass
+- COINGLASS — НЕ УБИРАТЬ НИ В КОЕМ СЛУЧАЕ (владелец 01.12). Не трогать: шаг «Киты» (401 с 29.09), etf/netflow/crowd_coinglass, sources_coinglass, unlocks/balances for_screens и analytics_coinglass
   (старые файлы 24.09/29.08 попадают в данные карточки — удаление меняет coin.html). Было слово 24.09 «coinglass-файлы не трогай».
 - CryptoQuant: токен мёртв с 16.11, cq_v2/<монета>.json — живые входы (очередь, репутации, карточка, поток). Менять токен или убирать?
 - tools/fill_unlocks, tools/fundamental_revenue — ручной ввод unlocks.json и fundamental_revenue.json (живые входы).
