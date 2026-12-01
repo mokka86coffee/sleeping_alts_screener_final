@@ -160,7 +160,8 @@ zsh claude/research/bot_test.sh                       # после любой п
 | book.html | книга бота | fast_tier → bot/fast_state → render/render_book, каждые 3 мин | 8799 |
 | fast_site/index.html | орбита бота, данные по сокету из output/fast_state.json | статичная; данные — fast_server | 8765 `/index.html` (`/` отдаёт galaxy.html) |
 | flow.html?coin=<монета> | экран-поток монеты; рисунки output/flow/<монета>.svg | run → render/make_flow | 8799 |
-| dashboard/brief/podium/coin/index/journal.html | старые страницы (на удаление потом) | run → render/render_page, render_journal | 8799 |
+| coin.html (+ #SYM) | ГЛАВНАЯ карточка монеты: весь функционал медленного бота; открывается из орбиты intro по клику на звезду | run → render/render_page → render_coin | 8799 |
+| dashboard/brief/podium/index/journal.html | старые страницы (на удаление потом) | run → render/render_page, render_journal | 8799 |
 
 ### История экранов (со слов владельца 01.12, сверено с кодом)
 
