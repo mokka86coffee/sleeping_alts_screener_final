@@ -25,9 +25,19 @@ from pathlib import Path
 REAL_ROOT = Path(__file__).resolve().parents[2]
 SITE_DIR = Path(__file__).resolve().parent / "render_golden_site"
 
-# Папки кода — как project_paths.DIRS. Их .py и .py корня берутся из проверяемого кода (рабочее дерево или
-# --code-rev) и кладутся поверх клона данных; .py из снимка данных удаляются.
-CODE_DIRS = ["core", "screener", "screener/jobs", "screener/sources", "bot", "bot/bingx", "render", "tools"]
+# Папки кода (02.12, Ш1а) — читаются из project_paths.DIRS САМОГО проверяемого кода (рабочее дерево или --code-rev),
+# без копии списка: новая папка в DIRS сразу видна стенду. Их .py и .py корня кладутся поверх клона данных;
+# .py из снимка данных удаляются. Нет project_paths.py (код до 01.12) — папок нет, только корень.
+def _code_dirs(code_root: Path) -> list[str]:
+    import ast
+    project_paths_file = code_root / "project_paths.py"
+    if not project_paths_file.exists():
+        return []
+    for module_node in ast.parse(project_paths_file.read_text(encoding="utf-8")).body:
+        if isinstance(module_node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "DIRS"
+                                                       for target in module_node.targets):
+            return list(ast.literal_eval(module_node.value))
+    raise SystemExit(f"в {project_paths_file} нет DIRS = [...] — стенд не знает папок кода")
 
 NO_INPUT_MESSAGE = "нет входа: перезапустите run.py с RENDER_GOLDEN_DUMP=1"
 INPUT_PICKLE_NAME = "render_golden_input.pkl"
@@ -55,7 +65,7 @@ def _cut_to_tail(file_path: Path, tail_bytes: int) -> None:
 
 
 def _remove_code(tree_root: Path) -> None:
-    for code_file_path in list(tree_root.glob("*.py")) + [code_path for code_dir in CODE_DIRS
+    for code_file_path in list(tree_root.glob("*.py")) + [code_path for code_dir in _code_dirs(tree_root)
                                                            for code_path in (tree_root / code_dir).glob("*.py")]:
         code_file_path.unlink()
     for pycache_dir in list(tree_root.rglob("__pycache__")):
@@ -131,10 +141,10 @@ def _code_source(out_dir: Path, code_revision: str | None) -> Path:
     return code_source_dir
 
 
-def _copy_code(code_source_dir: Path, sandbox_root: Path) -> set[str]:
+def _copy_code(code_source_dir: Path, sandbox_root: Path, code_dirs: list[str]) -> set[str]:
     code_relative_paths = set()
     code_source_paths = list(code_source_dir.glob("*.py"))
-    for code_dir in CODE_DIRS:
+    for code_dir in code_dirs:
         code_source_paths += list((code_source_dir / code_dir).glob("*.py"))
     for code_source_path in code_source_paths:
         code_relative_path = code_source_path.relative_to(code_source_dir).as_posix()
@@ -204,7 +214,9 @@ def render(capture_dir: Path, out_dir: Path, code_revision: str | None) -> int:
     sandbox_root = out_dir / "root"
     # Свежий клон снимка на КАЖДУЮ сборку: запись песочницы (verdict_log, stars.json, flow_watch) снимок не меняет.
     subprocess.run(["cp", "-cpR", str(capture_dir / "data"), str(sandbox_root)], check=True)
-    code_relative_paths = _copy_code(_code_source(out_dir, code_revision), sandbox_root)
+    code_source_dir = _code_source(out_dir, code_revision)
+    code_dirs = _code_dirs(code_source_dir)
+    code_relative_paths = _copy_code(code_source_dir, sandbox_root, code_dirs)
     manifest = json.loads((capture_dir / "manifest.json").read_text(encoding="utf-8"))
     from datetime import datetime
     frozen_timestamp = datetime.fromisoformat(manifest["frozen_at"].replace("Z", "+00:00")).timestamp()
@@ -212,7 +224,7 @@ def render(capture_dir: Path, out_dir: Path, code_revision: str | None) -> int:
     # PYTHONPATH → render_golden_site/sitecustomize.py: заморозка, сеть, подпроцессы, аудит в КАЖДОМ процессе сборки.
     child_env = dict(os.environ, PYTHONHASHSEED="0", TZ="UTC", PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1",
                      PYTHONPATH=str(SITE_DIR), GOLDEN_OUT_DIR=str(out_dir), GOLDEN_REAL_ROOT=str(REAL_ROOT),
-                     GOLDEN_SANDBOX_ROOT=str(sandbox_root), GOLDEN_CODE_DIRS=",".join(CODE_DIRS),
+                     GOLDEN_SANDBOX_ROOT=str(sandbox_root), GOLDEN_CODE_DIRS=",".join(code_dirs),
                      GOLDEN_FROZEN_AT=repr(frozen_timestamp))
     child_env.pop("RENDER_GOLDEN_DUMP", None)
     child_process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--_child", str(capture_dir), str(out_dir)],

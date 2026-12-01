@@ -162,7 +162,11 @@ fast_px запускает fast_state; spike_collector выключен. Пер�
 ## Как проверить после правки
 
 ```
-.venv/bin/python claude/research/layout_check.py      # каждое имя модуля в одном месте, .pth, пути запуска; 0 — чисто
+.venv/bin/python claude/research/layout_check.py      # каждое имя модуля в одном месте, .pth, пути запуска во всём коде,
+                                                      # правило слоёв по папкам (храповик LAYER_KNOWN); 0 — чисто
+.venv/bin/python claude/research/config_names_check.py # каждое имя из core_config существует (храповик KNOWN_MISSING:
+                                                      # 20 имён на 02.12 едут на умолчании); 0 — новых нет
+.venv/bin/python claude/research/render_golden.py ... # стенд страниц: папки кода берёт из project_paths.DIRS проверяемого кода
 .venv/bin/python claude/research/test_time_utc.py     # время только UTC во всём рабочем коде
 .venv/bin/python claude/research/module_map.py        # пересобрать MODULES.md после переноса
 zsh claude/research/bot_test.sh                       # после любой правки кода бота (ходит в сеть, ~15 мин)
