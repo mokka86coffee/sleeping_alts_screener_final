@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: render 20, корень 138
+- модулей: 158; по папкам: core 9, render 20, корень 129
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -345,11 +345,6 @@ FLOW · отбор, порядок и ключи семейства для по�
 - берёт: `core_config`: BASE_DIR
 - данные: coinglass_fetch.json
 
-### candle_gate
-Граница свечи и ожидание её закрытия — ОДИН модуль на все быстрые сборщики (05.09).
-
-- кому нужен: `binance_fetch` (boundary, stamp, wait_closed); `btc_pulse` (boundary, stamp); `coinglass_fetch` (GateTimeout, boundary, missing_stamp, stamp, target, wait_closed, wait_coinglass); `intraday_archive` (boundary); `liq_log` (boundary, stamp); `oi_types` (boundary, stamp); `run` (INTERVAL_S, boundary, target, wait_binance, wait_closed)
-
 ### cg_shot
 СКРИН COINGLASS В ТЕЛЕГРАМ НА ВХОДЕ И ВЫХОДЕ БЫСТРЫХ СДЕЛОК (27.09, владелец: «для быстрых сделок на открытии и на закрытии присылай
 
@@ -377,18 +372,6 @@ FLOW · отбор, порядок и ключи семейства для по�
 - кому нужен: `balances_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `btc_pulse` (_key, get, parse_liq_list); `crowd_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get); `etf_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _key, get); `netflow_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _body, _journal_coins, _key, get); `render_page` (for_screens); `run` (collect); `unlocks_coinglass` (BASE_DIR, Denied, PAUSE_SEC, _base_coin, _body, _journal_coins, _key, get)
 - данные: book.json, coinglass_fetch.json, output/book.json, output/leaders_last.json, output/positions.json, output/reputation.json
 
-### config
-Конфиг ключей проекта (30.08.2026).
-
-- кому нужен: `coinglass_fetch` (get); `cq_scheduler` (load); `cryptoquant_fetch` (load); `run` (load); `whales_coinglass` (load)
-- данные: config.json, config/config.json, config/cryptoquant_config.json, cryptoquant_config.json
-
-### core_binance
-Доступ к публичному API Binance: тикеры, свечи, funding, OI, спот.
-
-- берёт: `analytics_indicators` (поздно): bb_width_rank; `core_config`: BINANCE_FAPI, BINANCE_SPOT; `core_http`: RunCache, get_json
-- кому нужен: `analytics_candidate` (drop_symbol_cache); `analytics_intraday` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME); `analytics_leaders` (get_first_kline_ms, get_futures_tickers); `analytics_metrics` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate …); `analytics_vortex` (K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series); `backfill_gaps` (get_klines); `backfill_intraday` (get_klines, get_oi_history); `binance_fetch` (closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines); `btc_pulse` (get_oi_history, klines_1h, ohlcv); `depth_fetch`; `depth_tick` (get_futures_tickers, get_klines, get_open_interest); `detectors_dexe` (K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series); `detectors_flow` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE …); `detectors_flow_leverage` (get_funding_history, get_oi_history); `detectors_squeeze` (K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series); `detectors_taiko` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf …); `detectors_volume_surge` (K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series); `intraday_archive` (K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, get_klines, klines_30m_last); `lab_junctions` (get_klines); `lab_scan` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `liq_log` (get_oi_history, klines_1h, ohlcv); `near_move` (get_klines); `oi_types` (get_oi_history, klines_1h, ohlcv); `render_coin` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `render_dashboard` (get_btc_dominance); `render_orbit` (get_btc_context, get_btc_dominance); `run` (get_futures_tickers)
-
 ### core_config
 Единая точка конфигурации проекта.
 
@@ -401,27 +384,6 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 
 - берёт: `core_config`: HTTP_BACKOFF_BASE, HTTP_RETRIES, MAX_WORKERS, REQUEST_TIMEOUT, USER_AGENT, WEIGHT_CAPACITY, WEIGHT_PENALTY_SEC, WEIGHT_REFILL_PER_SEC, WEIGHT_SOFT_LIMIT
 - кому нужен: `analytics_flatwatch` (log); `analytics_leaders` (log); `analytics_unlocks` (log); `backfill_intraday` (log); `binance_crowd` (get_json); `bubbles` (get_json); `coinglass_fetch` (log); `core_binance` (RunCache, get_json); `fast_px` (get_json); `fast_review` (get_json); `fast_state` (get_json); `fast_tier` (get_json); `intraday_archive` (get_json); `lab_tops` (get_json); `liq_stream` (get_json); `render_page` (log); `render_voice` (log); `run` (log); `send_brief_email` (log); `send_brief_telegram` (log); `sources_coinglass` (log); `sources_hyperliquid` (log); `spike_collector` (get_json)
-
-### core_lock
-ЗАМОК ФАЙЛА (16.09). Журнал прогнозов переписывает forecasts.jsonl целиком (перевод старых строк в UTC,
-
-- кому нужен: `backfill_gaps` (locked); `forecast_log` (locked); `junction_log` (locked)
-
-### core_models
-Модели данных. Единственный источник правды о структуре кандидата.
-
-- берёт: `core_config`: MIN_RR_TRADABLE
-- кому нужен: `analytics_candidate` (Candidate); `analytics_flow` (Candidate); `analytics_leaders` (Candidate, RunSnapshot); `analytics_listing` (VetoReason); `analytics_metrics` (Candidate); `analytics_permission` (Candidate); `analytics_pulse` (Candidate); `analytics_scoring` (ScorePart); `analytics_stars` (Candidate); `analytics_strategy` (Levels, Strategy); `analytics_veto` (VetoReason); `render_blocks` (RunSnapshot); `render_card` (Candidate); `render_common` (Candidate); `render_dashboard` (Candidate, RunSnapshot); `render_flow_report` (Candidate); `render_orbit` (Candidate, RunSnapshot); `render_page` (Candidate, RunSnapshot); `render_table` (Candidate); `run` (Candidate, FunnelStage, RunSnapshot); `sources_storage` (RunSnapshot)
-
-### core_tail
-ХВОСТ БОЛЬШОГО ЖУРНАЛА БЕЗ ЧТЕНИЯ ЦЕЛИКОМ (28.10).
-
-- кому нужен: `analytics_profile` (tail_lines); `near_move` (tail_lines); `render_coin` (tail_lines); `render_intro` (tail_lines)
-
-### core_time
-ВРЕМЯ ПРОЕКТА — ТОЛЬКО UTC (16.09, владелец: «никакой привязки ко времени машины и к константам: время
-
-- кому нужен: `analytics_calendar` (utc_today); `analytics_manual` (utc_today); `analytics_reservoir` (utc_today); `analytics_unlocks` (utc_today); `cg_shot` (msg_hm); `depth_tick` (msg_hm); `forecast_log` (utc_hm, utc_today, utc_today_iso); `render_coin` (row_dt, row_ts); `render_intro` (row_dt); `render_journal` (row_dt); `reservoir_fetch` (utc_today); `send_brief_telegram` (msg_now)
 
 ### cq_scheduler
 Суточный планировщик дозабора CryptoQuant (30.08.2026).
@@ -811,13 +773,6 @@ external_data.py — интеграция CoinGecko + DefiLlama для fundament
 - кому нужен: `run` (send_after_run)
 - данные: brief.html, email_config.json, forecasts.jsonl, index.html, near_move.json, reputation.json
 
-### send_brief_telegram
-Сводка прогона в Телеграм — брат send_brief_email, доставка другая.
-
-- берёт: `cg_shot` (поздно): links; `core_config` (поздно): BASE_DIR, STARS_NEW_FUEL_H, STARS_NEW_ONLY; `core_http`: log; `core_time`: msg_now; `lab_pick_top` (поздно): action, events, load, word
-- кому нужен: `cg_shot` (_send_to, chat_ids, load_config); `depth_tick` (load_config, poll_subscribers, send_telegram); `fast_review` (load_config, send_telegram); `fast_state` (_send_to, chat_ids); `run` (send_after_run)
-- данные: btc_pulse.json, stars.json, telegram_config.json, telegram_subscribers.json, tg_soon.json, watch.json
-
 ### sources_coinglass
 Сбор Coinglass: что рынок ДЕЛАЕТ, а не что о нём думают.
 
@@ -837,12 +792,6 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 - берёт: `core_config`: BASE_DIR; `core_http`: log
 - кому нужен: `analytics_hyperliquid` (STATE_PATH); `run` (collect_hyperliquid)
 - данные: hl_state.json, hl_whales.json
-
-### sources_storage
-Хранение снимков прогонов: история результатов и последний срез.
-
-- берёт: `core_config`: LATEST_JSON, OUTPUT_DIR, RUNS_DIR, RUNS_KEEP; `core_models`: RunSnapshot
-- кому нужен: `analytics_leaders` (ensure_dirs, write_atomic); `analytics_pulse` (ensure_dirs, write_atomic); `analytics_vortex` (write_atomic); `depth_tick` (write_atomic); `liq_stream` (write_atomic); `render_intro` (write_atomic); `run` (compare_with_previous, save_snapshot, write_atomic)
 
 ### spike_collector
 СБОРЩИК ВСПЛЕСКОВ ОБЪЁМА (29.09, владелец: «у нас очень мало сделок для анализа, сделай такого же бота, который будет собирать всплески объёма
@@ -889,6 +838,59 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 - берёт: `config`: load
 - кому нужен: `run` (collect)
 - данные: reputation.json, whales.json
+
+## core
+
+### candle_gate
+Граница свечи и ожидание её закрытия — ОДИН модуль на все быстрые сборщики (05.09).
+
+- кому нужен: `binance_fetch` (boundary, stamp, wait_closed); `btc_pulse` (boundary, stamp); `coinglass_fetch` (GateTimeout, boundary, missing_stamp, stamp, target, wait_closed, wait_coinglass); `intraday_archive` (boundary); `liq_log` (boundary, stamp); `oi_types` (boundary, stamp); `run` (INTERVAL_S, boundary, target, wait_binance, wait_closed)
+
+### config
+Конфиг ключей проекта (30.08.2026).
+
+- кому нужен: `coinglass_fetch` (get); `cq_scheduler` (load); `cryptoquant_fetch` (load); `run` (load); `whales_coinglass` (load)
+- данные: config.json, config/config.json, config/cryptoquant_config.json, cryptoquant_config.json
+
+### core_binance
+Доступ к публичному API Binance: тикеры, свечи, funding, OI, спот.
+
+- берёт: `analytics_indicators` (поздно): bb_width_rank; `core_config`: BINANCE_FAPI, BINANCE_SPOT; `core_http`: RunCache, get_json
+- кому нужен: `analytics_candidate` (drop_symbol_cache); `analytics_intraday` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME); `analytics_leaders` (get_first_kline_ms, get_futures_tickers); `analytics_metrics` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate …); `analytics_vortex` (K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series); `backfill_gaps` (get_klines); `backfill_intraday` (get_klines, get_oi_history); `binance_fetch` (closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines); `btc_pulse` (get_oi_history, klines_1h, ohlcv); `depth_fetch`; `depth_tick` (get_futures_tickers, get_klines, get_open_interest); `detectors_dexe` (K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series); `detectors_flow` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE …); `detectors_flow_leverage` (get_funding_history, get_oi_history); `detectors_squeeze` (K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series); `detectors_taiko` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf …); `detectors_volume_surge` (K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series); `intraday_archive` (K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, get_klines, klines_30m_last); `lab_junctions` (get_klines); `lab_scan` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `liq_log` (get_oi_history, klines_1h, ohlcv); `near_move` (get_klines); `oi_types` (get_oi_history, klines_1h, ohlcv); `render_coin` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `render_dashboard` (get_btc_dominance); `render_orbit` (get_btc_context, get_btc_dominance); `run` (get_futures_tickers)
+
+### core_lock
+ЗАМОК ФАЙЛА (16.09). Журнал прогнозов переписывает forecasts.jsonl целиком (перевод старых строк в UTC,
+
+- кому нужен: `backfill_gaps` (locked); `forecast_log` (locked); `junction_log` (locked)
+
+### core_models
+Модели данных. Единственный источник правды о структуре кандидата.
+
+- берёт: `core_config`: MIN_RR_TRADABLE
+- кому нужен: `analytics_candidate` (Candidate); `analytics_flow` (Candidate); `analytics_leaders` (Candidate, RunSnapshot); `analytics_listing` (VetoReason); `analytics_metrics` (Candidate); `analytics_permission` (Candidate); `analytics_pulse` (Candidate); `analytics_scoring` (ScorePart); `analytics_stars` (Candidate); `analytics_strategy` (Levels, Strategy); `analytics_veto` (VetoReason); `render_blocks` (RunSnapshot); `render_card` (Candidate); `render_common` (Candidate); `render_dashboard` (Candidate, RunSnapshot); `render_flow_report` (Candidate); `render_orbit` (Candidate, RunSnapshot); `render_page` (Candidate, RunSnapshot); `render_table` (Candidate); `run` (Candidate, FunnelStage, RunSnapshot); `sources_storage` (RunSnapshot)
+
+### core_tail
+ХВОСТ БОЛЬШОГО ЖУРНАЛА БЕЗ ЧТЕНИЯ ЦЕЛИКОМ (28.10).
+
+- кому нужен: `analytics_profile` (tail_lines); `near_move` (tail_lines); `render_coin` (tail_lines); `render_intro` (tail_lines)
+
+### core_time
+ВРЕМЯ ПРОЕКТА — ТОЛЬКО UTC (16.09, владелец: «никакой привязки ко времени машины и к константам: время
+
+- кому нужен: `analytics_calendar` (utc_today); `analytics_manual` (utc_today); `analytics_reservoir` (utc_today); `analytics_unlocks` (utc_today); `cg_shot` (msg_hm); `depth_tick` (msg_hm); `forecast_log` (utc_hm, utc_today, utc_today_iso); `render_coin` (row_dt, row_ts); `render_intro` (row_dt); `render_journal` (row_dt); `reservoir_fetch` (utc_today); `send_brief_telegram` (msg_now)
+
+### send_brief_telegram
+Сводка прогона в Телеграм — брат send_brief_email, доставка другая.
+
+- берёт: `cg_shot` (поздно): links; `core_config` (поздно): BASE_DIR, STARS_NEW_FUEL_H, STARS_NEW_ONLY; `core_http`: log; `core_time`: msg_now; `lab_pick_top` (поздно): action, events, load, word
+- кому нужен: `cg_shot` (_send_to, chat_ids, load_config); `depth_tick` (load_config, poll_subscribers, send_telegram); `fast_review` (load_config, send_telegram); `fast_state` (_send_to, chat_ids); `run` (send_after_run)
+- данные: btc_pulse.json, stars.json, telegram_config.json, telegram_subscribers.json, tg_soon.json, watch.json
+
+### sources_storage
+Хранение снимков прогонов: история результатов и последний срез.
+
+- берёт: `core_config`: LATEST_JSON, OUTPUT_DIR, RUNS_DIR, RUNS_KEEP; `core_models`: RunSnapshot
+- кому нужен: `analytics_leaders` (ensure_dirs, write_atomic); `analytics_pulse` (ensure_dirs, write_atomic); `analytics_vortex` (write_atomic); `depth_tick` (write_atomic); `liq_stream` (write_atomic); `render_intro` (write_atomic); `run` (compare_with_previous, save_snapshot, write_atomic)
 
 ## render
 
