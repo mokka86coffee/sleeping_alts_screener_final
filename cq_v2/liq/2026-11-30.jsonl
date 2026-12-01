@@ -22011,3 +22011,10 @@
 {"t": 1796063568009, "sym": "BTCUSDT", "side": "long", "usd": 14980.55, "px": 58267.4, "src": "okx"}
 {"t": 1796063697588, "sym": "TRUMPUSDT", "side": "short", "usd": 204.92, "px": 0.7542, "src": "okx"}
 {"t": 1796064056146, "sym": "BASEDUSDT", "side": "short", "usd": 0.86, "px": 0.04304, "src": "okx"}
+{"t": 1796064489280, "sym": "LITUSDT", "side": "short", "usd": 619.21, "px": 2.9208, "src": "okx"}
+{"t": 1796064503319, "sym": "LITUSDT", "side": "short", "usd": 6.06, "px": 3.0298, "src": "okx"}
+{"t": 1796064678265, "sym": "ZECUSDT", "side": "short", "usd": 140.6, "px": 781.12, "src": "okx"}
+{"t": 1796064681764, "sym": "ZECUSDT", "side": "short", "usd": 992.54, "px": 781.53, "src": "okx"}
+{"t": 1796064736354, "sym": "NESUSDT", "side": "short", "usd": 105.65, "px": 0.2709, "src": "okx"}
+{"t": 1796064787762, "sym": "NESUSDT", "side": "short", "usd": 5.95, "px": 0.2977, "src": "okx"}
+{"t": 1796064987317, "sym": "WLFIUSDT", "side": "long", "usd": 330.76, "px": 0.01286, "src": "okx"}
