@@ -6,8 +6,8 @@
 
 ## Сводка
 
-- модулей: 155; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 6, корень 9
-- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, liq_links, make_flow, sources_coinglass, spike_report
+- модулей: 154; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 5, корень 9
+- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, make_flow, sources_coinglass, spike_report
 
 ## корень
 
@@ -477,7 +477,7 @@ FLOW · отбор, порядок и ключи семейства для по�
 Отслеживание двух выборок: лидер прогона FLOW и аномальные объёмы.
 
 - берёт: `analytics_manual_fields` (поздно): stats; `core_binance` (поздно): get_first_kline_ms, get_futures_tickers; `core_config`: ANOMALY_PATH, ANOMALY_RATIO_MIN, LEADERS_ARCHIVE_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, MIN_QUOTE_VOLUME_24H, PUMP_DONE_DROP, PUMP_DONE_H, PUMP_JUMP_PCT, PUMP_LEADERS_PATH, PUMP_MIN_AGE_DAYS, PUMP_RETIRE_DROP …; `core_http`: log; `core_models`: Candidate, RunSnapshot; `detectors_flow_config`: CYCLE_COMPLETE_X, CYCLE_TREND_DONE_X, cycle_done; `sources_storage`: ensure_dirs, write_atomic
-- кому нужен: `analytics_metrics` (tracked_symbols); `analytics_portfolio` (LEADERS_PATH, read_store); `analytics_stars` (journal_expectancy, read_store); `binance_fetch` (tracked_symbols); `coinglass_fetch` (tracked_symbols); `liq_links` (tracked_symbols); `render_dashboard` (read_store); `render_orbit` (journal_summary, read_store); `run` (pump_leaders, tracked_symbols, update_leaders); `sources_coinglass` (tracked_symbols)
+- кому нужен: `analytics_metrics` (tracked_symbols); `analytics_portfolio` (LEADERS_PATH, read_store); `analytics_stars` (journal_expectancy, read_store); `binance_fetch` (tracked_symbols); `coinglass_fetch` (tracked_symbols); `render_dashboard` (read_store); `render_orbit` (journal_summary, read_store); `run` (pump_leaders, tracked_symbols, update_leaders); `sources_coinglass` (tracked_symbols)
 
 ### analytics_levels
 Поиск структурных уровней: сопротивления, поддержки, границы диапазона.
@@ -1001,8 +1001,3 @@ Hyperliquid: съём позиций отслеживаемых китов и к
 Ретро Г-16: были ли вихрь+дельта+Клингер ДО хода. Руками, с сетью.
 
 - берёт: `analytics_klinger`: kvo_series
-
-### liq_links
-Ссылки на карты ликвидаций Coinglass по монетам журнала.
-
-- берёт: `analytics_leaders` (поздно): tracked_symbols

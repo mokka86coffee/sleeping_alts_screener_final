@@ -12,7 +12,6 @@
 | `fill_unlocks` | постоянные поля unlocks.json (доля обращения, FDV, ATH/ATL) с CoinGecko по журналу лидеров; события не трогает | да | unlocks.json (`--dry` — только печать) |
 | `fundamental_revenue` | выручка протокола (DefiLlama) против биржевого оборота по монетам журнала лидеров | да | fundamental_revenue.json |
 | `klinger_retro` | ретро Г-16: были ли вихрь, дельта и Клингер до хода монеты (дневки Binance) | да | — (печать) |
-| `liq_links` | ссылки на карты ликвидаций Coinglass по монетам журнала или по тикерам | нет | — (печать) |
 
 Работает при импорте (весь счёт на уровне модуля): `coin_check` — его не импортировать, только запускать.
 
@@ -26,5 +25,4 @@
 .venv/bin/python tools/fill_unlocks.py --dry              # показать, не записывая
 .venv/bin/python tools/fundamental_revenue.py
 .venv/bin/python tools/klinger_retro.py MYX PROM --days 150
-.venv/bin/python tools/liq_links.py PROM BLESS
 ```
