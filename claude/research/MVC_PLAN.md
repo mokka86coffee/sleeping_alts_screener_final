@@ -25,7 +25,7 @@ payload coinData целиком (все монеты) побайтно/как о
 
 ## Шаги без изменения результата
 1. Стенд + эталон (см. выше).
-2. Мёртвое: импорты render_orbit.py:26–28, :44; тела после return render_intro.py:245–275, :315–335; LEAD_HOT_X/LEAD_MAX
+2. Мёртвое: импорты render_orbit.py:26–28, :44; тела после return render_intro.py:245–272 и :315–330 (НЕ 275/335: там except, return out и _QH/_QS/_QT — удаление роняет intro); импорт render_brief render_page.py:40 и build_page :224 (нигде не вызываются); LEAD_HOT_X/LEAD_MAX
    (render_dashboard.py:762/765, после grep). Старая ветка collect_items/paper_first3 — только после «да» владельца.
 3. Общий вид в render_theme: tv_url (render_card), tone_for_score (render_svg), render_caption (render_blocks), _tick (render_common).
 4. source_stamps + _parse_ts (render_coin:261) → screener/analytics_coin.py; render_scheme:123 и render_coin берут оттуда.
@@ -84,3 +84,15 @@ skeptic говорит «годен» или его правки внесены.
 побочные эффекты), reviewer-bot-safety (путь к сделкам, нужен ли bot_test.sh) → перезапуск → tester-live (процессы, логи,
 свежесть, 200, скриншоты coin.html на живом сервере). Шаг принят, только если ВСЕ сказали «принят/то же/не задет».
 Разногласие тестировщиков или ревьюеров — разбирает планировщик, при сомнении шаг откатывается.
+
+## Правки оппонента (architect-skeptic, 01.12) — приняты
+- Стенд: клон дерева (cp -cpR) вместо подмены записи; заморозка времени вместо маски; страницы побайтно целиком (JSON как текст,
+  порядок ключей важен); сеть только из дампа KLINES_CACHE после build_pages, промах = провал; сверка лога и «файл записан в этом
+  прогоне»; две сборки в одном процессе (+1 ч); PYTHONHASHSEED=0; book.html и journal.html в стенде; render_intro под своим именем.
+- Шаг 9: порядок «рынок → звёзды → портфели → Coinglass → озвучка (render_voice остаётся в render) → flatwatch»; контроллер
+  зовётся ВНУТРИ render_report (под `if not args.no_html`), выгрузка для стенда — до контроллера.
+- Шаг 12: write_stars звать как `stars_new.write_stars()` (reload); claude/research/tick.py:77 зовёт render_intro._board_state_notes.
+- Шаг 14: в bot/fast_bx забрать и `_hold`, `U` (fast_state.py:349–), иначе цикл вернётся; bot_test.sh обязателен.
+- Исправлено «найдено»: output/verdicts.json никто не читает; verdict_log.jsonl — только tools/check_journal.py; stars.json — Телеграм
+  и fast_state (выключен STARS_OFF). Доминация BTC — один запрос на весь процесс (RunCache), проблема не в двух запросах, а в том, что
+  KLINES_CACHE в run.py не очищается: доминация с первого прогона, при сбое первого запроса — None до перезапуска (шаг 16 переформулировать).
