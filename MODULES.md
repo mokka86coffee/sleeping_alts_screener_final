@@ -6,7 +6,7 @@
 
 ## Сводка
 
-- модулей: 158; по папкам: core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 32
+- модулей: 158; по папкам: bot 10, core 10, render 24, screener 55, screener/jobs 21, screener/sources 16, корень 22
 - никто не импортирует и не запускает (входы или кандидаты на проверку): analytics_listing, bubble_bot, bubbles_now, check_journal, coin_check, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, klinger_retro, lab_tops, liq_links, make_flow, render_journal, sources_coinglass, spike_report
 
 ## корень
@@ -25,11 +25,6 @@
 - берёт: `paper_book_base` (поздно): ARCH, rows_of
 - кому нужен: `fast_tier` (coin_fon, fon)
 
-### bubble_bot
-Пузырь-бот v2 «FLOW-полигон» — виртуальный полигон трёх этапов.
-
-- данные: bubble_events.jsonl, bubble_manual.json, bubble_state.json, bubble_trades.jsonl, flow_watch.json
-
 ### bubbles
 ПУЗЫРИ ДЛЯ БЫСТРОГО БОТА И СБОРЩИКА (30.09, владелец «заведи и проверь, что и где работает, а что нет по монетам»).
 
@@ -41,14 +36,6 @@
 
 - берёт: `core_config`: BASE_DIR
 - данные: coinglass_fetch.json
-
-### cg_shot
-СКРИН COINGLASS В ТЕЛЕГРАМ НА ВХОДЕ И ВЫХОДЕ БЫСТРЫХ СДЕЛОК (27.09, владелец: «для быстрых сделок на открытии и на закрытии присылай
-
-- берёт: `core_config` (поздно): BASE_DIR, CG_SHOTS_KEEP; `core_time`: msg_hm; `send_brief_telegram` (поздно): _send_to, chat_ids, load_config
-- кому нужен: `fast_state` (links, send_text); `send_brief_telegram` (links)
-- запускают: `fast_tier`
-- данные: tg_queue.jsonl
 
 ### check_journal
 СЧИТАЛКА ЖУРНАЛА ОЧЕРЕДИ (15.09; правило владельца 11.09: журнал заходов смотреть ВКУПЕ С ФОНОМ, фон первым —
@@ -76,28 +63,12 @@
 - запускают: `fast_state`
 - данные: fast_state.json, favorites.json
 
-### fast_review
-РАЗБОР ВЫХОДА БЫСТРЫХ СДЕЛОК (27.09, владелец: «по быстрым в тг присылай выход — где позиция закрылась и итог, + разбор: можно было
-
-- берёт: `core_config` (поздно): BASE_DIR, FAST3_TG_REVIEW; `core_http`: get_json; `send_brief_telegram` (поздно): load_config, send_telegram
-- запускают: `fast_tier`
-- данные: fast_reviews.json, fast_reviews.jsonl, own_mm.json, paper_fast3.jsonl, paper_wake.jsonl
-
 ### fast_server
 СЕРВЕР ЖИВОЙ СТРАНИЦЫ БЫСТРОГО БОТА (27.09, владелец: «отдельный сайт, обновление по сокету, сервер на моём компе, только из дома —
 
 - берёт: `core_config`: BASE_DIR, FAST_SERVER_PORT
 - запускают: `fast_tier`, `watchdog`
 - данные: /coin.html, /galaxy.html, /index.html, /lake.html, /state.json, coin.html, fast_state.json, galaxy.html, index.html, lake.html
-
-### fast_state
-ДАННЫЕ ЖИВОЙ СТРАНИЦЫ БЫСТРОГО БОТА (27.09, владелец: «два круга — вход и в работе, из круга всплеском монета и цена-цель / цена для
-
-- берёт: `bingx_trader` (поздно): cfg, request; `cg_shot` (поздно): links, send_text; `core_config` (поздно): BASE_DIR, FAST3_FLIP_OI1H, FAST3_SES_EXIT_H, FAST3_SES_LATE_SKIP_MIN, FAST3_SES_WAIT_MIN, FAST3_SKIP_DAYS, FAST3_SPIKE_MINQ, FAST3_SPIKE_PCT, FAST3_SPIKE_X, MANUAL_BY_USER_BINGX_ON_SITE, MANUAL_BY_USER_PUMP_END_LOW_DAYS, MANUAL_BY_USER_PUMP_END_LOW_PCT …; `core_http`: get_json; `fast_tier` (поздно): short_list; `market_bubbles` (поздно): MOB_RECENT_H, _rows, bubbles, white_marks; `pump_pot` (поздно): hist_rows; `render_book`: render_book; `send_brief_telegram` (поздно): _send_to, chat_ids; `stars_new` (поздно): STARS_OFF, WEEK_DAYS, WEEK_GIVEBACK_PCT, WEEK_HOLD_MIN, queue_week; `surge_journal`: update
-- кому нужен: `render_book` (BX_FILLS, _bx_book, _bx_real, _goal, _read)
-- запускает: `fast_px`
-- запускают: `fast_tier`
-- данные: bingx_fills.json, bingx_orders.jsonl, bingx_state.json, board_base.json, board_base_3h.json, board_day.jsonl, board_now.json, board_universe.json, book.html, btc.jsonl, btc_clock.json, btc_hour_tg.json, bx_warn_tg.json, fast_reviews.jsonl, fast_stars_mem.json …
 
 ### fast_tier
 ТРЁХМИНУТНАЯ СТУПЕНЬ (27.09, владелец: «зачем прогон для всех монет, если всплеск нужен только у тех, у кого был интерес за час —
@@ -129,12 +100,6 @@
 
 - берёт: `analytics_klinger`: kvo_series
 
-### lab_pick_top
-ЛАБОРАТОРИЯ ВЕРШИН: «подхват без нового максимума» (19.09, случай LSK).
-
-- берёт: `core_config`: PICK_DELTA_NORM_X
-- кому нужен: `render_coin` (EXPLAIN, action, events, load, numbers, word); `send_brief_telegram` (action, events, load, word)
-
 ### lab_tops
 ВЕРШИНЫ ХОДОВ — ЕСТЬ ЛИ ПРИЗНАК В МОМЕНТ ВЕРШИНЫ (25.09, владелец после ARK 14.09 и PLAY 25.09: «меряй»).
 
@@ -151,19 +116,6 @@
 - берёт: `core_config`: BASE_DIR, LIQ_FLUSH_SEC, LIQ_KEEP_DAYS, LIQ_SOURCES; `core_http` (поздно): get_json; `sources_storage`: write_atomic
 - запускают: `run`, `watchdog`
 - данные: liq_sides.json
-
-### market_bubbles
-ПУЗЫРИ РЫНОЧНЫХ ЗАЯВОК ПО НАШИМ ПОЛУЧАСОВКАМ (12.10.2026, владелец по GTC: «как нам сделать такие пузыри у нас?», «ну так сделай так же»,
-
-- берёт: `core_config`: BASE_DIR
-- кому нужен: `fast_state` (MOB_RECENT_H, _rows, bubbles, white_marks); `stars_new` (white_count)
-
-### own_mm
-МОНЕТЫ СО СВОИМ ММ (27.09, владелец: «такое гавно выносить в отдельный список, чтобы бот в них не попадал и чтобы они не ломали
-
-- берёт: `core_config`: BASE_DIR, OWN_MM_MANUAL
-- запускают: `fast_tier`
-- данные: own_life_stats.json, own_mm.json
 
 ### paper_book_base
 ОБЩИЙ КАРКАС БУМАЖНЫХ КНИГ ПО ПОЛУЧАСОВКАМ (26.09): одна позиция на монету, вход по сигналу на последнем закрытом баре архива, выход — цель по
@@ -194,6 +146,63 @@
 - запускают: `watchdog`
 - данные: spike_log.jsonl, spike_state.json
 
+### watchdog
+СТОРОЖ ПРОЦЕССОВ (29.09, владелец: «добавь в прогон, чтобы он проверял такие вещи и убивал лишние процессы, а нужные запускал, если их нет»).
+
+- берёт: `core_config` (поздно): SPIKE_COLLECTOR_ENABLED
+- кому нужен: `run` (check)
+- запускает: `fast_server`, `fast_tier`, `liq_stream`, `run`, `spike_collector`
+
+## bot
+
+### bubble_bot
+Пузырь-бот v2 «FLOW-полигон» — виртуальный полигон трёх этапов.
+
+- данные: bubble_events.jsonl, bubble_manual.json, bubble_state.json, bubble_trades.jsonl, flow_watch.json
+
+### cg_shot
+СКРИН COINGLASS В ТЕЛЕГРАМ НА ВХОДЕ И ВЫХОДЕ БЫСТРЫХ СДЕЛОК (27.09, владелец: «для быстрых сделок на открытии и на закрытии присылай
+
+- берёт: `core_config` (поздно): BASE_DIR, CG_SHOTS_KEEP; `core_time`: msg_hm; `send_brief_telegram` (поздно): _send_to, chat_ids, load_config
+- кому нужен: `fast_state` (links, send_text); `send_brief_telegram` (links)
+- запускают: `fast_tier`
+- данные: tg_queue.jsonl
+
+### fast_review
+РАЗБОР ВЫХОДА БЫСТРЫХ СДЕЛОК (27.09, владелец: «по быстрым в тг присылай выход — где позиция закрылась и итог, + разбор: можно было
+
+- берёт: `core_config` (поздно): BASE_DIR, FAST3_TG_REVIEW; `core_http`: get_json; `send_brief_telegram` (поздно): load_config, send_telegram
+- запускают: `fast_tier`
+- данные: fast_reviews.json, fast_reviews.jsonl, own_mm.json, paper_fast3.jsonl, paper_wake.jsonl
+
+### fast_state
+ДАННЫЕ ЖИВОЙ СТРАНИЦЫ БЫСТРОГО БОТА (27.09, владелец: «два круга — вход и в работе, из круга всплеском монета и цена-цель / цена для
+
+- берёт: `bingx_trader` (поздно): cfg, request; `cg_shot` (поздно): links, send_text; `core_config` (поздно): BASE_DIR, FAST3_FLIP_OI1H, FAST3_SES_EXIT_H, FAST3_SES_LATE_SKIP_MIN, FAST3_SES_WAIT_MIN, FAST3_SKIP_DAYS, FAST3_SPIKE_MINQ, FAST3_SPIKE_PCT, FAST3_SPIKE_X, MANUAL_BY_USER_BINGX_ON_SITE, MANUAL_BY_USER_PUMP_END_LOW_DAYS, MANUAL_BY_USER_PUMP_END_LOW_PCT …; `core_http`: get_json; `fast_tier` (поздно): short_list; `market_bubbles` (поздно): MOB_RECENT_H, _rows, bubbles, white_marks; `pump_pot` (поздно): hist_rows; `render_book`: render_book; `send_brief_telegram` (поздно): _send_to, chat_ids; `stars_new` (поздно): STARS_OFF, WEEK_DAYS, WEEK_GIVEBACK_PCT, WEEK_HOLD_MIN, queue_week; `surge_journal`: update
+- кому нужен: `render_book` (BX_FILLS, _bx_book, _bx_real, _goal, _read)
+- запускает: `fast_px`
+- запускают: `fast_tier`
+- данные: bingx_fills.json, bingx_orders.jsonl, bingx_state.json, board_base.json, board_base_3h.json, board_day.jsonl, board_now.json, board_universe.json, book.html, btc.jsonl, btc_clock.json, btc_hour_tg.json, bx_warn_tg.json, fast_reviews.jsonl, fast_stars_mem.json …
+
+### lab_pick_top
+ЛАБОРАТОРИЯ ВЕРШИН: «подхват без нового максимума» (19.09, случай LSK).
+
+- берёт: `core_config`: PICK_DELTA_NORM_X
+- кому нужен: `render_coin` (EXPLAIN, action, events, load, numbers, word); `send_brief_telegram` (action, events, load, word)
+
+### market_bubbles
+ПУЗЫРИ РЫНОЧНЫХ ЗАЯВОК ПО НАШИМ ПОЛУЧАСОВКАМ (12.10.2026, владелец по GTC: «как нам сделать такие пузыри у нас?», «ну так сделай так же»,
+
+- берёт: `core_config`: BASE_DIR
+- кому нужен: `fast_state` (MOB_RECENT_H, _rows, bubbles, white_marks); `stars_new` (white_count)
+
+### own_mm
+МОНЕТЫ СО СВОИМ ММ (27.09, владелец: «такое гавно выносить в отдельный список, чтобы бот в них не попадал и чтобы они не ломали
+
+- берёт: `core_config`: BASE_DIR, OWN_MM_MANUAL
+- запускают: `fast_tier`
+- данные: own_life_stats.json, own_mm.json
+
 ### spike_report
 РАЗБОР ЖУРНАЛА ВСПЛЕСКОВ (29.09, spike_collector.py): исход за 1/2/4 ч по группам фона и по монетам. → output/spike_report.md
 
@@ -211,13 +220,6 @@
 
 - кому нужен: `fast_state` (update)
 - данные: depth_mcap.json, journal.jsonl, liq_days.json, pulse.json, queue_log.jsonl, state.json
-
-### watchdog
-СТОРОЖ ПРОЦЕССОВ (29.09, владелец: «добавь в прогон, чтобы он проверял такие вещи и убивал лишние процессы, а нужные запускал, если их нет»).
-
-- берёт: `core_config` (поздно): SPIKE_COLLECTOR_ENABLED
-- кому нужен: `run` (check)
-- запускает: `fast_server`, `fast_tier`, `liq_stream`, `run`, `spike_collector`
 
 ## core
 

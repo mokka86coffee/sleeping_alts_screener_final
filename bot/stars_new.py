@@ -8,7 +8,7 @@
   2. СКАЧОК ИНТЕРЕСА: интерес в монетах к тому, что был 5 дней назад, — от STARS_NEW_OI5D_X раз.
 Источник — пульс скринера (pulse.json: неделя, шаг — прогон; старше — pulse_archive/). Интерес в монетах = oi_usd / price. Время — UTC (секунды эпохи).
 Экран (render_intro.collect_items) и Телеграм (send_brief_telegram._new_soon) берут список отсюда; выключатель — STARS_NEW_ONLY в core_config.
-    .venv/bin/python stars_new.py            # список сейчас, с причинами
+    PYTHONPATH=. .venv/bin/python bot/stars_new.py   # список сейчас, с причинами (из корня; прокладки в корне нет — с ней importlib.reload в render_intro не перезагружал бы тело)
 """
 from __future__ import annotations
 
@@ -17,11 +17,12 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+import project_paths
 
 try:
     from core_config import BASE_DIR
 except ImportError:
-    BASE_DIR = Path(__file__).resolve().parent
+    BASE_DIR = project_paths.ROOT
 
 STARS_OFF = True            # 10.10 UTC, владелец: «убери звезды вообще свои» — звёзды «новые» не собираются: collect() даёт пустой список,
                             # экран «новые», Телеграм и кристаллы сайта пусты. За сутки 10.10 по признаку было 19 звёзд, медиана −2 %, до ×2 ни одной.
