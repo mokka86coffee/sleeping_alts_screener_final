@@ -21464,3 +21464,17 @@
 {"t": 1796127184484, "sym": "RIVERUSDT", "side": "long", "usd": 9.16, "px": 0.9256, "src": "okx"}
 {"t": 1796127188312, "sym": "VANAUSDT", "side": "short", "usd": 2552.21, "px": 0.8681, "src": "okx"}
 {"t": 1796127228127, "sym": "VANAUSDT", "side": "short", "usd": 3062.15, "px": 0.8749, "src": "okx"}
+{"t": 1796127300894, "sym": "VANAUSDT", "side": "short", "usd": 3102.05, "px": 0.8863, "src": "okx"}
+{"t": 1796127304423, "sym": "VANAUSDT", "side": "short", "usd": 3114.65, "px": 0.8899, "src": "okx"}
+{"t": 1796127305613, "sym": "VANAUSDT", "side": "short", "usd": 787.94, "px": 0.9005, "src": "okx"}
+{"t": 1796127341951, "sym": "ZECUSDT", "side": "short", "usd": 869.64, "px": 852.59, "src": "okx"}
+{"t": 1796127613470, "sym": "RIVERUSDT", "side": "long", "usd": 2307.1, "px": 0.8867, "src": "okx"}
+{"t": 1796127612855, "sym": "RIVERUSDT", "side": "long", "usd": 127.09, "px": 0.9039, "src": "okx"}
+{"t": 1796127660690, "sym": "ZECUSDT", "side": "short", "usd": 1582.69, "px": 855.51, "src": "okx"}
+{"t": 1796127665778, "sym": "WLFIUSDT", "side": "short", "usd": 1265.61, "px": 0.01385, "src": "okx"}
+{"t": 1796127922139, "sym": "RIVERUSDT", "side": "short", "usd": 9.27, "px": 0.9267, "src": "okx"}
+{"t": 1796127929132, "sym": "RIVERUSDT", "side": "short", "usd": 1315.92, "px": 0.9366, "src": "okx"}
+{"t": 1796127995346, "sym": "AEONUSDT", "side": "short", "usd": 239.78, "px": 0.01894, "src": "okx"}
+{"t": 1796128081403, "sym": "SSVUSDT", "side": "short", "usd": 46.43, "px": 2.369, "src": "okx"}
+{"t": 1796128331821, "sym": "XAUUSDT", "side": "short", "usd": 22.08, "px": 3679.5, "src": "okx"}
+{"t": 1796128527671, "sym": "OUSDT", "side": "long", "usd": 54.14, "px": 0.5414, "src": "okx"}
