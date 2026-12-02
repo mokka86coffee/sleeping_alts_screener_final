@@ -33,7 +33,10 @@ import render_golden  # noqa: E402
 
 CHROME_WORKERS = 4
 VIRTUAL_TIME_BUDGET_MS = 4000
-CHROME_TIMEOUT_S = 900
+# Headless Chrome под виртуальным временем изредка зависает намертво (замечено на разных страницах при загруженной
+# машине) — попытка ограничена по времени и повторяется; провал — только если зависли все CHROME_ATTEMPTS.
+CHROME_MIN_TIMEOUT_S = 120
+CHROME_ATTEMPTS = 3
 ERRORS_ATTRIBUTE = "data-golden-js-errors"
 # Содержимое теневых деревьев (карточка coin.html рисуется в shadow root — dump-dom его не отдаёт): длина и хэш на SHADOW_AT_MS.
 SHADOW_ATTRIBUTE = "data-golden-shadow"
@@ -92,11 +95,17 @@ def _free_port() -> int:
 
 def _dump_dom(target_name: str, target_url: str, js_dir: Path, profiles_dir: Path,
               budget_ms: int = VIRTUAL_TIME_BUDGET_MS) -> tuple[str, list[str]]:
-    try:
-        chrome_process = _run_chrome(target_name, target_url, profiles_dir, budget_ms)
-    except subprocess.TimeoutExpired:
-        shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
-        return target_name, [f"CHROME: не ответил за {CHROME_TIMEOUT_S} с"]
+    chrome_timeout_s = max(CHROME_MIN_TIMEOUT_S, budget_ms * 4 // 1000)
+    chrome_process = None
+    for attempt_number in range(1, CHROME_ATTEMPTS + 1):
+        try:
+            chrome_process = _run_chrome(target_name, target_url, profiles_dir, budget_ms, chrome_timeout_s)
+            break
+        except subprocess.TimeoutExpired:
+            shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
+            print(f"  {target_name}: Chrome не ответил за {chrome_timeout_s} с (попытка {attempt_number} из {CHROME_ATTEMPTS})")
+    if chrome_process is None:
+        return target_name, [f"CHROME: не ответил за {chrome_timeout_s} с, попыток {CHROME_ATTEMPTS}"]
     dom_text = chrome_process.stdout
     shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
     if chrome_process.returncode != 0 or not dom_text.strip():
@@ -114,14 +123,14 @@ def _dump_dom(target_name: str, target_url: str, js_dir: Path, profiles_dir: Pat
     return target_name, page_errors
 
 
-def _run_chrome(target_name: str, target_url: str, profiles_dir: Path, budget_ms: int):
+def _run_chrome(target_name: str, target_url: str, profiles_dir: Path, budget_ms: int, chrome_timeout_s: int):
     return subprocess.run(
         [render_golden.CHROME_PATH, "--headless=new", "--hide-scrollbars", "--window-size=1600,1000",
          # программный WebGL (SwiftShader): интро и орбита рисуют шейдерами, без него createProgram падает в самом стенде
          "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
          f"--virtual-time-budget={budget_ms}", f"--user-data-dir={profiles_dir / target_name}",
          "--allow-file-access-from-files", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-         "--dump-dom", target_url], capture_output=True, text=True, timeout=CHROME_TIMEOUT_S)
+         "--dump-dom", target_url], capture_output=True, text=True, timeout=chrome_timeout_s)
 
 
 def run(out_dir: Path, capture_dir: Path) -> int:
