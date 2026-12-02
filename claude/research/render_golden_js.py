@@ -35,6 +35,12 @@ CHROME_WORKERS = 4
 VIRTUAL_TIME_BUDGET_MS = 4000
 CHROME_TIMEOUT_S = 900
 ERRORS_ATTRIBUTE = "data-golden-js-errors"
+# Содержимое теневых деревьев (карточка coin.html рисуется в shadow root — dump-dom его не отдаёт): длина и хэш на SHADOW_AT_MS.
+SHADOW_ATTRIBUTE = "data-golden-shadow"
+SHADOW_AT_MS = 3000
+# Кадры анимации: requestAnimationFrame подменён — не больше MAX_FRAMES кадров с шагом 16 мс по счётчику, а не по настоящим
+# часам; performance.now идёт от того же счётчика. Иначе два прогона одной страницы дают разные кадры.
+MAX_FRAMES = 60
 # Сборщик ошибок: пишет список в атрибут <html> при каждой ошибке — dump-dom отдаёт его вместе с DOM.
 # Ошибки загрузки ресурсов (шрифты Google при закрытой сети) идут с меткой «ресурс».
 ERROR_COLLECTOR_SCRIPT = """<script>(function(){var E=[];function put(m){E.push((window.__goldenCoin?window.__goldenCoin+': ':'')+String(m).slice(0,400));
@@ -43,17 +49,26 @@ window.addEventListener('error',function(e){if(e.target&&e.target!==window&&(e.t
 put('ресурс: '+(e.target.src||e.target.href));}else{put('ошибка: '+e.message+' @'+(e.lineno||0));}},true);
 window.addEventListener('unhandledrejection',function(e){put('промис: '+((e.reason&&e.reason.message)||e.reason));});
 var ce=console.error;console.error=function(){put('console.error: '+[].slice.call(arguments).join(' '));
-return ce.apply(console,arguments);};})();</script>""" % ERRORS_ATTRIBUTE
+return ce.apply(console,arguments);};
+var F=0;window.requestAnimationFrame=function(cb){if(F>=%d)return 0;F++;var t=F*16;return setTimeout(function(){cb(t);},16);};
+window.cancelAnimationFrame=function(id){clearTimeout(id);};
+try{performance.now=function(){return F*16;};}catch(e){}
+window.__goldenShadow=function(){var out=[],all=document.querySelectorAll('*');for(var i=0;i<all.length;i++){
+if(all[i].shadowRoot)out.push(all[i].shadowRoot.innerHTML);}return out.join('|shadow|');};
+setTimeout(function(){var x=window.__goldenShadow(),v=5381;for(var i=0;i<x.length;i++){v=((v*33)^x.charCodeAt(i))>>>0;}
+document.documentElement.setAttribute('%s',x.length+':'+v);},%d);})();</script>""" % (ERRORS_ATTRIBUTE, MAX_FRAMES, SHADOW_ATTRIBUTE,
+                                                                               SHADOW_AT_MS)
+NO_SOCKET_SCRIPT = "<script>window.WebSocket=function(){throw new Error('сокета в стенде нет');};</script>"
 ERRORS_PATTERN = re.compile(ERRORS_ATTRIBUTE + r'="([^"]*)"')
 COINS_ATTRIBUTE = "data-golden-coins"
 COINS_PATTERN = re.compile(COINS_ATTRIBUTE + r'="([^"]*)"')
 COIN_STEP_MS = 400
-# Обход монет карточки: #ТИКЕР → пауза → длина и хэш (djb2) разметки body; итог — в атрибут <html>.
+# Обход монет карточки: #ТИКЕР → пауза → длина и хэш (djb2) теневых деревьев (карточка в shadow root); итог — в атрибут <html>.
 COIN_WALK_SCRIPT = """<script>(async function(){var T=%s,O={};function h(x){var v=5381;for(var i=0;i<x.length;i++){
 v=((v*33)^x.charCodeAt(i))>>>0;}return v;}
 await new Promise(function(r){setTimeout(r,1000);});
 for(var i=0;i<T.length;i++){window.__goldenCoin=T[i];location.hash='#'+T[i];
-await new Promise(function(r){setTimeout(r,%d);});var b=document.body.innerHTML;O[T[i]]=b.length+':'+h(b);}
+await new Promise(function(r){setTimeout(r,%d);});var b=window.__goldenShadow();O[T[i]]=b.length+':'+h(b);}
 window.__goldenCoin='';document.documentElement.setAttribute('%s',JSON.stringify(O));})();</script>"""
 
 
@@ -143,7 +158,11 @@ def run(out_dir: Path, capture_dir: Path) -> int:
     orbit_page_path = page_root / "fast_site" / "index.html"
     captured_state_path = page_root / "output" / "fast_state.json"
     if orbit_page_path.exists() and captured_state_path.exists():
-        orbit_page_path.write_text(_with_scripts(orbit_page_path.read_text(encoding="utf-8"), frozen_ms), encoding="utf-8")
+        # Сокета в стенде нет: конструктор сразу бросает — страница идёт запасным путём (/state.json) без гонки
+        # «нет связи» ↔ «данные HH:MM» между отказом сокета и ответом state.json.
+        orbit_text = _with_scripts(orbit_page_path.read_text(encoding="utf-8"), frozen_ms)
+        orbit_text = orbit_text.replace(ERROR_COLLECTOR_SCRIPT, ERROR_COLLECTOR_SCRIPT + NO_SOCKET_SCRIPT, 1)
+        orbit_page_path.write_text(orbit_text, encoding="utf-8")
         orbit_site_dir = js_dir / "_orbit_site"
         orbit_site_dir.mkdir()
         shutil.copy2(orbit_page_path, orbit_site_dir / "index.html")
