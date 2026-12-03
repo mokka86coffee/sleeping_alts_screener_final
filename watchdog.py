@@ -348,11 +348,11 @@ def _descendants(pids: list[int], table, stop_at: set[int] | None = None) -> lis
     return res
 
 
-def stop_all(log=print) -> int:
+def stop_all(log=print, act: bool = True) -> int:
     """run.py --stop: погасить всё, что запускает прогон. Порядок: сначала прогон (иначе его сторож поднимет остальное заново), потом быстрый
     бот (он сам поднимает свой сервер и сборку страницы), потом серверы, поток и короткие подпроцессы. → сколько осталось живых"""
     keep = _ancestors()
-    total, alive_left = 0, []
+    total, alive_left, would = 0, [], set()
     try:
         _ours([os.getpid()], strict=True)
     except RuntimeError as e:
@@ -370,12 +370,17 @@ def stop_all(log=print) -> int:
             log(f"→ Стоп: {title} — не запущено")
             return
         kids = [k for k in (_descendants(pids, table) if with_kids else []) if k not in keep]
+        if not act:
+            would.update(pids + kids)
+            log(f"→ Стоп: {title} — погасил бы pid {', '.join(str(p) for p in pids)}" + (f" и подпроцессы ({len(kids)})" if kids else ""))
+            return
         log(f"→ Стоп: {title} — гашу pid {', '.join(str(p) for p in pids)}" + (f" и подпроцессы ({len(kids)})" if kids else ""))
         total += len(pids) + len(kids)
         alive_left.extend(_kill(pids + kids, lambda s: log(f"→ Стоп: {s}")))
 
     _round("прогон run.py", [["run.py"]])
-    _unpause(lambda s: log(f"→ Стоп: {s}"))
+    if act:
+        _unpause(lambda s: log(f"→ Стоп: {s}"))
     _round("быстрый бот fast_tier.py", [["fast_tier.py"]])
     for svc in SERVICES:
         if svc["name"] != "fast_tier.py":
@@ -384,10 +389,13 @@ def stop_all(log=print) -> int:
 
     # что ещё из python живёт в папке проекта — показать, не трогая (чужие превью, стенды, ручные запуски)
     table = _ps()
-    rest = [p for p in _ours([x[0] for x in table], strict=True) if p not in keep]
+    rest = [p for p in _ours([x[0] for x in table], strict=True) if p not in keep and p not in would]
     for pid, _ppid, age, toks in table:
         if pid in rest:
             log(f"→ Стоп: остался pid {pid} (возраст {age // 60} мин): {' '.join(toks[1:6])} — не из списка прогона, не трогаю")
+    if not act:
+        log(f"→ Стоп: погасил бы {len(would)}; посторонних в папке: {len(rest)}")
+        return 0
     log(f"→ Стоп: погашено {total - len(alive_left)}" + (f", НЕ вышли: {alive_left}" if alive_left else "") + f"; посторонних в папке: {len(rest)}")
     return len(alive_left)
 
@@ -400,3 +408,5 @@ if __name__ == "__main__":
     for _m in SHADOW:
         print(_m[0], procs(_m))
     print(check(act=False, log=lambda s: None) or "всё на месте")
+    print("что сделал бы run.py --stop:")
+    stop_all(act=False)
