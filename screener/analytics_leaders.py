@@ -468,6 +468,51 @@ def read_store(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+# Кэш архива для journal_expectancy: один проход файла на одно
+# состояние файла. Ключ — (путь, mtime_ns, размер); архив дописывается
+# перед каждой сборкой звёзд, смена ключа заставляет перечитать.
+#
+# Хранится не текст и не строки целиком, а только два поля, которые
+# читает расчёт ожидания: (max_change_pct, min_change_pct) как их
+# отдал json.loads, по символам, в порядке строк файла.
+_archive_expectancy_cache_key: tuple[str, int, int] | None = None
+_archive_expectancy_fields_by_symbol: dict[str, list[tuple]] = {}
+
+
+def _archive_expectancy_fields(archive_path: Path) -> dict[str, list[tuple]]:
+    """Поля ожидания архивных строк, разложенные по символам."""
+    global _archive_expectancy_cache_key, _archive_expectancy_fields_by_symbol
+    archive_stat = archive_path.stat()
+    cache_key = (str(archive_path), archive_stat.st_mtime_ns, archive_stat.st_size)
+    if cache_key == _archive_expectancy_cache_key:
+        return _archive_expectancy_fields_by_symbol
+
+    fields_by_symbol: dict[str, list[tuple]] = {}
+    # newline="" оставляет концы строк как есть, а splitlines() над
+    # каждым куском режет по тем же разделителям, что и прежний
+    # read_text().splitlines() над всем текстом, — строки те же и в том
+    # же порядке, но весь текст в памяти не лежит.
+    with open(archive_path, encoding="utf-8", newline="") as archive_file:
+        for archive_file_chunk in archive_file:
+            for archive_line in archive_file_chunk.splitlines():
+                try:
+                    archive_entry = json.loads(archive_line)
+                except ValueError:
+                    continue
+                archive_entry_symbol = archive_entry.get("symbol")
+                # Со строкой-символом из вызова совпадает только
+                # строка: записи без символа и с символом другого типа
+                # прежнее сравнение == тоже не отбирало.
+                if isinstance(archive_entry_symbol, str):
+                    fields_by_symbol.setdefault(archive_entry_symbol, []).append(
+                        (archive_entry.get("max_change_pct"),
+                         archive_entry.get("min_change_pct")))
+
+    _archive_expectancy_cache_key = cache_key
+    _archive_expectancy_fields_by_symbol = fields_by_symbol
+    return fields_by_symbol
+
+
 def journal_expectancy(symbol: str,
                        path: Path = LEADERS_PATH,
                        archive_path: Path = LEADERS_ARCHIVE_PATH) -> dict | None:
@@ -502,13 +547,12 @@ def journal_expectancy(symbol: str,
         _eat(rec)
     if archive_path.exists():
         # Архивные строки плоские: {"symbol", "archived_at", **запись}.
-        for line in archive_path.read_text(encoding="utf-8").splitlines():
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                continue
-            if entry.get("symbol") == symbol:
-                _eat(entry)
+        # Файл читается один раз на своё состояние (кэш выше); здесь —
+        # только строки этой монеты, в порядке файла.
+        for archive_max_change_pct, archive_min_change_pct in (
+                _archive_expectancy_fields(archive_path).get(symbol) or ()):
+            _eat({"max_change_pct": archive_max_change_pct,
+                  "min_change_pct": archive_min_change_pct})
     if not ups:
         return None
     avg_up = sum(ups) / len(ups)

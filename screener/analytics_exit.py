@@ -41,6 +41,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 
 from analytics_pulse import PULSE_PATH
@@ -72,11 +73,34 @@ STUCK_PX_BACK_PCT = 35.0     # насколько цена отошла от п�
 EXIT_BIG_SELLS = 2
 
 
+# Кэш разобранного пульса для _pulse_flow: тот же json.load, но один
+# раз на состояние файла. Ключ — (путь, mtime_ns, размер); пульс
+# переписывается каждый прогон, смена ключа заставляет перечитать.
+#
+# Отдаётся сама разобранная структура, без копии: _pulse_flow её
+# только читает.
+_pulse_file_cache_key: tuple[str, int, int] | None = None
+_pulse_file_cache_parsed = None
+
+
+def _pulse_file_parsed():
+    """Разобранный pulse.json целиком, как его отдаёт json.load."""
+    global _pulse_file_cache_key, _pulse_file_cache_parsed
+    pulse_file_stat = os.stat(PULSE_PATH)
+    cache_key = (str(PULSE_PATH), pulse_file_stat.st_mtime_ns, pulse_file_stat.st_size)
+    if cache_key == _pulse_file_cache_key:
+        return _pulse_file_cache_parsed
+    with open(PULSE_PATH, encoding="utf-8") as f:
+        pulse_file_parsed = json.load(f)
+    _pulse_file_cache_key = cache_key
+    _pulse_file_cache_parsed = pulse_file_parsed
+    return pulse_file_parsed
+
+
 def _pulse_flow(symbol: str, hours: int = EXIT_FLOW_HOURS) -> dict | None:
     """Ход цены и OI по монете за последние часы. None — нет ряда."""
     try:
-        with open(PULSE_PATH, encoding="utf-8") as f:
-            rows = (json.load(f) or {}).get(symbol) or []
+        rows = (_pulse_file_parsed() or {}).get(symbol) or []
     except (OSError, ValueError):
         return None
     if len(rows) < 3:
