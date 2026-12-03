@@ -15669,3 +15669,6 @@
 {"t": 1796253734460, "sym": "FILUSDT", "side": "long", "usd": 1148.42, "px": 0.5075, "src": "okx"}
 {"t": 1796253795939, "sym": "SNDKUSDT", "side": "long", "usd": 642.21, "px": 87.95, "src": "okx"}
 {"t": 1796253803524, "sym": "BILLUSDT", "side": "long", "usd": 7.94, "px": 0.005293, "src": "okx"}
+{"t": 1796254161732, "sym": "RIVERUSDT", "side": "long", "usd": 112.73, "px": 0.8625, "src": "okx"}
+{"t": 1796254206789, "sym": "RIVERUSDT", "side": "long", "usd": 49.64, "px": 0.8588, "src": "okx"}
+{"t": 1796254427960, "sym": "RIVERUSDT", "side": "long", "usd": 97.04, "px": 0.8453, "src": "okx"}
