@@ -19,7 +19,7 @@
 16. ЖДЁТ «да» (журнал читает ручной lab_junctions.py --journal; готовый коммит cd4147ee10 в ветке worktree-agent-aa1102e77deec46c3): screener/jobs/junction_log.py + run.py + core_config:693–694 (+bot); lab_junctions и analytics_regime ОСТАЮТСЯ (книга).
 17. СДЕЛАНО 03.12: screener/forecast_diff.py, затем core/send_brief_email.py (почта не работала никогда) + вызовы в run.py.
 18. depth_tick.py:47 (paper_first3 — файла нет) (+bot).   19. bot/book_fon.py:39 (paper_sight — модуля нет) (+bot).
-20. ветки render_book paper_end/crowd/fast/bottom/first3 (в BOOKS только paper_fast3 и paper_wake) (+bot).
+20. СДЕЛАНО 03.12 (ветки по stem; ветки по book/rule оставлены, комментарий в шаблоне про paper_end — отдельным шагом): ветки render_book paper_end/crowd/fast/bottom/first3 (в BOOKS только paper_fast3 и paper_wake) (+bot).
 21. файлы данных, которые никто не читает, по одному (список в отчёте architect 01.12: корневые json/zip/csv, output/lab_*, spike_*, windows,
     junction_*, flat_watch, forecast_changes/score, arkham_*, verdicts.json и др.). fast_tier_utc3_до_0610.log НЕ трогать (читает surge_journal).
 22. мёртвые константы core_config (68 шт., SIGHT_*, FIRST3_END_*, END_*, SECOND_*, FOLLOW_*, WATCH_*, SIDE_*, …) (+bot).
