@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    /* Light mode for touch devices: fewer repaints. Force with ?lite, switch off with ?full. */
+    (function () {
+      var q = location.search, lite = /[?&]lite\b/.test(q) || (!/[?&]full\b/.test(q) && window.matchMedia && matchMedia('(pointer: coarse)').matches);
+      if (lite) document.documentElement.classList.add('lite');
+    })();
+  </script>
   <title>Clock</title>
 
   <!-- Layout utilities (plain CSS replacing the Tailwind CDN script; same class names) -->
@@ -498,6 +505,15 @@
     @keyframes bg-ring { 50% { transform: scale(1.18); opacity: .55; } }
     .bg-dot { fill: #ffe3de; filter: url(#bg-hot); }
     @media (prefers-reduced-motion: reduce) { .bg-spark { animation: none; opacity: 0; } .bg-ring { animation: none; } }
+  </style>
+  <style>
+    /* light mode: drop what forces a full repaint every frame or is costly on a tablet GPU */
+    html.lite .bg-spark { display: none; }
+    html.lite .bg-ring { animation: none; }
+    html.lite .task-pop, html.lite .readout-pill { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html.lite .task-pop { background: rgba(12,13,15,.82); }
+    html.lite .coin-big span { filter: drop-shadow(5px 8px 6px rgba(0,0,0,.6)); }
+    html.lite body::before { display: none; }
   </style>
 </head>
 <body class="dash-body">
@@ -1159,13 +1175,18 @@
        * Main animation loop driven by requestAnimationFrame for silky-smooth
        * real-time hand sweeps and continuous hour-disc rotation.
        */
+      const LITE = document.documentElement.classList.contains('lite');
+      let liteLastSecond = -1;
+
       function updateClock() {
         try {
           const now = new Date();
           const hours = now.getHours();
           const minutes = now.getMinutes();
           const seconds = now.getSeconds();
-          const milliseconds = now.getMilliseconds();
+          // light mode: the shadowed hands are redrawn once a second instead of every frame
+          if (LITE) { if (seconds === liteLastSecond) { requestAnimationFrame(updateClock); return; } liteLastSecond = seconds; }
+          const milliseconds = LITE ? 0 : now.getMilliseconds();
 
           const displayHour12 = hours % 12 === 0 ? 12 : hours % 12;
 

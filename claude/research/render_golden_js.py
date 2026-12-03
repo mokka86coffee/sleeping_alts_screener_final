@@ -64,6 +64,8 @@ document.documentElement.setAttribute('%s',x.length+':'+v);},%d);})();</script>"
 NO_SOCKET_SCRIPT = "<script>window.WebSocket=function(){throw new Error('сокета в стенде нет');};</script>"
 ERRORS_PATTERN = re.compile(ERRORS_ATTRIBUTE + r'="([^"]*)"')
 COINS_ATTRIBUTE = "data-golden-coins"
+SHADOW_PATTERN = re.compile(SHADOW_ATTRIBUTE + r'="[^"]*"')
+BETWEEN_TAGS_PATTERN = re.compile(r">\s+<")
 COINS_PATTERN = re.compile(COINS_ATTRIBUTE + r'="([^"]*)"')
 COIN_STEP_MS = 400
 # Обход монет карточки: #ТИКЕР → пауза → длина и хэш (djb2) теневых деревьев (карточка в shadow root); итог — в атрибут <html>.
@@ -96,20 +98,21 @@ def _free_port() -> int:
 def _dump_dom(target_name: str, target_url: str, js_dir: Path, profiles_dir: Path,
               budget_ms: int = VIRTUAL_TIME_BUDGET_MS) -> tuple[str, list[str]]:
     chrome_timeout_s = max(CHROME_MIN_TIMEOUT_S, budget_ms * 4 // 1000)
-    chrome_process = None
+    dom_text, failure_text = "", ""
     for attempt_number in range(1, CHROME_ATTEMPTS + 1):
         try:
             chrome_process = _run_chrome(target_name, target_url, profiles_dir, budget_ms, chrome_timeout_s)
-            break
+            failure_text = "" if chrome_process.returncode == 0 and chrome_process.stdout.strip() \
+                else f"код {chrome_process.returncode}, пустой DOM"
+            dom_text = chrome_process.stdout
         except subprocess.TimeoutExpired:
-            shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
-            print(f"  {target_name}: Chrome не ответил за {chrome_timeout_s} с (попытка {attempt_number} из {CHROME_ATTEMPTS})")
-    if chrome_process is None:
-        return target_name, [f"CHROME: не ответил за {chrome_timeout_s} с, попыток {CHROME_ATTEMPTS}"]
-    dom_text = chrome_process.stdout
-    shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
-    if chrome_process.returncode != 0 or not dom_text.strip():
-        return target_name, [f"CHROME: код {chrome_process.returncode}, пустой DOM"]
+            failure_text = f"не ответил за {chrome_timeout_s} с"
+        shutil.rmtree(profiles_dir / target_name, ignore_errors=True)
+        if not failure_text:
+            break
+        print(f"  {target_name}: Chrome — {failure_text} (попытка {attempt_number} из {CHROME_ATTEMPTS})")
+    if failure_text:
+        return target_name, [f"CHROME: {failure_text}, попыток {CHROME_ATTEMPTS}"]
     errors_match = ERRORS_PATTERN.search(dom_text)
     page_errors = _attribute_json(errors_match) if errors_match else []
     coins_match = COINS_PATTERN.search(dom_text)
@@ -119,15 +122,22 @@ def _dump_dom(target_name: str, target_url: str, js_dir: Path, profiles_dir: Pat
         dom_text = COINS_PATTERN.sub(COINS_ATTRIBUTE + '="…"', dom_text)
     elif target_name == "coin_all":
         page_errors.append("CHROME: обход монет не дошёл до конца (нет итога)")
+    if target_name == "coin_all":
+        # промежуточный хэш теней снимается посреди обхода монет — зависит от того, какая монета на экране в этот миг;
+        # сверяется итог обхода (coin_all.json), а не он
+        dom_text = SHADOW_PATTERN.sub(SHADOW_ATTRIBUTE + '="…"', dom_text)
+    # пустые промежутки между узлами зависят от порядка вставки узлов скриптами — в сверку не идут
+    dom_text = BETWEEN_TAGS_PATTERN.sub("><", dom_text)
     (js_dir / f"{target_name}.dom.html").write_text(dom_text, encoding="utf-8")
     return target_name, page_errors
 
 
 def _run_chrome(target_name: str, target_url: str, profiles_dir: Path, budget_ms: int, chrome_timeout_s: int):
     return subprocess.run(
-        [render_golden.CHROME_PATH, "--headless=new", "--hide-scrollbars", "--window-size=1600,1000",
-         # программный WebGL (SwiftShader): интро и орбита рисуют шейдерами, без него createProgram падает в самом стенде
-         "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
+        [render_golden.CHROME_PATH, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1600,1000",
+         # Без видеокарты: с программным WebGL (SwiftShader) интро и оболочка зависают под виртуальным временем.
+         # Шейдерный фон интро поэтому не рисуется и даёт одну и ту же ошибку createProgram в ОБЕИХ сборках — сверке
+         # это не мешает; сам фон стенд не проверяет.
          f"--virtual-time-budget={budget_ms}", f"--user-data-dir={profiles_dir / target_name}",
          "--allow-file-access-from-files", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
          "--dump-dom", target_url], capture_output=True, text=True, timeout=chrome_timeout_s)
