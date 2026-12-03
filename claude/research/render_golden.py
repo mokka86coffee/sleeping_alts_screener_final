@@ -550,6 +550,14 @@ def shots(out_dir: Path, capture_dir: Path) -> int:
 
 def main() -> int:
     if len(sys.argv) == 4 and sys.argv[1] == "--_child":
+        profile_path = os.environ.get("GOLDEN_PROFILE")  # замер времени сборки: путь файла cProfile (pstats)
+        if profile_path:
+            import cProfile
+            profiler = cProfile.Profile()
+            try:
+                return profiler.runcall(_child, Path(sys.argv[2]), Path(sys.argv[3]))
+            finally:
+                profiler.dump_stats(profile_path)
         return _child(Path(sys.argv[2]), Path(sys.argv[3]))
     argument_parser = argparse.ArgumentParser(description="стенд сверки страниц (MVC_PLAN, шаг 1)")
     argument_parser.add_argument("--capture", type=Path, help="снять снимок данных в новую папку")
