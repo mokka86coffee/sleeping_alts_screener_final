@@ -46,7 +46,6 @@ JOB_STEPS = [
     ("btc_pulse", ["screener/jobs/btc_pulse.py", "--write"]),
     ("intraday_archive", ["screener/jobs/intraday_archive.py", "--write"]),
     ("backfill_intraday", ["screener/jobs/backfill_intraday.py"]),
-    ("lab_scan", ["screener/jobs/lab_scan.py", "--days", "30", "--write"]),
     ("depth_fetch", ["screener/jobs/depth_fetch.py", "--write"]),
     ("junction_log", ["screener/jobs/junction_log.py", "--write"]),
     ("archive_intraday", ["screener/jobs/archive_intraday.py", "--write"]),
