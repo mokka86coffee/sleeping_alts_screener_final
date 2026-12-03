@@ -6,8 +6,8 @@
 
 ## Сводка
 
-- модулей: 151; по папкам: bot 13, core 11, render 24, screener 55, screener/jobs 21, screener/sources 16, tools 2, корень 9
-- никто не импортирует и не запускает (входы или кандидаты на проверку): bubble_bot, cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, make_flow, sources_coinglass, spike_report
+- модулей: 145; по папкам: bot 11, core 10, render 23, screener 54, screener/jobs 20, screener/sources 16, tools 2, корень 9
+- никто не импортирует и не запускает (входы или кандидаты на проверку): cq_scheduler, cryptoquant_fetch, fill_unlocks, fundamental_revenue, make_flow, sources_coinglass
 
 ## корень
 
@@ -22,7 +22,7 @@
 ### core_config
 Единая точка конфигурации проекта.
 
-- кому нужен: `analytics_actionlog` (BASE_DIR); `analytics_bottom` (BASE_DIR, BOARD_END_MIN_COINS, BOARD_END_SHARE, BOTTOM_APPROACH_PCT, BOTTOM_BUBBLE_FRESH_4H, BOTTOM_BUBBLE_OI_PCT, BOTTOM_BUBBLE_SIGMA, BOTTOM_CHASE_PCT …); `analytics_buzz` (MEME_TICKER_HINTS, OBV_ACCUMULATION, RVOL_COOL, RVOL_HOT, RVOL_WARM, SECTOR_MAP, VIRAL_SECTOR_KEYWORDS); `analytics_calendar` (BASE_DIR); `analytics_candidate` (BUCKET_SCOUT); `analytics_coinglass` (BASE_DIR); `analytics_decisions` (BASE_DIR); `analytics_demand` (BASE_DIR); `analytics_flatwatch` (BASE_DIR); `analytics_leaders` (ANOMALY_PATH, ANOMALY_RATIO_MIN, LEADERS_ARCHIVE_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, MIN_QUOTE_VOLUME_24H, PUMP_DONE_DROP, PUMP_DONE_H …); `analytics_metrics` (ANOMALY_WINDOW, FROZEN_MAX_CHANGE_PCT, FROZEN_TAIL_MIN, FROZEN_TAIL_PCT, LEADERS_PATH, MIN_BAR_FILL, MIN_HISTORY_DAYS, VOL_MEDIAN_WINDOW); `analytics_profile` (BASE_DIR, PROFILE_BOTTOM_DAYS, PROFILE_FUND_MIN, PROFILE_LEAD_PCT, PROFILE_LIQ_RATIO, PROFILE_LOW_WINDOW_D, PROFILE_MAX_DAYS, PROFILE_MAX_LEADERS …); `analytics_regime` (REGIME_BRANCH_BARS, REGIME_CURVE_BARS, REGIME_FLOW_BARS, REGIME_HURST_BARS, REGIME_PE_BARS); `analytics_reservoir` (BASE_DIR); `analytics_rr` (MIN_RR_TRADABLE); `analytics_scoring` (BUCKET_GOOD, BUCKET_SCOUT, BUCKET_STRONG, OBV_STRONG, RVOL_HOT, SURGE_STRONG); `analytics_stars` (LEADERS_PATH); `analytics_strategy` (MIN_RR_TRADABLE); `analytics_veto` (VETO_BLOCKING_SEVERITY, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD, VETO_MIN_SPOT_RATIO); `analytics_vortex` (BASE_DIR, OUTPUT_DIR, VORTEX_DAY_BARS, VORTEX_DIV_EPS, VORTEX_DIV_MIN_GAP, VORTEX_DIV_WINDOW, VORTEX_ENTRY_BARS, VORTEX_ENTRY_GAP …); `archive_intraday` (ARCHIVE_KEEP_DAYS, BASE_DIR); `backfill_gaps` (BASE_DIR); `backfill_intraday` (BACKFILL_BARS, BACKFILL_MIN_BARS, BASE_DIR); `binance_crowd` (BASE_DIR, BINANCE_FAPI); `binance_fetch` (BASE_DIR, BINANCE_FETCH_MAX_COINS, BINANCE_FETCH_THREADS); `bingx_trader` (BINGX_BOOKS, BINGX_FREEZE_AFTER_EDIT_MIN); `btc_pulse` (BASE_DIR, COINGLASS_ENABLED); `bubbles` (FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA); `cg_shot` (BASE_DIR, CG_SHOTS_KEEP); `coinglass_fetch` (BASE_DIR, CG_HEADROOM, CG_RPM); `core_binance` (BINANCE_FAPI, BINANCE_SPOT); `core_http` (HTTP_BACKOFF_BASE, HTTP_RETRIES, MAX_WORKERS, REQUEST_TIMEOUT, USER_AGENT, WEIGHT_CAPACITY, WEIGHT_PENALTY_SEC, WEIGHT_REFILL_PER_SEC …); `core_models` (MIN_RR_TRADABLE); `depth_fetch` (BASE_DIR, DEPTH_LIMIT, DEPTH_MAX_COINS, DEPTH_MID_PCT, DEPTH_MIN_WALL_USD, DEPTH_NEAR_PCT, DEPTH_RANGE_PCT, DEPTH_RISING_PCT …); `depth_tick` (BASE_DIR, BINANCE_FAPI, BINANCE_SPOT, DEPTH_LIMIT, DEPTH_SPOT, DEPTH_TICK_MIN_SNAPS, DEPTH_TICK_REMOVED_MIN_MIN, WEIGHT_SOFT_LIMIT); `fast_review` (BASE_DIR, FAST3_TG_REVIEW); `fast_server` (BASE_DIR, FAST_SERVER_PORT); `fast_state` (BASE_DIR, FAST3_FLIP_OI1H, FAST3_SES_EXIT_H, FAST3_SES_LATE_SKIP_MIN, FAST3_SES_WAIT_MIN, FAST3_SKIP_DAYS, FAST3_SPIKE_MINQ, FAST3_SPIKE_PCT …); `fast_tier` (BASE_DIR, FAST3_ADD_MAX_MOVE, FAST3_ALL_COINS, FAST3_BOARD_DEEP, FAST3_BOARD_FLAT, FAST3_B_SKIP, FAST3_CG_SHOTS, FAST3_CLIMAX_BAR …); `intraday_archive` (ARCHIVE_FILL_BACK_BARS, ARCHIVE_HEALTH_HOURS, ARCHIVE_MIN_COVER_PCT, BASE_DIR, BINANCE_FAPI); `junction_log` (BASE_DIR, JUNCTION_KLINES, JUNCTION_RECENT_BARS); `lab_junctions` (BASE_DIR, JUNCTION_ANSWER_BARS, JUNCTION_HIT_PCT, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR …); `lab_pick_top` (PICK_DELTA_NORM_X); `lab_scan` (BASE_DIR); `liq_stream` (BASE_DIR, LIQ_FLUSH_SEC, LIQ_KEEP_DAYS, LIQ_SOURCES); `live_day` (BASE_DIR); `market_bg` (BASE_DIR, BG_WINDOW_H, LEADER_FLOW_BOARD_UP_PCT, LEADER_FLOW_HOURS, PUMP_LEADERS_PATH); `market_bubbles` (BASE_DIR); `near_move` (BASE_DIR, FAST_AGAINST_BLOCKS_INFLOW, MANY_LEADERS_LIFT_BEFORE_H, MANY_LEADERS_MIN_VOL, MANY_LEADERS_N, MANY_LEADERS_PCT, OI_DRY_PCT, OI_DRY_PENALTY …); `oi_types` (BASE_DIR); `own_mm` (BASE_DIR, OWN_MM_MANUAL); `paper_book_base` (BASE_DIR); `pump_pot` (BASE_DIR); `render_accuracy` (FIRST_HOLD_PLACE, FIRST_HOLD_RUNS); `render_blocks` (MAX_SYMBOLS, MIN_QUOTE_VOLUME_24H, MIN_RR_TRADABLE, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD); `render_book` (BASE_DIR, BOOK_DAYS, BOOK_DEPOSIT, FAST3_SIZE, FIRST3_BE, FIRST3_PAUSE_H, FIRST3_SIZE, FIRST3_STREAK …); `render_coin` (COIN_KL_UP_BARS, COIN_MOMENT_POST_MIN, COIN_MOMENT_PRE_MIN, COIN_VX_WIN_BARS, FAST_BUBBLE_AFTER, FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA, FAST_END_OI_PCT …); `render_dashboard` (ANOMALY_PATH, LEADERS_PATH); `render_intro` (BASE_DIR, FIRST_HOLD_PLACE, FIRST_HOLD_RUNS, LEADER_STARS_MEDIAN_MIN, LEADER_STARS_MIN_UP, PUMP_LEADERS_PATH, SIGHT_BOARD_GATE, SIGHT_LEADER_BREAK_H …); `render_orbit` (ANOMALY_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, ORBIT_BG_SRC); `render_page` (REPORT_PATH); `reputation_cq` (BASE_DIR); `reservoir_fetch` (BASE_DIR); `run` (BASE_DIR, COINGLASS_ENABLED, COMMIT_MSG, EXCLUDE_TOKENS, FAST_PAUSE_MAX_SEC, FAST_PAUSE_RESUME_SEC, GIT_ADD_ALL_CHANGED, GIT_TIMEOUT_SEC …); `send_brief_email` (BASE_DIR, REPORT_PATH); `send_brief_telegram` (BASE_DIR, STARS_NEW_FUEL_H, STARS_NEW_ONLY); `sources_coinglass` (BASE_DIR); `sources_external` (BASE_DIR); `sources_hyperliquid` (BASE_DIR); `sources_storage` (LATEST_JSON, OUTPUT_DIR, RUNS_DIR, RUNS_KEEP); `spike_collector` (SPIKE_LOG_PCT, SPIKE_LOG_X); `stars_new` (BASE_DIR, STARS_NEW_FUEL_FUND_MIN, STARS_NEW_FUEL_FUND_ON, STARS_NEW_FUEL_H, STARS_NEW_FUEL_OI_MIN, STARS_NEW_OI5D_X, STARS_NEW_SKIP); `watchdog` (SPIKE_COLLECTOR_ENABLED)
+- кому нужен: `analytics_actionlog` (BASE_DIR); `analytics_bottom` (BASE_DIR, BOARD_END_MIN_COINS, BOARD_END_SHARE, BOTTOM_APPROACH_PCT, BOTTOM_BUBBLE_FRESH_4H, BOTTOM_BUBBLE_OI_PCT, BOTTOM_BUBBLE_SIGMA, BOTTOM_CHASE_PCT …); `analytics_buzz` (MEME_TICKER_HINTS, OBV_ACCUMULATION, RVOL_COOL, RVOL_HOT, RVOL_WARM, SECTOR_MAP, VIRAL_SECTOR_KEYWORDS); `analytics_calendar` (BASE_DIR); `analytics_candidate` (BUCKET_SCOUT); `analytics_coinglass` (BASE_DIR); `analytics_decisions` (BASE_DIR); `analytics_demand` (BASE_DIR); `analytics_flatwatch` (BASE_DIR); `analytics_leaders` (ANOMALY_PATH, ANOMALY_RATIO_MIN, LEADERS_ARCHIVE_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, MIN_QUOTE_VOLUME_24H, PUMP_DONE_DROP, PUMP_DONE_H …); `analytics_metrics` (ANOMALY_WINDOW, FROZEN_MAX_CHANGE_PCT, FROZEN_TAIL_MIN, FROZEN_TAIL_PCT, LEADERS_PATH, MIN_BAR_FILL, MIN_HISTORY_DAYS, VOL_MEDIAN_WINDOW); `analytics_profile` (BASE_DIR, PROFILE_BOTTOM_DAYS, PROFILE_FUND_MIN, PROFILE_LEAD_PCT, PROFILE_LIQ_RATIO, PROFILE_LOW_WINDOW_D, PROFILE_MAX_DAYS, PROFILE_MAX_LEADERS …); `analytics_regime` (REGIME_BRANCH_BARS, REGIME_CURVE_BARS, REGIME_FLOW_BARS, REGIME_HURST_BARS, REGIME_PE_BARS); `analytics_reservoir` (BASE_DIR); `analytics_rr` (MIN_RR_TRADABLE); `analytics_scoring` (BUCKET_GOOD, BUCKET_SCOUT, BUCKET_STRONG, OBV_STRONG, RVOL_HOT, SURGE_STRONG); `analytics_stars` (LEADERS_PATH); `analytics_strategy` (MIN_RR_TRADABLE); `analytics_veto` (VETO_BLOCKING_SEVERITY, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD, VETO_MIN_SPOT_RATIO); `analytics_vortex` (BASE_DIR, OUTPUT_DIR, VORTEX_DAY_BARS, VORTEX_DIV_EPS, VORTEX_DIV_MIN_GAP, VORTEX_DIV_WINDOW, VORTEX_ENTRY_BARS, VORTEX_ENTRY_GAP …); `archive_intraday` (ARCHIVE_KEEP_DAYS, BASE_DIR); `backfill_gaps` (BASE_DIR); `backfill_intraday` (BACKFILL_BARS, BACKFILL_MIN_BARS, BASE_DIR); `binance_crowd` (BASE_DIR, BINANCE_FAPI); `binance_fetch` (BASE_DIR, BINANCE_FETCH_MAX_COINS, BINANCE_FETCH_THREADS); `bingx_trader` (BINGX_BOOKS, BINGX_FREEZE_AFTER_EDIT_MIN); `btc_pulse` (BASE_DIR, COINGLASS_ENABLED); `bubbles` (FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA); `cg_shot` (BASE_DIR, CG_SHOTS_KEEP); `coinglass_fetch` (BASE_DIR, CG_HEADROOM, CG_RPM); `core_binance` (BINANCE_FAPI, BINANCE_SPOT); `core_http` (HTTP_BACKOFF_BASE, HTTP_RETRIES, MAX_WORKERS, REQUEST_TIMEOUT, USER_AGENT, WEIGHT_CAPACITY, WEIGHT_PENALTY_SEC, WEIGHT_REFILL_PER_SEC …); `core_models` (MIN_RR_TRADABLE); `depth_fetch` (BASE_DIR, DEPTH_LIMIT, DEPTH_MAX_COINS, DEPTH_MID_PCT, DEPTH_MIN_WALL_USD, DEPTH_NEAR_PCT, DEPTH_RANGE_PCT, DEPTH_RISING_PCT …); `depth_tick` (BASE_DIR, BINANCE_FAPI, BINANCE_SPOT, DEPTH_LIMIT, DEPTH_SPOT, DEPTH_TICK_MIN_SNAPS, DEPTH_TICK_REMOVED_MIN_MIN, WEIGHT_SOFT_LIMIT); `fast_review` (BASE_DIR, FAST3_TG_REVIEW); `fast_server` (BASE_DIR, FAST_SERVER_PORT); `fast_state` (BASE_DIR, FAST3_FLIP_OI1H, FAST3_SES_EXIT_H, FAST3_SES_LATE_SKIP_MIN, FAST3_SES_WAIT_MIN, FAST3_SKIP_DAYS, FAST3_SPIKE_MINQ, FAST3_SPIKE_PCT …); `fast_tier` (BASE_DIR, FAST3_ADD_MAX_MOVE, FAST3_ALL_COINS, FAST3_BOARD_DEEP, FAST3_BOARD_FLAT, FAST3_B_SKIP, FAST3_CG_SHOTS, FAST3_CLIMAX_BAR …); `intraday_archive` (ARCHIVE_FILL_BACK_BARS, ARCHIVE_HEALTH_HOURS, ARCHIVE_MIN_COVER_PCT, BASE_DIR, BINANCE_FAPI); `junction_log` (BASE_DIR, JUNCTION_KLINES, JUNCTION_RECENT_BARS); `lab_junctions` (BASE_DIR, JUNCTION_ANSWER_BARS, JUNCTION_HIT_PCT, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR …); `lab_pick_top` (PICK_DELTA_NORM_X); `liq_stream` (BASE_DIR, LIQ_FLUSH_SEC, LIQ_KEEP_DAYS, LIQ_SOURCES); `live_day` (BASE_DIR); `market_bg` (BASE_DIR, BG_WINDOW_H, LEADER_FLOW_BOARD_UP_PCT, LEADER_FLOW_HOURS, PUMP_LEADERS_PATH); `market_bubbles` (BASE_DIR); `near_move` (BASE_DIR, FAST_AGAINST_BLOCKS_INFLOW, MANY_LEADERS_LIFT_BEFORE_H, MANY_LEADERS_MIN_VOL, MANY_LEADERS_N, MANY_LEADERS_PCT, OI_DRY_PCT, OI_DRY_PENALTY …); `oi_types` (BASE_DIR); `own_mm` (BASE_DIR, OWN_MM_MANUAL); `paper_book_base` (BASE_DIR); `pump_pot` (BASE_DIR); `render_accuracy` (FIRST_HOLD_PLACE, FIRST_HOLD_RUNS); `render_blocks` (MAX_SYMBOLS, MIN_QUOTE_VOLUME_24H, MIN_RR_TRADABLE, VETO_FUNDING_ABS, VETO_MAX_ATR_PCT, VETO_MIN_OI_USD); `render_book` (BASE_DIR, BOOK_DAYS, BOOK_DEPOSIT, FAST3_SIZE, FIRST3_BE, FIRST3_PAUSE_H, FIRST3_SIZE, FIRST3_STREAK …); `render_coin` (COIN_KL_UP_BARS, COIN_MOMENT_POST_MIN, COIN_MOMENT_PRE_MIN, COIN_VX_WIN_BARS, FAST_BUBBLE_AFTER, FAST_BUBBLE_OI_PCT, FAST_BUBBLE_SIGMA, FAST_END_OI_PCT …); `render_dashboard` (ANOMALY_PATH, LEADERS_PATH); `render_intro` (BASE_DIR, FIRST_HOLD_PLACE, FIRST_HOLD_RUNS, LEADER_STARS_MEDIAN_MIN, LEADER_STARS_MIN_UP, PUMP_LEADERS_PATH, SIGHT_BOARD_GATE, SIGHT_LEADER_BREAK_H …); `render_orbit` (ANOMALY_PATH, LEADERS_MAX_AGE_DAYS, LEADERS_PATH, ORBIT_BG_SRC); `render_page` (REPORT_PATH); `reputation_cq` (BASE_DIR); `reservoir_fetch` (BASE_DIR); `run` (BASE_DIR, COINGLASS_ENABLED, COMMIT_MSG, EXCLUDE_TOKENS, FAST_PAUSE_MAX_SEC, FAST_PAUSE_RESUME_SEC, GIT_ADD_ALL_CHANGED, GIT_TIMEOUT_SEC …); `send_brief_telegram` (BASE_DIR, STARS_NEW_FUEL_H, STARS_NEW_ONLY); `sources_coinglass` (BASE_DIR); `sources_external` (BASE_DIR); `sources_hyperliquid` (BASE_DIR); `sources_storage` (LATEST_JSON, OUTPUT_DIR, RUNS_DIR, RUNS_KEEP); `spike_collector` (SPIKE_LOG_PCT, SPIKE_LOG_X); `stars_new` (BASE_DIR, STARS_NEW_FUEL_FUND_MIN, STARS_NEW_FUEL_FUND_ON, STARS_NEW_FUEL_H, STARS_NEW_FUEL_OI_MIN, STARS_NEW_OI5D_X, STARS_NEW_SKIP); `watchdog` (SPIKE_COLLECTOR_ENABLED)
 - запускают: `bingx_trader`
 - данные: anomaly_volume.json, index.html, latest.json, leaders.json, leaders_archive.json, pump_leaders.json, watch.json
 
@@ -59,8 +59,8 @@
 ### run
 Точка входа скринера.
 
-- берёт: `analytics_candidate`: build_candidate; `analytics_leaders`: pump_leaders, tracked_symbols, update_leaders; `analytics_manual`: mark_done, report; `analytics_pulse`: record; `balances_coinglass` (поздно): auto_update; `binance_crowd` (поздно): auto_update; `binance_fetch` (поздно): collect; `candle_gate` (поздно): INTERVAL_S, boundary, target, wait_binance, wait_closed; `coinglass_fetch` (поздно): collect; `config` (поздно): load; `core_binance` (поздно): KLINES_CACHE, get_futures_tickers; `core_config` (поздно): BASE_DIR, COINGLASS_ENABLED, COMMIT_MSG, EXCLUDE_TOKENS, FAST_PAUSE_MAX_SEC, FAST_PAUSE_RESUME_SEC, GIT_ADD_ALL_CHANGED, GIT_TIMEOUT_SEC, LAB_SCAN_HOUR, LIQ_STREAM_ENABLED, LOOP_INTERVAL_SEC, MAX_SYMBOLS …; `core_http`: log; `core_models`: Candidate, FunnelStage, RunSnapshot; `crowd_coinglass` (поздно): auto_update; `etf_coinglass` (поздно): auto_update; `forecast_diff` (поздно): write; `forecast_log` (поздно): record, score; `netflow_coinglass` (поздно): auto_update; `render_accuracy` (поздно): render_accuracy; `render_intro` (поздно): render_intro; `render_page` (поздно): build_pages; `reputation_cq` (поздно): build; `reservoir_fetch` (поздно): auto_update; `send_brief_email` (поздно): send_after_run; `send_brief_telegram` (поздно): send_after_run; `sources_hyperliquid` (поздно): collect_hyperliquid; `sources_storage`: compare_with_previous, save_snapshot, write_atomic; `unlocks_coinglass` (поздно): auto_update; `watchdog` (поздно): check; `whales_coinglass` (поздно): collect
-- запускает: `alts_schedule`, `analytics_bottom`, `archive_intraday`, `backfill_binance`, `backfill_gaps`, `backfill_intraday`, `btc_pulse`, `depth_fetch`, `depth_tick`, `entries_score`, `fast_tier`, `intraday_archive`, `junction_log`, `lab_scan`, `liq_log`, `liq_stream`, `market_bg`, `near_move`, `oi_types`, `render_journal`
+- берёт: `analytics_candidate`: build_candidate; `analytics_leaders`: pump_leaders, tracked_symbols, update_leaders; `analytics_manual`: mark_done, report; `analytics_pulse`: record; `balances_coinglass` (поздно): auto_update; `binance_crowd` (поздно): auto_update; `binance_fetch` (поздно): collect; `candle_gate` (поздно): INTERVAL_S, boundary, target, wait_binance, wait_closed; `coinglass_fetch` (поздно): collect; `config` (поздно): load; `core_binance` (поздно): KLINES_CACHE, get_futures_tickers; `core_config` (поздно): BASE_DIR, COINGLASS_ENABLED, COMMIT_MSG, EXCLUDE_TOKENS, FAST_PAUSE_MAX_SEC, FAST_PAUSE_RESUME_SEC, GIT_ADD_ALL_CHANGED, GIT_TIMEOUT_SEC, LIQ_STREAM_ENABLED, LOOP_INTERVAL_SEC, MAX_SYMBOLS, MAX_WORKERS …; `core_http`: log; `core_models`: Candidate, FunnelStage, RunSnapshot; `crowd_coinglass` (поздно): auto_update; `etf_coinglass` (поздно): auto_update; `forecast_log` (поздно): record, score; `netflow_coinglass` (поздно): auto_update; `render_accuracy` (поздно): render_accuracy; `render_intro` (поздно): render_intro; `render_page` (поздно): build_pages; `reputation_cq` (поздно): build; `reservoir_fetch` (поздно): auto_update; `send_brief_telegram` (поздно): send_after_run; `sources_hyperliquid` (поздно): collect_hyperliquid; `sources_storage`: compare_with_previous, save_snapshot, write_atomic; `unlocks_coinglass` (поздно): auto_update; `watchdog` (поздно): check; `whales_coinglass` (поздно): collect
+- запускает: `alts_schedule`, `analytics_bottom`, `archive_intraday`, `backfill_binance`, `backfill_gaps`, `backfill_intraday`, `btc_pulse`, `depth_fetch`, `depth_tick`, `entries_score`, `fast_tier`, `intraday_archive`, `junction_log`, `liq_log`, `liq_stream`, `market_bg`, `near_move`, `oi_types`, `render_journal`
 - запускают: `watchdog`
 - данные: _published.json, accuracy.html, alerts_sent.json, archive_state.json, book.json, coinglass_fetch.json, depth.json, fast_pause.json, fast_state.json, flow.html, galaxy_state.json, gaps.jsonl, index.html, intro.html, journal.html …
 
@@ -85,11 +85,6 @@
 
 - берёт: `paper_book_base` (поздно): ARCH, rows_of
 - кому нужен: `fast_tier` (coin_fon, fon)
-
-### bubble_bot
-Пузырь-бот v2 «FLOW-полигон» — виртуальный полигон трёх этапов.
-
-- данные: bubble_events.jsonl, bubble_manual.json, bubble_state.json, bubble_trades.jsonl, flow_watch.json
 
 ### bubbles
 ПУЗЫРИ ДЛЯ БЫСТРОГО БОТА И СБОРЩИКА (30.09, владелец «заведи и проверь, что и где работает, а что нет по монетам»).
@@ -147,11 +142,6 @@
 - кому нужен: `book_fon` (ARCH, rows_of); `fast_tier` (ARCH, rows_of)
 - данные: near_move.json
 
-### spike_report
-РАЗБОР ЖУРНАЛА ВСПЛЕСКОВ (29.09, spike_collector.py): исход за 1/2/4 ч по группам фона и по монетам. → output/spike_report.md
-
-- данные: spike_log.jsonl, spike_report.md
-
 ### stars_new
 ЗВЁЗДЫ «НОВЫЕ» (06.10.2026, владелец после RLC: «запиши это как главный признак для звёзд», «пусть все они будут в новых, все остальное
 
@@ -182,13 +172,13 @@
 Доступ к публичному API Binance: тикеры, свечи, funding, OI, спот.
 
 - берёт: `analytics_indicators` (поздно): bb_width_rank; `core_config`: BINANCE_FAPI, BINANCE_SPOT; `core_http`: RunCache, get_json
-- кому нужен: `analytics_candidate` (drop_symbol_cache); `analytics_intraday` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME); `analytics_leaders` (get_first_kline_ms, get_futures_tickers); `analytics_metrics` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate …); `analytics_vortex` (K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series); `backfill_gaps` (get_klines); `backfill_intraday` (get_klines, get_oi_history); `binance_fetch` (closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines); `btc_pulse` (get_oi_history, klines_1h, ohlcv); `depth_fetch`; `depth_tick` (get_futures_tickers, get_klines, get_open_interest); `detectors_dexe` (K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series); `detectors_flow` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE …); `detectors_flow_leverage` (get_funding_history, get_oi_history); `detectors_squeeze` (K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series); `detectors_taiko` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf …); `detectors_volume_surge` (K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series); `intraday_archive` (K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, get_klines, klines_30m_last); `lab_junctions` (get_klines); `lab_scan` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `liq_log` (get_oi_history, klines_1h, ohlcv); `near_move` (get_klines); `oi_types` (get_oi_history, klines_1h, ohlcv); `render_coin` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `render_dashboard` (get_btc_dominance); `render_orbit` (get_btc_context, get_btc_dominance); `run` (KLINES_CACHE, get_futures_tickers)
+- кому нужен: `analytics_candidate` (drop_symbol_cache); `analytics_intraday` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE, K_TRADES, K_VOLUME); `analytics_leaders` (get_first_kline_ms, get_futures_tickers); `analytics_metrics` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN_TIME, K_QUOTE_VOLUME, K_VOLUME, get_funding_rate …); `analytics_vortex` (K_CLOSE, K_HIGH, K_LOW, K_OPEN_TIME, klines_30m, series); `backfill_gaps` (get_klines); `backfill_intraday` (get_klines, get_oi_history); `binance_fetch` (closed_only, get_funding_rate, get_klines, get_oi_history, get_spot_klines); `btc_pulse` (get_oi_history, klines_1h, ohlcv); `depth_fetch`; `depth_tick` (get_futures_tickers, get_klines, get_open_interest); `detectors_dexe` (K_CLOSE, K_HIGH, K_LOW, K_QUOTE_VOLUME, klines_1h, series); `detectors_flow` (K_CLOSE, K_CLOSE_TIME, K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, K_QUOTE_VOLUME, K_TAKER_BUY_QUOTE …); `detectors_flow_leverage` (get_funding_history, get_oi_history); `detectors_squeeze` (K_CLOSE, K_QUOTE_VOLUME, get_funding_history, get_oi_history, get_spot_klines, klines_1d, series); `detectors_taiko` (K_CLOSE, K_HIGH, K_LOW, K_OPEN, K_QUOTE_VOLUME, klines_1d, klines_1w, klines_htf …); `detectors_volume_surge` (K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series); `intraday_archive` (K_HIGH, K_LOW, K_OPEN, K_OPEN_TIME, get_klines, klines_30m_last); `lab_junctions` (get_klines); `liq_log` (get_oi_history, klines_1h, ohlcv); `near_move` (get_klines); `oi_types` (get_oi_history, klines_1h, ohlcv); `render_coin` (K_HIGH, K_LOW, K_OPEN_TIME, get_klines); `render_dashboard` (get_btc_dominance); `render_orbit` (get_btc_context, get_btc_dominance); `run` (KLINES_CACHE, get_futures_tickers)
 
 ### core_http
 HTTP-слой: единая сессия, токен-бакет по весам, ретраи, кэш ответов.
 
 - берёт: `core_config`: HTTP_BACKOFF_BASE, HTTP_RETRIES, MAX_WORKERS, REQUEST_TIMEOUT, USER_AGENT, WEIGHT_CAPACITY, WEIGHT_PENALTY_SEC, WEIGHT_REFILL_PER_SEC, WEIGHT_SOFT_LIMIT
-- кому нужен: `analytics_flatwatch` (log); `analytics_leaders` (log); `analytics_unlocks` (log); `backfill_intraday` (log); `binance_crowd` (get_json); `bubbles` (get_json); `coinglass_fetch` (log); `core_binance` (RunCache, get_json); `fast_px` (get_json); `fast_review` (get_json); `fast_state` (get_json); `fast_tier` (get_json); `intraday_archive` (get_json); `liq_stream` (get_json); `render_page` (log); `render_voice` (log); `run` (log); `send_brief_email` (log); `send_brief_telegram` (log); `sources_coinglass` (log); `sources_hyperliquid` (log); `spike_collector` (get_json)
+- кому нужен: `analytics_flatwatch` (log); `analytics_leaders` (log); `analytics_unlocks` (log); `backfill_intraday` (log); `binance_crowd` (get_json); `bubbles` (get_json); `coinglass_fetch` (log); `core_binance` (RunCache, get_json); `fast_px` (get_json); `fast_review` (get_json); `fast_state` (get_json); `fast_tier` (get_json); `intraday_archive` (get_json); `liq_stream` (get_json); `render_page` (log); `render_voice` (log); `run` (log); `send_brief_telegram` (log); `sources_coinglass` (log); `sources_hyperliquid` (log); `spike_collector` (get_json)
 
 ### core_lock
 ЗАМОК ФАЙЛА (16.09). Журнал прогнозов переписывает forecasts.jsonl целиком (перевод старых строк в UTC,
@@ -210,13 +200,6 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 ВРЕМЯ ПРОЕКТА — ТОЛЬКО UTC (16.09, владелец: «никакой привязки ко времени машины и к константам: время
 
 - кому нужен: `analytics_calendar` (utc_today); `analytics_manual` (utc_today); `analytics_reservoir` (utc_today); `analytics_unlocks` (utc_today); `cg_shot` (msg_hm); `depth_tick` (msg_hm); `forecast_log` (utc_hm, utc_today, utc_today_iso); `render_coin` (row_dt, row_ts); `render_intro` (row_dt); `render_journal` (row_dt); `reservoir_fetch` (utc_today); `send_brief_telegram` (msg_now)
-
-### send_brief_email
-Письмо-рапорт прогона: бриф и группы зала на почту.
-
-- берёт: `core_config`: BASE_DIR, REPORT_PATH; `core_http`: log; `forecast_diff` (поздно): changes, text
-- кому нужен: `run` (send_after_run)
-- данные: brief.html, email_config.json, forecasts.jsonl, index.html, near_move.json, reputation.json
 
 ### send_brief_telegram
 Сводка прогона в Телеграм — брат send_brief_email, доставка другая.
@@ -262,12 +245,6 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 ШРИФТЫ И ФОН ЭКРАНА КНИГИ (16.09, из макета владельца bot_book_hud.html). Отдельным модулем, чтобы
 
 - кому нужен: `render_book` (HUD_CSS)
-
-### render_brief
-Сводка утра — ЛИСТАЛКА.
-
-- кому нужен: `render_page` (render_brief)
-- данные: REGIME_GATE.md
 
 ### render_card
 Карточка монеты. Вёрстка перенесена без изменений, добавлен блок вето.
@@ -333,7 +310,7 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 ### render_page
 Сборка документов отчёта.
 
-- берёт: `analytics_flatwatch` (поздно): collect_flow_watch; `analytics_portfolio`: portfolios; `analytics_stars`: build_stars; `balances_coinglass` (поздно): for_screens; `coinglass_fetch` (поздно): for_screens; `core_config`: REPORT_PATH; `core_http`: log; `core_models`: Candidate, RunSnapshot; `render_brief`: render_brief; `render_coin`: render_coin; `render_css`: CSS; `render_dashboard`: build_slices, render_dashboard_page; `render_orbit`: orbit_market; `render_podium`: render_podium; `render_scheme`: render_scheme; `render_shell`: build_shell; `render_voice` (поздно): render_voice; `unlocks_coinglass` (поздно): for_screens
+- берёт: `analytics_flatwatch` (поздно): collect_flow_watch; `analytics_portfolio`: portfolios; `analytics_stars`: build_stars; `balances_coinglass` (поздно): for_screens; `coinglass_fetch` (поздно): for_screens; `core_config`: REPORT_PATH; `core_http`: log; `core_models`: Candidate, RunSnapshot; `render_coin`: render_coin; `render_css`: CSS; `render_dashboard`: build_slices, render_dashboard_page; `render_orbit`: orbit_market; `render_podium`: render_podium; `render_scheme`: render_scheme; `render_shell`: build_shell; `render_voice` (поздно): render_voice; `unlocks_coinglass` (поздно): for_screens
 - кому нужен: `run` (build_pages)
 - данные: brief.html, coin.html, dashboard.html, index.html, podium.html
 
@@ -439,11 +416,11 @@ HTTP-слой: единая сессия, токен-бакет по весам,
 - кому нужен: `analytics_stars` (exit_watch)
 
 ### analytics_flatwatch
-Мост к пузырь-боту: список монет во флэте у дна.
+Список монет FLOW в файл output/flow_watch.json.
 
-- берёт: `analytics_flow` (поздно): case_key, case_of; `analytics_squeeze`: absorption_for, squeeze_for; `core_config`: BASE_DIR; `core_http`: log
+- берёт: `analytics_flow` (поздно): case_key, case_of; `core_config`: BASE_DIR; `core_http`: log
 - кому нужен: `render_page` (collect_flow_watch)
-- данные: flat_watch.json, flow_watch.json
+- данные: flow_watch.json
 
 ### analytics_flow
 FLOW · отбор, порядок и ключи семейства для потребителей отчёта.
@@ -578,7 +555,7 @@ FLOW · отбор, порядок и ключи семейства для по�
 Пульс-детекторы топлива: заряд, разряд, перегрев, поглощение.
 
 - берёт: `analytics_pulse`: PULSE_PATH
-- кому нужен: `analytics_flatwatch` (absorption_for, squeeze_for); `analytics_stars` (absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for)
+- кому нужен: `analytics_stars` (absorption_for, effort_state, squeeze_for, thin_float, wyckoff_test_for)
 
 ### analytics_stars
 Звёзды · данные для карты долгостроя. Один расчёт на два экрана.
@@ -702,12 +679,6 @@ Volume Surge Detector — 1D.
 - берёт: `core_binance`: K_CLOSE, K_OPEN, K_QUOTE_VOLUME, klines_1d, series
 - кому нужен: `analytics_candidate` (detect_volume_surge)
 
-### forecast_diff
-Что изменилось в прогнозах за ПОСЛЕДНИЙ прогон (03.09, просьба владельца:
-
-- кому нужен: `run` (write); `send_brief_email` (changes, text)
-- данные: output/forecast_changes.json, output/forecasts.jsonl
-
 ### lab_junctions
 ЛАБОРАТОРИЯ СТЫКОВ У ЛИДЕРОВ (16.09; владелец: «видно по индикаторам и переход между сессиями как основа и
 
@@ -809,13 +780,6 @@ Volume Surge Detector — 1D.
 - берёт: `analytics_regime`: REGIME_BRANCH_BARS, REGIME_HURST_BARS, measures; `core_config`: BASE_DIR, JUNCTION_KLINES, JUNCTION_RECENT_BARS; `core_lock` (поздно): locked; `lab_junctions`: BAR, JUNCTION_ANSWER_BARS, JUNCTION_KL_GAP, JUNCTION_LEAD_MIN, JUNCTION_LEAD_TOP, JUNCTION_NEAR_MIN, JUNCTION_PAIR, JUNCTION_TAIL_H, JUNCTION_VX_BARS, _jl, _read, answer …
 - запускают: `run`
 - данные: junction_log.jsonl, junction_state.json, near_move.json
-
-### lab_scan
-ПЕРЕБОР ЗАКОНОМЕРНОСТЕЙ БЕЗ ПОДСКАЗКИ (16.09; владелец: «ты же сам всё это можешь увидеть, почему видишь только
-
-- берёт: `core_binance` (поздно): K_HIGH, K_LOW, K_OPEN_TIME, get_klines; `core_config`: BASE_DIR
-- запускают: `run`
-- данные: near_move.json, windows.json
 
 ### liq_log
 Лог сбора ликвидности — одна строка на монету за прогон (техдолг Л, §8, 04.09).

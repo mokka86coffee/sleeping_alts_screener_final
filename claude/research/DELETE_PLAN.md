@@ -13,11 +13,11 @@
 10. Разовые скрипты claude/research (перед каждым grep по SCHEDULE.md и bot_test.sh): cg_review, cg_sheets, coin_watch, flush_bin_test,
     flush_cond_test, leader_break, mm_absorb, mm_absorb_alert, my_book, pump_ends, reentry_watch, sell_spike_alert, trade_facts, tv_collect,
     tv_footprint, tv_shot, utc_equiv, spikes/cg_signals, spikes/coll_cg.
-11. bot/bubble_bot.py.   12. ветка analytics_flatwatch.collect_flat_watch (flat_watch.json никто не читает).
+11. bot/bubble_bot.py.   12. СДЕЛАНО 03.12: ветка analytics_flatwatch.collect_flat_watch.
 13. bot/spike_report.py.  14. spike_collector.py + watchdog.py (строка сторожа) + core_config SPIKE_* (+bot).
-15. screener/jobs/lab_scan.py + run.py (шаг «Перебор окон», LAB_SCAN_HOUR) + core_config:550 (+bot).
-16. screener/jobs/junction_log.py + run.py + core_config:693–694 (+bot); lab_junctions и analytics_regime ОСТАЮТСЯ (книга).
-17. screener/forecast_diff.py, затем core/send_brief_email.py (почта не работала никогда) + вызовы в run.py.
+15. СДЕЛАНО 03.12: screener/jobs/lab_scan.py + run.py (шаг «Перебор окон», LAB_SCAN_HOUR) + core_config:550 (+bot).
+16. ЖДЁТ «да» (журнал читает ручной lab_junctions.py --journal; готовый коммит cd4147ee10 в ветке worktree-agent-aa1102e77deec46c3): screener/jobs/junction_log.py + run.py + core_config:693–694 (+bot); lab_junctions и analytics_regime ОСТАЮТСЯ (книга).
+17. СДЕЛАНО 03.12: screener/forecast_diff.py, затем core/send_brief_email.py (почта не работала никогда) + вызовы в run.py.
 18. depth_tick.py:47 (paper_first3 — файла нет) (+bot).   19. bot/book_fon.py:39 (paper_sight — модуля нет) (+bot).
 20. ветки render_book paper_end/crowd/fast/bottom/first3 (в BOOKS только paper_fast3 и paper_wake) (+bot).
 21. файлы данных, которые никто не читает, по одному (список в отчёте architect 01.12: корневые json/zip/csv, output/lab_*, spike_*, windows,

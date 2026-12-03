@@ -10,7 +10,7 @@
   2. модули разнесены по папкам core/, screener/, screener/jobs/, screener/sources/, bot/, render/;
   3. run.py, cq_scheduler, fast_tier запускают тела по путям в папках; project_paths.pth в .venv;
   4. прокладки в корне убраны, `project_paths.shim` удалён; в шапках перенесённых файлов — команды `.venv/bin/python <папка>/x.py`.
-  5. последние модули из корня разложены: ручные инструменты — в tools/ (в DIRS), send_brief_email — в core/, forecast_diff — в screener/.
+  5. последние модули из корня разложены: ручные инструменты — в tools/ (в DIRS), send_brief_email — в core/, forecast_diff — в screener/ (оба удалены 03.12).
 - Не начато: дубли, лишние зависимости и связи; удаление старых страниц и модулей (список ниже) — отдельной задачей.
 - **Push в run.py включён снова** (01.12, коммит af22ce91b4); раньше был выключен на время рефакторинга. Было: раскомментировать
   блок и перезапустить run.py.
@@ -100,7 +100,7 @@ bingx_trader, core_config, project_paths. Ручные инструменты �
 
 ```
 core/               общее: сеть, Binance API, модели, UTC, замки, хранение снимков, Телеграм, почта
-screener/           анализ монет внутри прогона: analytics_*, detectors_*, lab_junctions, forecast_diff
+screener/           анализ монет внутри прогона: analytics_*, detectors_*, lab_junctions
 screener/jobs/      шаги прогона отдельным процессом: near_move, market_bg, intraday_archive, depth_* …
 screener/sources/   сбор данных из сети: binance_fetch, binance_crowd, cryptoquant_fetch, *_coinglass (выключены)
 bot/                быстрый бот без цикла: книги, фон, пузыри, fast_state, разборы, own_mm, cg_shot
@@ -121,16 +121,16 @@ docs/               документы: FILES.md (опись модулей с 2
 
 В каждом .py корня и папок DIRS сразу после docstring — строка `# Слой: <слой> — <что за файл>`; смешанный файл помечен
 `(смешано: …)` — что в нём из чужого слоя. Слои: модель (получение и хранение данных), контроллер (расчёты), вид (HTML/SVG),
-вход (запускаемые процессы корня), бот (bot/*), служебное (настройки, пути, утилиты, tools/*). Всего 152 файла:
-контроллер 67, модель 31, вид 26, бот 13, вход 8, служебное 7.
+вход (запускаемые процессы корня), бот (bot/*), служебное (настройки, пути, утилиты, tools/*). Всего 146 файлов (после удалений 03.12):
+контроллер 65, модель 31, вид 24, бот 11, вход 8, служебное 7.
 
 - корень — вход 8, служебное 2
-- `core/` — модель 6, служебное 3, вид 2
-- `screener/` — контроллер 55
-- `screener/jobs/` — контроллер 12, модель 9
+- `core/` — модель 6, служебное 3, вид 1
+- `screener/` — контроллер 54
+- `screener/jobs/` — контроллер 11, модель 9
 - `screener/sources/` — модель 16
-- `bot/` — бот 13
-- `render/` — вид 24
+- `bot/` — бот 11
+- `render/` — вид 23
 - `tools/` — служебное 2
 
 Смешанные (кандидаты на вынос; в скобках — чужой слой внутри):
@@ -141,7 +141,6 @@ docs/               документы: FILES.md (опись модулей с 2
 - `run.py` — вход (модель — тикеры Binance; служебное — отправка в Телеграм)
 - `spike_collector.py` — вход (модель — запросы Binance и журнал всплесков)
 - `core/core_http.py` — модель (служебное — log для всех модулей)
-- `core/send_brief_email.py` — вид (служебное — отправка SMTP)
 - `core/send_brief_telegram.py` — вид (служебное — отправка в Телеграм)
 - `screener/analytics_leaders.py` — контроллер (модель — тикеры и первая свеча Binance)
 - `screener/analytics_vortex.py` — контроллер (модель — read_symbol тянет свечи Binance; вид — HTML-отчёт)
@@ -272,8 +271,8 @@ zsh claude/research/bot_test.sh                       # после любой п
 Страницы и генераторы: dashboard/brief/podium/index/journal.html, galaxy, lake, render_page (кроме сборки coin.html) и всё под ним.
 analytics только для страниц: analytics_stars, flatwatch, portfolio, actionlog, decisions, action, calendar, coinglass, demand,
 exit, flow, hyperliquid, link, permission, reservoir, rr, size, squeeze.
-Письма: send_brief_email (почта не работала никогда), forecast_diff. Coinglass (выключен флагом): *_coinglass, sources_coinglass.
-Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log, lab_scan,
+Письма: send_brief_email, forecast_diff — удалены 03.12. Coinglass (выключен флагом): *_coinglass, sources_coinglass.
+Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log (lab_scan удалён 03.12),
 spike_collector, spike_report, bubble_bot.
 Ловушки при удалении: render_report без build_pages выходит с False (intro/accuracy не соберутся); plots_live.json замёрзнет
 и перекроет прогнозы (forecast_log.live_map); fast_server `/` отдаёт galaxy.

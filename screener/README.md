@@ -31,7 +31,6 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 | `analytics_vortex` | быстрый вихрь на получасовках | analytics_pulse, near_move | — |
 | `analytics_profile` | профиль лидера для звёзд | render_intro | — |
 | `analytics_regime` | меры режима по получасовкам | render_book, junction_log | — |
-| `forecast_diff` | что изменилось в прогнозах за последний прогон: появился / сменился / осечка / снят | run | output/forecast_changes.json |
 | `lab_junctions` | стыки сессий у лидеров | render_book, analytics_profile, junction_log | — |
 | `detectors_dexe`, `detectors_taiko`, `detectors_squeeze`, `detectors_volume_surge` | отдельные детекторы | analytics_candidate | — |
 | `detectors_flow` + `detectors_flow_*` | семейство FLOW: диспетчер, ядро, контракт, пороги и подкейсы (churn, dormant, fuel, hidden, leverage, spring, taker) | analytics_candidate (через detectors_flow) | — |
@@ -39,7 +38,7 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 ## Только для старых страниц (на удаление потом, сейчас работают)
 
 Нужны лишь render_page/render_orbit/render_dashboard (dashboard, podium, brief, coin, index):
-`analytics_stars`, `analytics_flatwatch` (пишет output/flat_watch.json), `analytics_portfolio`, `analytics_actionlog`
+`analytics_stars`, `analytics_flatwatch` (пишет output/flow_watch.json), `analytics_portfolio`, `analytics_actionlog`
 (actions_log.jsonl), `analytics_decisions`, `analytics_action`, `analytics_calendar`, `analytics_coinglass`,
 `analytics_demand`, `analytics_exit`, `analytics_flow`, `analytics_hyperliquid`, `analytics_link`, `analytics_permission`,
 `analytics_reservoir`, `analytics_rr`, `analytics_size`, `analytics_squeeze`.

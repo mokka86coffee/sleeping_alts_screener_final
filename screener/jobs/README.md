@@ -10,7 +10,6 @@ reputation_cq и pump_pot — их импортируют). Правило: ша
 2. ждёт свой поток среза (screener/sources/binance_fetch), затем импортом: `reputation_cq.build` → `forecast_log.record/score`
 3. `liq_log.py --trim` (раз в сутки), затем веером разом: `liq_log.py --write` (если LIQ_LOG_ENABLED), `oi_types.py --write`, `btc_pulse.py --write`
 4. `intraday_archive.py --write` → `backfill_intraday.py`
-5. `lab_scan.py --days 30 --write` — раз в сутки, первый прогон после LAB_SCAN_HOUR UTC
 6. `depth_fetch.py --write`
 7. (проверка, что жив fast_tier.py --loop) → `junction_log.py --write`
 8. `archive_intraday.py --write` — раз в сутки
@@ -36,7 +35,6 @@ reputation_cq и pump_pot — их импортируют). Правило: ша
 | `btc_pulse` | срез биткоина | run | btc_pulse.json, btc_premium.jsonl, строка в liq_log.jsonl |
 | `intraday_archive` | строка на закрытую свечу по монете; долив и проверка | run; импорт — backfill_gaps | cq_v2/intraday/*.jsonl, archive_health.json |
 | `backfill_intraday` | дозабор истории новой монете | run | cq_v2/intraday/*.jsonl |
-| `lab_scan` | перебор окон по 30 дням | run | windows.json |
 | `depth_fetch` | стакан по первым, звёздам и книге | run; импорт — depth_tick | depth.json, book.json |
 | `depth_tick` | плиты стакана раз в 3 мин, тревоги в Телеграм | нить run.py --loop | depth_tick.json, depth_events.jsonl, depth_mcap.json, alerts_sent.json |
 | `junction_log` | журнал стыков и режима лидеров (ни один бот не читает) | run | junction_log.jsonl, junction_state.json |
