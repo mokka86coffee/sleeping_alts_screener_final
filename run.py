@@ -938,6 +938,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--done", metavar="КЛЮЧ",
                    help="отметить ручное дело сделанным: listing, reservoir, "
                         "unlocks, events, journal, predictions")
+    p.add_argument("--stop", action="store_true",
+                  help="погасить всё, что запускает прогон: сам прогон, быстрого бота, оба "
+                       "локальных сервера (8799, 8765), поток ликвидаций и их подпроцессы; "
+                       "новый прогон не запускается")
     p.add_argument("--no-git", action="store_true",
                   help="не публиковать результат в git")
     p.add_argument("--force-publish", action="store_true",
@@ -1517,10 +1521,8 @@ def run_once(args: argparse.Namespace) -> int:
     try:
         import core_config as _cc
         if getattr(_cc, "PAPER_FAST3_ENABLED", True):
-            _chk = subprocess.run(["pgrep", "-f", "fast_tier.py --loop"], capture_output=True, text=True)
-            if not (_chk.stdout or "").strip():
-                _lg = open(BASE_DIR / "output" / "fast_tier.log", "a")
-                subprocess.Popen([sys.executable, "fast_tier.py", "--loop"], cwd=BASE_DIR, stdout=_lg, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+            import watchdog as _wd
+            if _wd.ensure("fast_tier.py", log=lambda _s: None):
                 log("→ Трёхминутная ступень: запущена (fast_tier.py --loop, лог output/fast_tier.log)")
     except Exception as e:  # noqa: BLE001
         _issue("Трёхминутная ступень", f"{type(e).__name__}: {e}")
@@ -1839,32 +1841,8 @@ def run_once(args: argparse.Namespace) -> int:
 # проверка плит раз в три минуты»). Поток рядом с получасовым циклом, отдельного процесса нет: каждые три минуты
 # depth_tick.py — стакан по этим монетам, «съели / убрали» в телеграм. Шаг — подпроцессом, чтобы его сеть и кэши
 # не мешали прогону; сбой шага поток не роняет. Демон — Ctrl+C останавливает вместе с прогоном.
-# ЖИВОЙ ПОТОК ЛИКВИДАЦИЙ (26.09, владелец: «подключай поток ликвидаций Binance»): liq_stream.py — дочерний процесс, живёт всю
-# работу цикла, вывод в output/liq_stream.log; упал — перезапускается в начале следующего прогона; при выходе гасится (atexit).
-_LIQ_PROC: dict = {}
-
-
-def _start_liq_stream() -> None:
-    try:
-        from core_config import LIQ_STREAM_ENABLED
-    except ImportError:
-        LIQ_STREAM_ENABLED = True
-    if not LIQ_STREAM_ENABLED:
-        return
-    pr = _LIQ_PROC.get("p")
-    if pr is not None and pr.poll() is None:
-        return
-    try:
-        (BASE_DIR / "output").mkdir(exist_ok=True)
-        fh = open(BASE_DIR / "output" / "liq_stream.log", "a", encoding="utf-8")
-        _LIQ_PROC["p"] = subprocess.Popen([sys.executable, "liq_stream.py"], cwd=BASE_DIR, stdout=fh, stderr=subprocess.STDOUT)
-        if "atexit" not in _LIQ_PROC:
-            import atexit
-            atexit.register(lambda: (_LIQ_PROC.get("p") and _LIQ_PROC["p"].poll() is None and _LIQ_PROC["p"].terminate()))
-            _LIQ_PROC["atexit"] = True
-        log("→ Поток ликвидаций Binance: " + ("перезапущен" if pr is not None else "запущен") + " (output/liq_stream.log)")
-    except Exception as e:  # noqa: BLE001
-        _issue("Поток ликвидаций", f"{type(e).__name__}: {e}")
+# ЖИВОЙ ПОТОК ЛИКВИДАЦИЙ (26.09, владелец: «подключай поток ликвидаций Binance»): liq_stream.py, вывод в output/liq_stream.log.
+# С 04.12 его, как и остальное, поднимает и сторожит watchdog.py (единый запуск): упал — поднимется в течение минуты; гасит run.py --stop.
 
 
 def _pause_fast(on: bool) -> None:
@@ -1904,7 +1882,9 @@ def _start_depth_tick() -> None:
 
 
 # СТОРОЖ ПРОЦЕССОВ (29.09, владелец: «добавь в прогон, чтобы он проверял такие вещи и убивал лишние процессы, а нужные запускал, если их нет»):
-# раз в минуту нить смотрит liq_stream.py / fast_tier.py --loop / fast_server.py — нет копии: запускает, копий больше одной: гасит лишние (watchdog.py)
+# раз в минуту нить смотрит всё из watchdog.SERVICES (страницы 8799, fast_server.py, liq_stream.py, fast_tier.py --loop) — нет копии: запускает,
+# копий больше одной: гасит лишние, порт молчит три проверки подряд: перезапускает.
+# ЕДИНЫЙ ЗАПУСК (04.12, владелец: «перенеси все запуски со всеми проверками… в один run.py»): при старте цикла — _startup_all().
 def _start_watchdog() -> None:
     import threading
     try:
@@ -1919,19 +1899,39 @@ def _start_watchdog() -> None:
         while True:
             time.sleep(WATCHDOG_EVERY_S)
             try:
-                lp = _LIQ_PROC.get("p")
-                watchdog.check(act=True, keep_child_of=os.getpid() if lp is not None and lp.poll() is None else None, log=log)
+                watchdog.check(act=True, log=log)
             except Exception as e:  # noqa: BLE001
                 log(f"→ Сторож: {type(e).__name__}: {e}")
 
     threading.Thread(target=_loop, name="watchdog", daemon=True).start()
-    log(f"→ Сторож процессов: раз в {WATCHDOG_EVERY_S} с (liq_stream, fast_tier, fast_server: нет — запуск, лишние — гашу)")
+    log(f"→ Сторож процессов: раз в {WATCHDOG_EVERY_S} с (страницы 8799, fast_server, liq_stream, fast_tier: нет — запуск, лишние — гашу)")
+
+
+def _startup_all() -> None:
+    """Старт цикла: прежние копии прогона гасятся, затем по порядку с ожиданием портов поднимается всё из watchdog.SERVICES."""
+    try:
+        from core_config import WATCHDOG_ENABLED
+    except ImportError:
+        WATCHDOG_ENABLED = True
+    try:
+        import watchdog
+        watchdog.takeover(log=log)
+        if WATCHDOG_ENABLED:
+            watchdog.startup(log=log)
+        else:
+            log("→ Запуск: WATCHDOG_ENABLED = False — серверы, поток и бота не поднимаю и не сторожу")
+    except Exception as e:  # noqa: BLE001
+        _issue("Запуск процессов", f"{type(e).__name__}: {e}")
 
 
 # MAIN
 # ─────────────────────────────────────────────────────────────
 def main() -> int:
     args = parse_args()
+
+    if args.stop:                    # 04.12: погасить всё, что запускает прогон, и выйти
+        import watchdog
+        return 1 if watchdog.stop_all(log=log) else 0
 
     if not args.loop:
         return run_once(args)
@@ -1945,8 +1945,8 @@ def main() -> int:
     if getattr(args, "interval", None) and args.interval != interval:
         log(f"→ --interval {args.interval} больше не используется: цикл идёт по закрытию свечей")
     log("→ Режим цикла: по закрытию получасовых свечей · Ctrl+C для остановки")
+    _startup_all()
     _start_depth_tick()
-    _start_liq_stream()
     _start_watchdog()
     try:
         _nr = json.loads((BASE_DIR / "output" / "next_run.json").read_text(encoding="utf-8"))
@@ -1960,7 +1960,6 @@ def main() -> int:
     runs = 0
     while True:
         runs += 1
-        _start_liq_stream()          # упавший поток ликвидаций — поднять
         log(f"\n{'═' * 60}\n→ Прогон #{runs} · "
             f"{_utc(fmt='%d.%m.%Y %H:%M:%S')}\n{'═' * 60}")
 

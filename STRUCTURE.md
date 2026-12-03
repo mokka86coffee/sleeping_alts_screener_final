@@ -15,8 +15,8 @@
 - **Push в run.py включён снова** (01.12, коммит af22ce91b4); раньше был выключен на время рефакторинга. Было: раскомментировать
   блок и перезапустить run.py.
 - Откат: `git reset --hard pre-refactor-2811` (снесёт и незакоммиченные данные) или `git revert` коммитов по одному.
-- Открытое, не чинилось: на демо-счёте BingX 0,05 VST — зеркало с 20.11 не входит («нет маржи»); сервер 8799 ручной,
-  после перезагрузки сам не поднимется; в run.py нет замка от второго запуска.
+- Открытое, не чинилось: на демо-счёте BingX 0,05 VST — зеркало с 20.11 не входит («нет маржи»); с 04.12 сервер 8799
+  поднимает и сторожит прогон, второй запуск run.py --loop гасит прежний (watchdog.takeover).
 - Телеграм остаётся (core/send_brief_telegram, bot/cg_shot, отправки из fast_state, fast_review, run). Сейчас ничего не
   уходит (401): владелец сменил ключ бота. Новый токен кладётся в config/telegram_config.json.
 - Ключи config/*.json и bingx_config.json живут только на диске: в git их нет и класть не надо.
@@ -201,10 +201,18 @@ watchdog (из run.py) держит liq_stream, fast_tier, fast_server
 
 ```
 .venv/bin/python project_paths.py                    # только после пересоздания .venv
-.venv/bin/python run.py --loop                        # медленный бот; сам поднимает liq_stream, depth_tick (нить),
-                                                      # сторожа, а через него fast_tier --loop и fast_server (8765)
-python3 -m http.server 8799 --bind 127.0.0.1          # из корня: intro, accuracy, book, flow (ручной, сам не поднимется)
+.venv/bin/python run.py --loop                        # ЕДИНЫЙ ЗАПУСК (04.12): гасит прежние копии прогона, по порядку
+                                                      # поднимает и ждёт: страницы 8799 → сайт бота 8765 → liq_stream →
+                                                      # fast_tier --loop; дальше сторож раз в минуту (нет — запуск, лишние —
+                                                      # гасит, порт молчит 3 проверки — перезапуск), depth_tick (нить), прогоны
+.venv/bin/python run.py --stop                        # погасить ВСЁ, что запускает прогон (прогон, бот, оба сервера, поток,
+                                                      # подпроцессы); посторонние python в папке только показывает
+.venv/bin/python watchdog.py                          # что запущено (ничего не трогает)
 ```
+
+Таблица служб и порядок — watchdog.py (SERVICES). Ctrl+C в прогоне остальное не гасит — для этого --stop.
+НЕ УДАЛЯТЬ И НЕ ПЕРЕНОСИТЬ (владелец): claude/research/rules.md (правила бота R1–R88), claude/research/fast_bot_strategies.md,
+hickery-dickery-clock.html, archive/html/* (дизайны).
 
 fast_px запускает fast_state; spike_collector выключен. Перед kill — смотреть PID: 8765 — fast_server владельца.
 
