@@ -3,13 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    /* Light mode for touch devices: fewer repaints. Force with ?lite, switch off with ?full. */
-    (function () {
-      var q = location.search, lite = /[?&]lite\b/.test(q) || (!/[?&]full\b/.test(q) && window.matchMedia && matchMedia('(pointer: coarse)').matches);
-      if (lite) document.documentElement.classList.add('lite');
-    })();
-  </script>
   <title>Clock</title>
 
   <!-- Layout utilities (plain CSS replacing the Tailwind CDN script; same class names) -->
@@ -493,30 +486,34 @@
     @media (prefers-reduced-motion: reduce) { .coin-slide { transition: opacity .3s ease; transform: none !important; } }
   </style>
   <style>
-    #bg-line { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .8;
+    #bg-line { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .8; will-change: transform;
       -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.35), #000 22%, #000 78%, rgba(0,0,0,.35)); mask: linear-gradient(90deg, rgba(0,0,0,.35), #000 22%, #000 78%, rgba(0,0,0,.35)); }
     #bg-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
     .bg-glow { stroke: #ff473e; stroke-width: 12; opacity: .2; filter: url(#bg-blur); }
     .bg-core { stroke: #e2372e; stroke-width: 1.3; opacity: .7; }
     .bg-hot { stroke: #ff9d94; stroke-width: 1.9; filter: url(#bg-hot); }
-    .bg-spark { stroke: #fff; stroke-width: 2.4; filter: url(#bg-hot); stroke-dasharray: 26 1000; stroke-dashoffset: 1026; animation: bg-run 14s linear infinite; }
-    @keyframes bg-run { to { stroke-dashoffset: 0; } }
-    .bg-ring { fill: none; stroke: #ff473e; stroke-width: 1.3; filter: url(#bg-hot); transform-box: fill-box; transform-origin: center; animation: bg-ring 4.5s ease-in-out infinite; }
+    /* moving parts live outside the SVG, so the blurred line is painted once and never again */
+    #bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: .8; }
+    .bg-ride { position: absolute; left: 0; top: 0; width: 30px; height: 2.6px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 45%, #fff); box-shadow: 0 0 8px 2px rgba(255,190,180,.75);
+      offset-rotate: auto; offset-distance: 0%; animation: bg-ride 14s linear infinite; will-change: offset-distance, transform, opacity; }
+    @keyframes bg-ride { 0% { offset-distance: 0%; opacity: .25; } 14% { opacity: 1; } 86% { opacity: 1; } 100% { offset-distance: 100%; opacity: .25; } }
+    .bg-ring { position: absolute; width: 34px; height: 13px; margin: -6.5px 0 0 -17px; border-radius: 50%; border: 1.3px solid #ff473e; box-shadow: 0 0 9px rgba(255,71,62,.75), inset 0 0 6px rgba(255,71,62,.3);
+      animation: bg-ring 4.5s ease-in-out infinite; will-change: transform, opacity; }
     @keyframes bg-ring { 50% { transform: scale(1.18); opacity: .55; } }
+    /* second hand layers */
+    .clock-stage .sec-layer, .sec-off, .sec-spin, .sec-layer svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .sec-layer { pointer-events: none; }
+    .sec-layer svg { overflow: visible; display: block; }
+    .sec-off { transform: translate(.59%, .96%); }                       /* the shadow falls to the bottom-right, like the SVG one did */
+    .sec-shadow { filter: blur(3px); opacity: .55; }                      /* blur looks the same at any angle, so it is rasterised once */
+    .sec-spin { animation: sec-spin 60s linear infinite; animation-delay: var(--sec-delay, 0s); will-change: transform; }
+    @keyframes sec-spin { to { transform: rotate(360deg); } }
     .bg-dot { fill: #ffe3de; filter: url(#bg-hot); }
-    @media (prefers-reduced-motion: reduce) { .bg-spark { animation: none; opacity: 0; } .bg-ring { animation: none; } }
-  </style>
-  <style>
-    /* light mode: drop what forces a full repaint every frame or is costly on a tablet GPU */
-    html.lite .bg-spark { display: none; }
-    html.lite .bg-ring { animation: none; }
-    html.lite .task-pop, html.lite .readout-pill { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    html.lite .task-pop { background: rgba(12,13,15,.82); }
-    html.lite .coin-big span { filter: drop-shadow(5px 8px 6px rgba(0,0,0,.6)); }
-    html.lite body::before { display: none; }
+    @media (prefers-reduced-motion: reduce) { .bg-ride { display: none; } .bg-ring { animation: none; } }
   </style>
 </head>
 <body class="dash-body">
+  <div id="bg-fx" aria-hidden="true"><i class="bg-ride"></i></div>
   <!-- Background: one jagged red line across the wall with hot spots, nodes and a slow travelling spark -->
   <svg id="bg-line" aria-hidden="true">
     <defs>
@@ -524,7 +521,7 @@
       <filter id="bg-hot" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       <linearGradient id="bg-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe3de" stop-opacity=".75" /><stop offset="1" stop-color="#ffe3de" stop-opacity="0" /></linearGradient>
     </defs>
-    <path class="bg-glow" /><path class="bg-core" /><path class="bg-hot" /><path class="bg-spark" pathLength="1000" />
+    <path class="bg-glow" /><path class="bg-core" /><path class="bg-hot" />
     <g class="bg-nodes"></g>
   </svg>
 
@@ -829,7 +826,7 @@
         <!-- =================================================================
              LAYER 6: Second Hand (Sleek Sweeping Coral-Red Needle)
              ================================================================= -->
-        <g filter="url(#second-hand-shadow)">
+        <g filter="url(#second-hand-shadow)" style="display:none">
           <g id="second-hand-group" transform="rotate(0 340 340)">
             <line
               x1="340"
@@ -853,7 +850,13 @@
           <circle cx="339.2" cy="339.2" r="0.7" fill="#dcdee4" opacity="0.75" />
         </g>
       </svg>
-          </div>
+      <!-- Second hand as separate layers: a blurred copy for the shadow, the hand, and the pivot on top. Rotation is a CSS animation. -->
+      <div class="sec-layer" id="sec-layer" aria-hidden="true">
+        <div class="sec-off"><div class="sec-spin sec-shadow"><svg viewBox="0 0 680 680"><line x1="340" y1="392" x2="340" y2="116" stroke="#060708" stroke-width="2.8" stroke-linecap="round" /></svg></div></div>
+        <div class="sec-spin"><svg viewBox="0 0 680 680"><line x1="340" y1="392" x2="340" y2="116" stroke="#ff473e" stroke-width="2.3" stroke-linecap="round" /></svg></div>
+        <svg viewBox="0 0 680 680"><circle cx="340" cy="340" r="6.4" fill="#1b1c1f" opacity="0.58" /><circle cx="340" cy="340" r="5.1" fill="#ff473e" /><circle cx="340" cy="340" r="2.3" fill="#222327" /><circle cx="339.2" cy="339.2" r="0.7" fill="#dcdee4" opacity="0.75" /></svg>
+      </div>
+    </div>
 
     <!-- Subtle Digital Readout & Guides Toggle Control Bar -->
     <div class="control-bar flex flex-wrap items-center justify-center gap-3 px-2">
@@ -1175,8 +1178,7 @@
        * Main animation loop driven by requestAnimationFrame for silky-smooth
        * real-time hand sweeps and continuous hour-disc rotation.
        */
-      const LITE = document.documentElement.classList.contains('lite');
-      let liteLastSecond = -1;
+      let lastDrawnSecond = -1;
 
       function updateClock() {
         try {
@@ -1184,9 +1186,11 @@
           const hours = now.getHours();
           const minutes = now.getMinutes();
           const seconds = now.getSeconds();
-          // light mode: the shadowed hands are redrawn once a second instead of every frame
-          if (LITE) { if (seconds === liteLastSecond) { requestAnimationFrame(updateClock); return; } liteLastSecond = seconds; }
-          const milliseconds = LITE ? 0 : now.getMilliseconds();
+          // The filtered SVG (disc, minute hand, shadows) is redrawn once a second; the sweeping second hand
+          // lives in its own layer (.sec-layer) and is moved by the compositor, so nothing is repainted per frame.
+          if (seconds === lastDrawnSecond) { requestAnimationFrame(updateClock); return; }
+          lastDrawnSecond = seconds;
+          const milliseconds = 0;
 
           const displayHour12 = hours % 12 === 0 ? 12 : hours % 12;
 
@@ -1214,10 +1218,6 @@
           minuteHandGroup.setAttribute(
             'transform',
             `rotate(${minuteAngle.toFixed(4)} ${CENTER} ${CENTER})`
-          );
-          secondHandGroup.setAttribute(
-            'transform',
-            `rotate(${secondAngle.toFixed(4)} ${CENTER} ${CENTER})`
           );
 
           // Update active hour emphasis, active minute bezel tick, and digital pill
@@ -1469,6 +1469,8 @@
         }
         var d = 'M' + pts.map(function (q) { return q.join(' '); }).join(' L');
         for (var k = 0; k < paths.length; k++) paths[k].setAttribute('d', d);
+        var fx = document.getElementById('bg-fx'), ride = fx.querySelector('.bg-ride'); ride.style.offsetPath = "path('" + d + "')";
+        Array.prototype.slice.call(fx.querySelectorAll('.bg-ring')).forEach(function (r0) { fx.removeChild(r0); });
         // bright stretches at fixed places along the line
         var len = paths[1].getTotalLength(), dash = [], pos = 0;
         [[.06, .035], [.2, .012], [.31, .05], [.47, .015], [.6, .04], [.77, .02], [.88, .045]].forEach(function (h) {
@@ -1481,11 +1483,26 @@
           var q = paths[1].getPointAtLength(len * f), bh = [70, 96, 120, 150][j];
           function el(name, attrs) { var e = document.createElementNS(NS, name); for (var a in attrs) e.setAttribute(a, attrs[a]); nodesG.appendChild(e); return e; }
           el('rect', { x: q.x - .7, y: q.y - bh, width: 1.4, height: bh, fill: 'url(#bg-beam)' });
-          el('ellipse', { cx: q.x, cy: q.y, rx: 17, ry: 6.5, 'class': 'bg-ring', style: 'animation-delay:' + (-j * 1.4) + 's' });
+          var ring = document.createElement('div'); ring.className = 'bg-ring'; ring.style.left = q.x + 'px'; ring.style.top = q.y + 'px'; ring.style.animationDelay = (-j * 1.4) + 's'; fx.appendChild(ring);
           el('circle', { cx: q.x, cy: q.y, r: 2.6, 'class': 'bg-dot' });
         });
       }
       var t = 0; build(); window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
+    })();
+  </script>
+  <script>
+    /* Second hand: start the 60-second spin at the right angle, and resync when the tab becomes visible again. */
+    (function syncSecondHand() {
+      var layer = document.getElementById('sec-layer'), spins = layer.querySelectorAll('.sec-spin');
+      function sync() {
+        var d = new Date(), delay = -(d.getSeconds() + d.getMilliseconds() / 1000);
+        for (var i = 0; i < spins.length; i++) spins[i].style.animationName = 'none';
+        void layer.offsetWidth;                                   // restart the animation
+        layer.style.setProperty('--sec-delay', delay.toFixed(3) + 's');
+        for (var j = 0; j < spins.length; j++) spins[j].style.animationName = '';
+      }
+      sync(); document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+      setInterval(sync, 10 * 60 * 1000);                          // guard against slow drift
     })();
   </script>
 </body>
