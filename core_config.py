@@ -689,8 +689,6 @@ JUNCTION_VX_BARS = 3              # вортекс «давят» — линия
 JUNCTION_KL_GAP = 36              # клингер — пики одного хода не дальше N баров
 JUNCTION_PAIR = 4                 # «оба» — вортекс и клингер не дальше N баров
 JUNCTION_HIT_PCT = 2.0            # попадание — ход в сторону сигнала за 12 ч, %
-JUNCTION_RECENT_BARS = 4          # журнал берёт сигналы последних N баров (прогон мог опоздать)
-JUNCTION_KLINES = 320             # получасовок биржи на монету
 # МЕРЫ РЕЖИМА (16.09, analytics_regime.py): окна в получасовках
 REGIME_HURST_BARS = 96
 REGIME_FLOW_BARS = 48
