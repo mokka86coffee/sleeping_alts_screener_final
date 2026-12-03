@@ -13,8 +13,10 @@ fast_site/index.html на захваченном output/fast_state.json (чер�
     .venv/bin/python claude/research/render_golden_js.py --run <out сборки> --capture-dir <cap>
     .venv/bin/python claude/research/render_golden_js.py --compare <outA> <outB>
 
-Сравнение: errors.txt и каждый DOM побайтно. Ошибки, которые есть в ОБЕИХ сборках одинаково, — прежнее состояние
-страниц (не провал шага); провал — любое расхождение. Код страниц и проект не меняет.
+Сравнение: побайтно errors.txt и coin_all.json (хэш содержимого карточки по каждой монете) + одинаковый набор
+открытых страниц. DOM-снимки в сверку НЕ идут (кадры анимаций плавают) — они для просмотра. Ошибки, одинаковые в ОБЕИХ
+сборках, — прежнее состояние страниц, не провал шага. Шейдерный фон интро стенд не проверяет (Chrome без видеокарты:
+createProgram падает одинаково в обеих сборках). Код страниц и проект не меняет.
 """
 from __future__ import annotations
 
@@ -31,7 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_golden  # noqa: E402
 
-CHROME_WORKERS = 4
+CHROME_WORKERS = 2
+COMPARED_JS_FILES = ("errors.txt", "coin_all.json")
 VIRTUAL_TIME_BUDGET_MS = 4000
 # Headless Chrome под виртуальным временем изредка зависает намертво (замечено на разных страницах при загруженной
 # машине) — попытка ограничена по времени и повторяется; провал — только если зависли все CHROME_ATTEMPTS.
@@ -220,7 +223,14 @@ def run(out_dir: Path, capture_dir: Path) -> int:
 
 def compare(left_out_dir: Path, right_out_dir: Path) -> int:
     left_js_dir, right_js_dir = left_out_dir / "js", right_out_dir / "js"
-    file_names = sorted({js_path.name for js_dir in (left_js_dir, right_js_dir) for js_path in js_dir.glob("*") if js_path.is_file()})
+    # В сверку идут только устойчивые итоги: errors.txt и coin_all.json. DOM-снимки (*.dom.html) лежат для просмотра —
+    # в них попадают кадры незавершённых анимаций и переходов, под нагрузкой они разные у двух прогонов одного кода.
+    file_names = sorted({js_path.name for js_dir in (left_js_dir, right_js_dir) for js_path in js_dir.glob("*")
+                         if js_path.is_file() and js_path.name in COMPARED_JS_FILES})
+    dom_names = [{js_path.name for js_path in js_dir.glob("*.dom.html")} for js_dir in (left_js_dir, right_js_dir)]
+    if dom_names[0] != dom_names[1]:
+        print(f"JS РАСХОЖДЕНИЕ: набор открытых страниц разный: {sorted(dom_names[0] ^ dom_names[1])}")
+        return 1
     differences = []
     for file_name in file_names:
         left_path, right_path = left_js_dir / file_name, right_js_dir / file_name

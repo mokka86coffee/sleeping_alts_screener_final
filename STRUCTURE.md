@@ -217,7 +217,7 @@ fast_px запускает fast_state; spike_collector выключен. Пер�
 .venv/bin/python claude/research/config_names_check.py # каждое имя из core_config существует (храповик KNOWN_MISSING:
                                                       # 20 имён на 02.12 едут на умолчании); 0 — новых нет
 .venv/bin/python claude/research/render_golden.py ... # стенд страниц: папки кода из project_paths.DIRS проверяемого кода; сборку ведёт сам run.render_report
-.venv/bin/python claude/research/render_golden_js.py --run <сборка> --capture-dir <cap>   # JS: ошибки скриптов всех страниц, карточка по всем монетам, орбита; --compare <A> <B>
+.venv/bin/python claude/research/render_golden_js.py --run <сборка> --capture-dir <cap>   # JS: ошибки скриптов всех страниц + карточка по всем монетам (хэш содержимого) + орбита; --compare <A> <B> сверяет errors.txt и coin_all.json
 .venv/bin/python claude/research/test_time_utc.py     # время только UTC во всём рабочем коде
 .venv/bin/python claude/research/module_map.py        # пересобрать MODULES.md после переноса
 zsh claude/research/bot_test.sh                       # после любой правки кода бота (ходит в сеть, ~15 мин)
@@ -246,6 +246,7 @@ zsh claude/research/bot_test.sh                       # после любой п
 | fast_site/index.html | орбита бота, данные по сокету из output/fast_state.json | статичная; данные — fast_server | 8765 `/index.html` (`/` отдаёт galaxy.html) |
 | flow.html?coin=<монета> | экран-поток монеты; рисунки output/flow/<монета>.svg | run → render/make_flow | 8799 |
 | coin.html (+ #SYM) | ГЛАВНАЯ карточка монеты: весь функционал медленного бота; открывается из орбиты intro по клику на звезду | run → render/render_page → render_coin | 8799 |
+| hickery-dickery-clock.html | страница владельца «Clock» (добавлена им 03.12, написана вручную): часы и цены монет прямо из браузера (Binance, Bybit); боты и рендер её не собирают и не читают | никто — статичный файл, НЕ удалять и не переносить | 8799, GitHub Pages `/hickery-dickery-clock` |
 | dashboard/brief/podium/index/journal.html | старые страницы (на удаление потом) | run → render/render_page, render_journal | 8799 |
 
 ### История экранов (со слов владельца 01.12, сверено с кодом)
