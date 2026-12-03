@@ -121,13 +121,13 @@ docs/               документы: FILES.md (опись модулей с 2
 
 В каждом .py корня и папок DIRS сразу после docstring — строка `# Слой: <слой> — <что за файл>`; смешанный файл помечен
 `(смешано: …)` — что в нём из чужого слоя. Слои: модель (получение и хранение данных), контроллер (расчёты), вид (HTML/SVG),
-вход (запускаемые процессы корня), бот (bot/*), служебное (настройки, пути, утилиты, tools/*). Всего 146 файлов (после удалений 03.12):
-контроллер 65, модель 31, вид 24, бот 11, вход 8, служебное 7.
+вход (запускаемые процессы корня), бот (bot/*), служебное (настройки, пути, утилиты, tools/*). Всего 145 файлов (после удалений 03.12):
+контроллер 64, модель 31, вид 24, бот 11, вход 8, служебное 7.
 
 - корень — вход 8, служебное 2
 - `core/` — модель 6, служебное 3, вид 1
 - `screener/` — контроллер 54
-- `screener/jobs/` — контроллер 11, модель 9
+- `screener/jobs/` — контроллер 10, модель 9
 - `screener/sources/` — модель 16
 - `bot/` — бот 11
 - `render/` — вид 23
@@ -272,7 +272,7 @@ zsh claude/research/bot_test.sh                       # после любой п
 analytics только для страниц: analytics_stars, flatwatch, portfolio, actionlog, decisions, action, calendar, coinglass, demand,
 exit, flow, hyperliquid, link, permission, reservoir, rr, size, squeeze.
 Письма: send_brief_email, forecast_diff — удалены 03.12. Coinglass (выключен флагом): *_coinglass, sources_coinglass.
-Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, junction_log (lab_scan удалён 03.12),
+Прочее: sources_hyperliquid, reservoir_fetch, alts_schedule, backfill_binance, (junction_log и lab_scan удалены 03.12),
 spike_collector, spike_report, bubble_bot.
 Ловушки при удалении: render_report без build_pages выходит с False (intro/accuracy не соберутся); plots_live.json замёрзнет
 и перекроет прогнозы (forecast_log.live_map); fast_server `/` отдаёт galaxy.

@@ -47,7 +47,6 @@ JOB_STEPS = [
     ("intraday_archive", ["screener/jobs/intraday_archive.py", "--write"]),
     ("backfill_intraday", ["screener/jobs/backfill_intraday.py"]),
     ("depth_fetch", ["screener/jobs/depth_fetch.py", "--write"]),
-    ("junction_log", ["screener/jobs/junction_log.py", "--write"]),
     ("archive_intraday", ["screener/jobs/archive_intraday.py", "--write"]),
     ("intraday_archive_fill", ["screener/jobs/intraday_archive.py", "--fill"]),
     ("intraday_archive_health", ["screener/jobs/intraday_archive.py", "--health"]),

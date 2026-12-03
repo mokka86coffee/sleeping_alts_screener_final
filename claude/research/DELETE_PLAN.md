@@ -16,7 +16,7 @@
 11. bot/bubble_bot.py.   12. СДЕЛАНО 03.12: ветка analytics_flatwatch.collect_flat_watch.
 13. bot/spike_report.py.  14. spike_collector.py + watchdog.py (строка сторожа) + core_config SPIKE_* (+bot).
 15. СДЕЛАНО 03.12: screener/jobs/lab_scan.py + run.py (шаг «Перебор окон», LAB_SCAN_HOUR) + core_config:550 (+bot).
-16. ЖДЁТ «да» (журнал читает ручной lab_junctions.py --journal; готовый коммит cd4147ee10 в ветке worktree-agent-aa1102e77deec46c3): screener/jobs/junction_log.py + run.py + core_config:693–694 (+bot); lab_junctions и analytics_regime ОСТАЮТСЯ (книга).
+16. СДЕЛАНО 03.12 по «да» владельца (lab_junctions.py --journal теперь читает застывший журнал): screener/jobs/junction_log.py + run.py + core_config:693–694 (+bot); lab_junctions и analytics_regime ОСТАЮТСЯ (книга).
 17. СДЕЛАНО 03.12: screener/forecast_diff.py, затем core/send_brief_email.py (почта не работала никогда) + вызовы в run.py.
 18. depth_tick.py:47 (paper_first3 — файла нет) (+bot).   19. bot/book_fon.py:39 (paper_sight — модуля нет) (+bot).
 20. СДЕЛАНО 03.12 (ветки по stem; ветки по book/rule оставлены, комментарий в шаблоне про paper_end — отдельным шагом): ветки render_book paper_end/crowd/fast/bottom/first3 (в BOOKS только paper_fast3 и paper_wake) (+bot).

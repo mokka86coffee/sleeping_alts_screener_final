@@ -30,8 +30,8 @@ klinger, levels, liqmap, unlocks, leaders) → детекторы (`detectors_*`
 | `analytics_manual` (+`analytics_manual_fields`) | ручные дела со сроками (`run.py --done КЛЮЧ`) | run | manual_state.json |
 | `analytics_vortex` | быстрый вихрь на получасовках | analytics_pulse, near_move | — |
 | `analytics_profile` | профиль лидера для звёзд | render_intro | — |
-| `analytics_regime` | меры режима по получасовкам | render_book, junction_log | — |
-| `lab_junctions` | стыки сессий у лидеров | render_book, analytics_profile, junction_log | — |
+| `analytics_regime` | меры режима по получасовкам | render_book | — |
+| `lab_junctions` | стыки сессий у лидеров | render_book, analytics_profile | — |
 | `detectors_dexe`, `detectors_taiko`, `detectors_squeeze`, `detectors_volume_surge` | отдельные детекторы | analytics_candidate | — |
 | `detectors_flow` + `detectors_flow_*` | семейство FLOW: диспетчер, ядро, контракт, пороги и подкейсы (churn, dormant, fuel, hidden, leverage, spring, taker) | analytics_candidate (через detectors_flow) | — |
 

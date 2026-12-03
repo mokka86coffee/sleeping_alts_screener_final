@@ -11,7 +11,7 @@ reputation_cq и pump_pot — их импортируют). Правило: ша
 3. `liq_log.py --trim` (раз в сутки), затем веером разом: `liq_log.py --write` (если LIQ_LOG_ENABLED), `oi_types.py --write`, `btc_pulse.py --write`
 4. `intraday_archive.py --write` → `backfill_intraday.py`
 6. `depth_fetch.py --write`
-7. (проверка, что жив fast_tier.py --loop) → `junction_log.py --write`
+7. (проверка, что жив fast_tier.py --loop)
 8. `archive_intraday.py --write` — раз в сутки
 9. `intraday_archive.py --fill` → `intraday_archive.py --health`
 10. `market_bg.py --write` (внутри импортирует `pump_pot`) → `entries_score.py --days 14 --write`
@@ -37,7 +37,6 @@ reputation_cq и pump_pot — их импортируют). Правило: ша
 | `backfill_intraday` | дозабор истории новой монете | run | cq_v2/intraday/*.jsonl |
 | `depth_fetch` | стакан по первым, звёздам и книге | run; импорт — depth_tick | depth.json, book.json |
 | `depth_tick` | плиты стакана раз в 3 мин, тревоги в Телеграм | нить run.py --loop | depth_tick.json, depth_events.jsonl, depth_mcap.json, alerts_sent.json |
-| `junction_log` | журнал стыков и режима лидеров (ни один бот не читает) | run | junction_log.jsonl, junction_state.json |
 | `archive_intraday` | раз в сутки закрытые дни intraday и depth в gz | run | cq_v2/archive/<ГГГГ-ММ>/<день>.jsonl.gz |
 | `market_bg` | фон рынка: строка на прогон | run; импорт — render_intro | market_bg.jsonl, btc_clock.json, market_cap.jsonl |
 | `pump_pot` | котёл больших ростов | импорт — market_bg, fast_state | pump_pot.json, pump_pot.jsonl |
