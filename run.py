@@ -1337,15 +1337,6 @@ def run_once(args: argparse.Namespace) -> int:
                 from forecast_log import score as _fc_score
                 log(f"→ Журнал прогнозов: записано {_fc_rec(_rep)} · "
                     f"исходов проставлено {_fc_score()}")
-                # Что изменилось за прогон — появился / сменился / осечка
-                # (03.09): в лог и в output/forecast_changes.json, откуда
-                # рассыльщики письма и Телеграма берут абзац готовым.
-                try:
-                    from forecast_diff import write as _fc_diff
-                    _chg = _fc_diff()
-                    log("→ " + (_chg.get("text") or "прогнозы: пусто").replace("\n", "\n   "))
-                except Exception as _e:
-                    _issue("Изменения прогнозов", f"{type(_e).__name__}: {_e}")
             except Exception as _e:
                 _issue("Журнал прогнозов", f"{type(_e).__name__}: {_e}")
         else:
@@ -1828,23 +1819,11 @@ def run_once(args: argparse.Namespace) -> int:
                    critical=True)
             blocked = not args.no_git
 
-        # Письмо-рапорт прогона: бриф и группы зала на почту.
-        # Источник — только что записанный brief.html (тот же
-        # вшитый JSON, что читают экраны), поэтому письмо не
-        # пересобирает звёзды и не трогает журнал. Сбой почты
-        # прогона не роняет: всё погашено внутри; без
-        # заполненного output/email_config.json — тихий пропуск
-        # (при первом запуске скрипт сам напишет шаблон).
         # ПРАВКА 04.09: оба блока стояли внутри else-ветки «отчёт НЕ
         # собрался» — письмо и Телеграм уходили только при провале
         # сборки, при удачном прогоне молчали (и в «ИТОГ ПРОГОНА»
         # сбоя не было, потому что вызова не было). Вынесены на
         # уровень «отчёт есть или нет — сводку шлём».
-        try:
-            from send_brief_email import send_after_run
-            send_after_run()
-        except Exception as e:
-            _issue("Письмо", f"{type(e).__name__}: {e}")
 
         # Та же сводка — в Телеграм (send_brief_telegram: тот же
         # текст из brief.html, транспорт — Bot API). Без

@@ -55,7 +55,6 @@ DATA_ROOT_PATTERN = re.compile(r"Path\(__file__\)|os\.path\.dirname\(__file__\)|
 # Нарушения слоёв на 02.12 (храповик: может только уменьшаться).
 LAYER_KNOWN: set[tuple[str, str]] = {
     ("core/core_binance.py", "analytics_indicators"),
-    ("core/send_brief_email.py", "forecast_diff"),
     ("core/send_brief_telegram.py", "cg_shot"),
     ("core/send_brief_telegram.py", "lab_pick_top"),
 }
