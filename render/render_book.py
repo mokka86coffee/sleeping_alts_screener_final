@@ -3,9 +3,8 @@
 моего участия, калибровать будем отдельно»). Вид — прототип book_proto-2 (16.09, принят): шар итога,
 колонка дней, веер сделок дня по дуге, панель монеты по клику.
 
-Читает открытые позиции и журналы трёх бумажных книг — paper_end (шорт по концу хода), paper_crowd
-(спайк, рост на выносе, против толпы, перекупленность, провал, прокол дна, первый час Лондона) и
-paper_fast (вортекс, хедж и флип), цену и суточный ход из near_move, стены из depth.
+Читает открытые позиции и журналы двух книг быстрого бота — paper_fast3 (всплеск/вынос) и paper_wake
+(пробуждение), см. BOOKS; цену и суточный ход из near_move, стены из depth.
 
 Экран (16.09, сцена по макету владельца bot_book_hud.html): шкала недели сверху, прибор выбранного дня в
 центре (сегменты закрытых, дуга попаданий, точки открытых, итог бота в диске), слева «выходы», справа итог
@@ -50,19 +49,10 @@ except ImportError:
     HUD_CSS = ""                                  # без модуля — системные шрифты и тёмный фон
 
 try:
-    from core_config import PAPER_CROWD_STOP, PAPER_CROWD_HOLD
+    from core_config import SPIKE_FUND_NEG
 except ImportError:
-    PAPER_CROWD_STOP, PAPER_CROWD_HOLD = 0.02, 6
-try:
-    from core_config import SPIKE_FUND_NEG, PAPER_FAST_OI_BARS
-except ImportError:
-    SPIKE_FUND_NEG, PAPER_FAST_OI_BARS = -0.01, 4
+    SPIKE_FUND_NEG = -0.01
 BAR_S = 1800                                  # получасовка — единица срока у ботов
-
-try:
-    from core_config import FIRST3_SIZE, FIRST3_TARGET, FIRST3_STREAK, FIRST3_BE, FIRST3_PAUSE_H
-except ImportError:
-    FIRST3_SIZE, FIRST3_TARGET, FIRST3_STREAK, FIRST3_BE, FIRST3_PAUSE_H = 500.0, 0.40, 3, 0.20, 48
 
 # 04.10 04:15 — СКРИПТ ВОЗВРАЩЁН из истории гита (удалён 03.10 03:24 вместе с бумажными ботами). Владелец: «давай только в журнал сделок тогда писать и всё», «делай»:
 # на странице только две книги быстрого бота, сумма на сделку — как у бота (FAST3_SIZE, сейчас 1000 $; удвоенная позиция R63 — ×2).
@@ -176,7 +166,7 @@ def _side_closed(stem: str, r: dict) -> int:
         return -1
     if r.get("side") is not None:
         return 1 if float(r["side"]) > 0 else -1
-    return -1 if stem == "paper_end" else 1
+    return 1
 
 
 def _bot_goal(p: dict, e, side: int):
@@ -224,7 +214,7 @@ def _closed_rows(stem: str, book: str, cut: float) -> list[dict]:
             "ent": r.get("entry_at") or r.get("opened_at") or 0, "day": _utc_day(r.get("opened_at") or r.get("entry_at") or at),   # сделка — в дне входа
             "fixed": FIXED.get(stem), "usd": r.get("usd"), "usd_in": r.get("usd_in"),
             "entry": r.get("px_in") or r.get("entry_px") or r.get("px"),      # 26.09: цена входа в списке
-            "exit": r.get("px_out") or r.get("px_exit"),                        # …и выхода (у толпы/конца её нет в записи — по ходу)
+            "exit": r.get("px_out") or r.get("px_exit"),                        # …и выхода
         })
         e = out[-1]
         if not e["ent"] and r.get("t"):                                         # 27.09: время входа — у «картины» только сигнальный бар
@@ -244,28 +234,16 @@ def _collect() -> tuple[list[dict], list[dict]]:
         st_ = _read(f"{stem}.json") or {}
         for sym, p in (st_.get("open") or {}).items():
             sym = str(sym).upper()
-            if stem == "paper_first3":
-                # у этой книги время входа в «at», сигнальный бар — последняя закрытая получасовка на входе
-                at0 = int(p.get("at") or 0)
-                p = dict(p, opened_at=at0, t=(at0 // 1800 * 1800 - 1800) * 1000, target=FIRST3_TARGET,
-                         rule=f"первая {FIRST3_STREAK} получасовки подряд"
-                              + (" · стоп в точке входа" if p.get("armed") else ""))
             px_now, d24 = live_px.get(sym, (None, None))
             legs = p.get("legs") or {}
-            # сторона: у paper_end бот только шортит, у paper_crowd она в записи, у paper_fast — в
-            # состоянии позиции (long / hedged / short); у хеджированной ход считаем по лонговой ноге
+            # сторона — из записи позиции; нет её — по состоянию позиции (short → шорт, иначе лонг)
             side = p.get("side")
             if side is None:
-                side = -1 if (stem == "paper_end" or str(p.get("state")) == "short") else 1
+                side = -1 if str(p.get("state")) == "short" else 1
             entry = p.get("px")
-            if stem == "paper_fast":
-                entry = legs.get("short") if side < 0 else (legs.get("long") or p.get("px"))
             res = None
             if entry and px_now:
                 res = (float(px_now) / float(entry) - 1) * 100 * (1 if side > 0 else -1)
-            if stem == "paper_fast" and str(p.get("state")) == "hedged" and legs.get("long") and legs.get("short"):
-                # в хедже обе ноги равны — ход заморожен на разнице цен ног, цена сейчас его не двигает
-                res = (float(legs["short"]) / float(legs["long"]) - 1) * 100
             if res is not None and abs(res) < 0.005:
                 res = 0.0
             rule = p.get("rule") or p.get("why") or ""
@@ -323,7 +301,7 @@ def _arch_rows(sym: str) -> list[dict]:
 
 
 def _zs(C: list[float], i: int, N: int = 20):
-    """z-скор как у paper_crowd: отклонение закрытия от средней 20 баров в стандартных отклонениях"""
+    """z-скор: отклонение закрытия от средней 20 баров в стандартных отклонениях"""
     if i < N:
         return None
     w = C[i - N:i]
@@ -448,7 +426,7 @@ def _analyse(o: dict) -> dict:
     Числа — по тем же барам архива и тем же формулам, что у ботов: результат, цель и стоп в цене, сколько баров
     прошло, когда кончится срок, что с интересом и фандингом с момента входа. Время — метками {T:секунды},
     экран переводит их в часы смотрящего."""
-    p, stem, side = o["raw"], o["stem"], int(o["side"])
+    p, side = o["raw"], int(o["side"])
     rows = _arch_rows(o["sym"])
     t_sig = int(p.get("t") or 0)
     after = [r for r in rows if r["t"] > t_sig] if t_sig else []
@@ -474,18 +452,7 @@ def _analyse(o: dict) -> dict:
     # результат — формулой своего бота
     res = None
     if e and px:
-        if stem == "paper_end":
-            res = (e / px - 1) * 100
-        elif stem == "paper_fast":
-            st_ = str(p.get("state") or "long")
-            if st_ == "hedged" and legs.get("long") and legs.get("short"):
-                res = (float(legs["short"]) / float(legs["long"]) - 1) * 100
-            elif st_ == "short" and legs.get("short"):
-                res = (float(legs["short"]) / px - 1) * 100
-            else:
-                res = (px / float(legs.get("long") or e) - 1) * 100
-        else:
-            res = side * (px / e - 1) * 100
+        res = side * (px / e - 1) * 100
     a["res"] = None if res is None else round(res, 2)
     # лучший и худший ход с входа — по размаху баров
     if after and e:
@@ -516,56 +483,12 @@ def _analyse(o: dict) -> dict:
                    ("плечо уходит, сценарий идёт." if side < 0 and good else
                     "плечо возвращается — это против шорта." if side < 0 else
                     "плечо на месте." if good else "плечо уходит — покупателя нет."))
-    if stem == "paper_fast":
-        st_ = str(p.get("state") or "long")
-        why = (f"Лонг на быстрых: {p.get('why') or 'слом вортекса вверх при росте интереса и отрицательном фандинге'}. "
-               f"Шорты платят — есть кого выносить.")
-        lp, sp_ = legs.get("long"), legs.get("short")
-        if st_ == "hedged":
-            wait = (f"Позиция в хедже: лонг {_px(lp)} закрыт шортом {_px(sp_)} на тот же объём, ход заморожен на "
-                    f"{_f(res)}%. Дальше одно из двух: слом вортекса вниз при падающем интересе — лонг закрываем, "
-                    f"сидим в шорте; слом клингера вверх — шорт снимаем, лонг идёт дальше.")
-            close = [{"k": "флип", "v": "слом вортекса вниз", "s": "и интерес падает → закрыть лонг, остаться в шорте", "sh": "+ интерес падает → остаёмся в шорте"},
-                     {"k": "снять хедж", "v": "слом клингера вверх", "s": "шорт закрыть, лонг держать", "sh": "шорт закрыть, лонг держать"}]
-        elif st_ == "short":
-            wait = (f"После флипа сидим в шорте от {_px(sp_)}: ждём, пока продавцы выдохнутся. Сейчас {_f(res)}%.")
-            close = [{"k": "закрыть шорт", "v": "слом вортекса вверх", "s": "покупатели развернулись", "sh": "покупатели развернулись"}]
-        else:
-            wait = (f"Лонг от {_px(lp or e)} держим, пока быстрые не повернут. Сейчас {_f(res)}%. "
-                    f"Ценового стопа нет — риск снимает шорт-нога.")
-            close = [{"k": "хедж", "v": "слом клингера вниз", "s": f"при цене выше входа {_px(lp or e)} → шорт на весь объём", "sh": "шорт на весь объём"},
-                     {"k": "стоп", "v": "нет", "s": "вместо стопа — хедж и флип", "sh": "вместо стопа — хедж"}]
-        import re as _re
-        F = [{"k": "вход", "v": "слом вортекса вверх", "t": "key"}]
-        m = _re.search(r"фандинг ([+\-−]?[\d.]+)", str(p.get("why") or ""))
-        if m:
-            F.append({"k": "фандинг", "v": m.group(1).replace("-", "−"), "t": "key"})
-        if "интерес вырос" in str(p.get("why") or ""):
-            F.append({"k": "интерес", "v": f"↑ за {PAPER_FAST_OI_BARS} бара", "t": "neu"})
-        F.append({"k": "состояние", "v": {"hedged": "в хедже", "short": "в шорте после флипа"}.get(st_, "лонг"), "t": "neu"})
-        a["facts"] = F
-        a["goal"] = {"k": "ждём", "v": {"hedged": "флип или снятие хеджа", "short": "слом вортекса вверх"}.get(st_, "слом клингера вниз"),
-                     "s": "ценового стопа нет"}
-        a["now"] = _now_facts(a, side)
-        a["fast"] = _fast_now(rows)
-        a.update(why=why, wait=wait + oi_note, close=close)
-        a["nearest"] = "событие"
-        return a
-    if stem == "paper_bottom":
-        return _analyse_bottom(a, p, o, rows, e, px, res, bars, t_sig, side, oi_note)
     tgt = p.get("target")
-    stop = p.get("stop") or (PAPER_CROWD_STOP if stem == "paper_crowd" else None)
-    hold = p.get("hold") or (PAPER_CROWD_HOLD if stem == "paper_crowd" else None)
+    stop = p.get("stop") or None
+    hold = p.get("hold") or None
     rk = o["rk"]
     # ── ПОЧЕМУ ВЗЯТА
-    if stem == "paper_end":
-        why = (f"Шорт на конце хода. До сигнала монета выросла на {_f(p.get('run_pct'), 1)}% от минимума суток; "
-               f"на сигнальном баре интерес {_f(p.get('oi_bar_pct'))}% при дельте в минус и цене ниже прошлого бара — "
-               f"плечо закрывают, покупатель выходит. Чем больше был рост, тем больше вес и дальше цель: "
-               f"вес ×{o['size']:g}, цель {tgt * 100:.1f}%." if tgt else "Шорт на конце хода.")
-        if fund0 is not None:
-            why += f" Фандинг при входе {_f(fund0, 3)}."
-    elif rk.startswith("спайк"):
+    if rk.startswith("спайк"):
         why = (f"Шорт на спайке: +{_f(p.get('r2'), 1, False)}% за два часа (за сутки {_f(p.get('r24'), 1)}%). "
                f"Такие всплески гасят в следующие шесть часов. Фандинг {_f(fund0, 3)}"
                + (" — платят шорты, рост на выносе: вес и цель удвоены, срок длиннее." if fund0 is not None and fund0 <= SPIKE_FUND_NEG else ".")
@@ -587,9 +510,6 @@ def _analyse(o: dict) -> dict:
                f"({_f(p.get('oi24'), 1)}% за сутки) — прокол без плеча, его обычно выкупают.")
     elif rk.startswith("первый час Лондона"):
         why = (f"Шорт на первый час Лондона: после открытия в 07:00 UTC цена чаще идёт вниз. Фон 12 ч {p.get('bg12') or '—'}.")
-    elif stem == "paper_first3":
-        why = (f"Лонг на {FIRST3_SIZE:.0f} $: монета первая в очереди {FIRST3_STREAK} получасовки подряд. Цель "
-               f"+{FIRST3_TARGET * 100:.0f}%, после +{FIRST3_BE * 100:.0f}% стоп в точку входа, до этого стопа и срока нет.")
     else:
         why = o["rule"]
     if p.get("bg12") and "Фон" not in why:
@@ -601,11 +521,7 @@ def _analyse(o: dict) -> dict:
         if v not in (None, "", "—"):
             F.append({"k": k, "v": v, "t": t})
     fund0v = None if fund0 is None else _f(fund0, 3)
-    if stem == "paper_end":
-        fact("рост до сигнала", f"{_f(p.get('run_pct'), 1)}%" if p.get("run_pct") is not None else None, "key")
-        fact("интерес на баре", f"{_f(p.get('oi_bar_pct'))}%" if p.get("oi_bar_pct") is not None else None, "key")
-        fact("фандинг", fund0v)
-    elif rk.startswith("спайк"):
+    if rk.startswith("спайк"):
         fact("за 2 часа", f"+{_f(p.get('r2'), 1, False)}%" if p.get("r2") is not None else None, "key")
         fact("за сутки", f"{_f(p.get('r24'), 1)}%" if p.get("r24") is not None else None)
         fact("фандинг", fund0v, "key" if (fund0 is not None and fund0 <= SPIKE_FUND_NEG) else "neu")
@@ -629,17 +545,6 @@ def _analyse(o: dict) -> dict:
         fact("интерес за сутки", f"{_f(p.get('oi24'), 1)}%" if p.get("oi24") is not None else None)
     elif rk.startswith("первый час Лондона"):
         fact("окно", "07:00 UTC, 1 час", "key")
-    elif stem == "paper_first3":
-        # 25.09, владелец обвёл пустую панель «почему взята» у сделок нового бота
-        fact("первая в очереди подряд", f"{FIRST3_STREAK} получасовки", "key")
-        if p.get("streak_from"):
-            fact("серия с", f"{{T:{int(p['streak_from'])}}}")
-        fact("сумма", f"{FIRST3_SIZE:.0f} $")
-        fact("цена входа", _px(e) if e else None)
-        fact(f"цель +{FIRST3_TARGET * 100:.0f}%", _px(e * (1 + FIRST3_TARGET)) if e else None, "key")
-        fact("стоп в точку входа", "встал" if p.get("armed") else
-             (f"после {_px(e * (1 + FIRST3_BE))}" if e else None), "good" if p.get("armed") else "neu")
-        fact("повтор по монете", f"через {FIRST3_PAUSE_H} ч")
     if p.get("bg12"):
         fact("фон 12 ч", p["bg12"])
     a["facts"] = F
@@ -650,7 +555,7 @@ def _analyse(o: dict) -> dict:
         znow = _zs([r["px"] for r in rows], len(rows) - 1)
     frac = {}
     if tgt and e:
-        pt = e / (1 + tgt) if stem == "paper_end" else e * (1 + side * tgt)
+        pt = e * (1 + side * tgt)
         rem = tgt * 100 - (res or 0)
         mv = (pt / px - 1) * 100 if px else None
         a["goal"] = {"k": "ждём цену", "v": _px(pt),
@@ -744,62 +649,6 @@ def _now_facts(a: dict, side: int) -> list[dict]:
     if a.get("d24") is not None:
         out.append({"k": "монета за 24 ч", "v": f"{_f(a['d24'], 1)}%", "t": "neu"})
     return out
-
-
-def _analyse_bottom(a, p, o, rows, e, px, res, bars, t_sig, side, oi_note) -> dict:
-    """РАЗБОР ПОЗИЦИИ «ДНО» (17.09): почему взята — пузырь 4ч у дна и доводы за; чего ждём — ухода руки;
-    когда закроется — событие, закрытие под дном (не у класса DWF) и срок"""
-    dist = p.get("dist_bubble_pct")
-    why = (f"Лонг у дна: ясный белый пузырь на четырёх часах"
-           + (f" в {float(dist):.1f}% от дна {_px(p.get('bottom'))}" if dist is not None else "")
-           + " — на баре пузыря интерес вырос, позиции открывали, а не закрывали. За: "
-           + "; ".join(f"{k} {v}" for k, v in (p.get("za") or []))
-           + f". Карточка по заходам к дну: {p.get('card_rule') or '—'}. Правило пока наблюдение.")
-    F = []
-    for k, v in (p.get("za") or []):
-        F.append({"k": k, "v": v, "t": "key" if k.startswith("пузырь 4ч") else "good"})
-    if p.get("bottom"):
-        F.append({"k": "дно", "v": _px(p["bottom"]), "t": "neu"})
-    if p.get("card_rule"):
-        F.append({"k": "заходы к дну", "v": p["card_rule"].replace("второй заход к дну ", ""), "t": "neu"})
-    a["facts"] = F
-    a["goal"] = {"k": "ждём", "v": "рука уйдёт", "s": "выход по событию, не по цене"}
-    wait = (f"Держим лонг от {_px(e)}, пока рука здесь. Сейчас {_f(res)}%. Выход — ясный пузырь продажи на "
-            f"четырёх часах, событие конца (не вынос по доске) или интерес вниз несколько баров подряд при "
-            f"стоячей цене." + (" Цены-стопа нет: у класса DWF снятие дна — это сбор."
-                               if p.get("dwf") else f" Страховка — закрытие ниже {_px(p.get('stop_px'))}."))
-    close = [{"k": "событие", "v": "рука ушла", "sh": "пузырь продажи · конец · плечо вниз",
-              "s": "ясный пузырь продажи 4ч · конец не по доске · интерес вниз подряд", "f": 0.0}]
-    frac = {}
-    sp = p.get("stop_px")
-    if sp and px:
-        mv = (float(sp) / px - 1) * 100
-        span = (1 - float(sp) / e) * 100 if e else None
-        close.append({"k": "стоп", "v": _px(sp), "sh": ("под дном" if mv >= 0 else f"цене вниз {abs(mv):.2f}%"),
-                      "s": "закрытие получасовки ниже дна", "f": max(0.0, min(1.0, -(res or 0) / span)) if span else 0.0})
-        frac["стоп"] = max(0.0, -(res or 0)) / span if span else 0.0
-        a["stop_pct"], a["stop_px"] = round(span, 2) if span else None, float(sp)
-    else:
-        close.append({"k": "стоп", "v": "нет", "sh": "класс DWF", "s": "снятие дна у класса DWF — сбор"})
-    hold = int(p.get("hold") or 0)
-    if hold:
-        left = max(0, hold - bars)
-        due = t_sig // 1000 + (hold + 1) * BAR_S if t_sig else None
-        close.append({"k": "срок", "v": f"{min(bars, hold)} из {hold} баров", "sh": (f"~{{T:{due}}}" if due else f"осталось {left}"),
-                      "s": (f"осталось {left} · закроется около {{T:{due}}}" if due else f"осталось {left}"),
-                      "f": min(1.0, bars / hold), "due": due})
-        frac["срок"] = bars / hold
-        a["hold"], a["left"], a["due"] = hold, left, due
-    if frac and max(frac.values()) >= 0.05:
-        a["nearest"] = max(frac, key=frac.get)
-        a["nearest_f"] = round(max(frac.values()), 2)
-    else:
-        a["nearest"], a["nearest_f"], a["fresh"] = "", round(max(frac.values()), 2) if frac else 0, True
-    a["now"] = _now_facts(a, side)
-    a["fast"] = _fast_now(rows)
-    a.update(why=why, wait=wait + oi_note, close=close, dwf=bool(p.get("dwf")))
-    a["done"], a["done_list"] = False, []
-    return a
 
 
 def _exit_text(p: dict) -> str:

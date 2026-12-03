@@ -27,9 +27,6 @@ CONFIG_MODULE = "core_config"
 # напоминание вычеркнуть. Вносить имя в core_config — по «да» владельца (это число в карточке или правиле).
 KNOWN_MISSING = {
     ("bot/lab_pick_top.py", "PICK_DELTA_NORM_X"),
-    ("render/render_book.py", "PAPER_CROWD_HOLD"),
-    ("render/render_book.py", "PAPER_CROWD_STOP"),
-    ("render/render_book.py", "PAPER_FAST_OI_BARS"),
     ("render/render_coin.py", "FAST_BUBBLE_AFTER"),
     ("render/render_intro.py", "LEADER_STARS_MEDIAN_MIN"),
     ("render/render_intro.py", "LEADER_STARS_MIN_UP"),
