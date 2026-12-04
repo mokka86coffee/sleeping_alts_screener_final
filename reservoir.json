@@ -123,5 +123,14 @@
   "src": "coinmarketcap",
   "method": "global",
   "stable_turnover": 0.196
+ },
+ {
+  "date": "2026-12-04",
+  "stables_pct": 14.0,
+  "btc_dom_pct": 56.32,
+  "src": "coinmarketcap",
+  "method": "global",
+  "altseason": 69,
+  "stable_turnover": 0.864
  }
 ]
