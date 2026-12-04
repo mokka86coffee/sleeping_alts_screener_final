@@ -11010,3 +11010,11 @@
 2026-12-04 11:37:23 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
 2026-12-04 11:38:23 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
 2026-12-04 11:38:24 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-04 13:56:40 нет в архиве: 21 (blur, cbrs, cfg, cross, cys, eul, hei, intw, lista, mantra, meme, people); беру 8, остальных возьмёт следующий прогон
+2026-12-04 13:56:40 добор новичков: blur, cbrs, cfg, cross, cys, eul, hei, intw
+2026-12-04 13:56:53 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-04 13:56:53 данные по 2026-11-15, ждём 2026-12-03 (возраст 438.3 ч)
+2026-12-04 13:56:53 дозабор, попытка 1: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-04 13:57:05 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-04 13:58:05 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-04 13:58:17 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
