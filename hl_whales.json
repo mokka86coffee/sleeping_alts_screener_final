@@ -27,58 +27,28 @@
   ],
   "auto": [
     {
-      "addr": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "addr": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
       "auto": true,
-      "label": "авто: pnl мес $49.5M, 35 монет (BTC, ETH, ZEC…)"
-    },
-    {
-      "addr": "0x45d26f28196d226497130c4bac709d808fed4029",
-      "auto": true,
-      "label": "авто: pnl мес $48.8M, 48 монет (HYPE, ETH, BTC…)"
-    },
-    {
-      "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
-      "auto": true,
-      "label": "авто: pnl мес $46.9M, 167 монет (BTC, ETH, HYPE…)"
-    },
-    {
-      "addr": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
-      "auto": true,
-      "label": "авто: pnl мес $35.8M, 22 монет (BTC, ETH, SOL…)"
-    },
-    {
-      "addr": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-      "auto": true,
-      "label": "авто: pnl мес $33.0M, 86 монет (BTC, ETH, SOL…)"
+      "label": "авто: pnl мес $12.5M, 31 монет (BTC, HYPE, PUMP…)"
     },
     {
       "addr": "0xb695651daa495f59dd2725c6fe98322d8b51a92d",
       "auto": true,
-      "label": "авто: pnl мес $30.2M, 9 монет (BTC, HYPE, VVV…)"
+      "label": "авто: pnl мес $9.0M, 10 монет (ZEC, HYPE, BTC…)"
     },
     {
-      "addr": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
+      "addr": "0x874226b22939904f436ff0434e1fd0ab257c8427",
       "auto": true,
-      "label": "авто: pnl мес $25.0M, 5 монет (BTC, ETH, SOL…)"
+      "label": "авто: pnl мес $4.1M, 3 монет (BTC, ZEC, VVV…)"
     },
     {
-      "addr": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+      "addr": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
       "auto": true,
-      "label": "авто: pnl мес $16.9M, 8 монет (SOL, ETH, HYPE…)"
-    },
-    {
-      "addr": "0x856c35038594767646266bc7fd68dc26480e910d",
-      "auto": true,
-      "label": "авто: pnl мес $12.7M, 28 монет (BTC, ENA, BNB…)"
-    },
-    {
-      "addr": "0xba5d9cc840745aeeeeedac5712e32f13ab8ea352",
-      "auto": true,
-      "label": "авто: pnl мес $12.4M, 8 монет (ETH, HYPE, NEAR…)"
+      "label": "авто: pnl мес $3.6M, 21 монет (ZEC, ETH, HYPE…)"
     }
   ],
   "_auto": {
-    "at": "2026-12-06T09:46:59+00:00",
-    "picked": 10
+    "at": "2026-12-28T20:41:59+00:00",
+    "picked": 4
   }
 }
