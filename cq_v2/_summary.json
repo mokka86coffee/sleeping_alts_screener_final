@@ -2010,10 +2010,66 @@
    "liq": 0,
    "ohlcv": 0,
    "trade": 0
+  },
+  "blur": {
+   "funding": 29,
+   "oi": 29,
+   "liq": 29,
+   "ohlcv": 29,
+   "trade": 29
+  },
+  "cbrs": {
+   "funding": 3,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 1,
+   "trade": 0
+  },
+  "cfg": {
+   "funding": 29,
+   "oi": 29,
+   "liq": 29,
+   "ohlcv": 29,
+   "trade": 29
+  },
+  "cross": {
+   "funding": 29,
+   "oi": 29,
+   "liq": 29,
+   "ohlcv": 29,
+   "trade": 29
+  },
+  "cys": {
+   "funding": 29,
+   "oi": 29,
+   "liq": 29,
+   "ohlcv": 29,
+   "trade": 29
+  },
+  "eul": {
+   "funding": 29,
+   "oi": 29,
+   "liq": 29,
+   "ohlcv": 29,
+   "trade": 29
+  },
+  "hei": {
+   "funding": 27,
+   "oi": 27,
+   "liq": 29,
+   "ohlcv": 27,
+   "trade": 29
+  },
+  "intw": {
+   "funding": 3,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 1,
+   "trade": 0
   }
  },
- "at": "2026-11-16T07:36:30Z",
+ "at": "2026-12-28T21:59:00Z",
  "full_at": "2026-11-16T07:36:30Z",
- "data_at": "2026-11-15",
+ "data_at": "2026-12-27",
  "full_data_at": "2026-11-15"
 }

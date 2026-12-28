@@ -11780,3 +11780,8 @@
 2026-12-07 06:06:48 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
 2026-12-28 21:55:46 нет в архиве: 25 (blur, cbrs, cfg, cross, cys, eul, hei, intw, lista, mantra, meme, people); беру 8, остальных возьмёт следующий прогон
 2026-12-28 21:55:46 добор новичков: blur, cbrs, cfg, cross, cys, eul, hei, intw
+2026-12-28 21:59:00 код 0 · готово: /Users/evgenijminko/Work/random/python/cq_v2/ · сводка _summary.json (прицельно, full_at не тронут)
+2026-12-28 21:59:00 данные по 2026-11-15, ждём 2026-12-27 (возраст 1022.4 ч)
+2026-12-28 21:59:00 дозабор, попытка 1: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-28 22:04:18 обход уже идёт в другом процессе — пропуск
+2026-12-28 22:22:19 обход уже идёт в другом процессе — пропуск
