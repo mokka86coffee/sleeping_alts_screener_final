@@ -3360,3 +3360,9 @@
 {"t": 1798452856303, "sym": "HOMEUSDT", "side": "short", "usd": 52.84, "px": 0.010161, "src": "okx"}
 {"t": 1798453119737, "sym": "RIVERUSDT", "side": "short", "usd": 497.72, "px": 1.3841, "src": "okx"}
 {"t": 1798453119737, "sym": "PIEVERSEUSDT", "side": "short", "usd": 22.52, "px": 4.5039, "src": "okx"}
+{"t": 1798453613233, "sym": "STRKUSDT", "side": "long", "usd": 12364.38, "px": 0.05539, "src": "okx"}
+{"t": 1798453866257, "sym": "RAYUSDT", "side": "long", "usd": 64.32, "px": 1.2612, "src": "okx"}
+{"t": 1798454002499, "sym": "SKHYNIXUSDT", "side": "long", "usd": 615.93, "px": 838.0, "src": "okx"}
+{"t": 1798454050273, "sym": "ZECUSDT", "side": "long", "usd": 2509.9, "px": 777.06, "src": "okx"}
+{"t": 1798454051396, "sym": "SOLUSDT", "side": "long", "usd": 24.58, "px": 58.53, "src": "okx"}
+{"t": 1798454176770, "sym": "STRKUSDT", "side": "long", "usd": 918.73, "px": 0.05506, "src": "okx"}
