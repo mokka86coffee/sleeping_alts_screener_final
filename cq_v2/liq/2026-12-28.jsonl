@@ -2937,3 +2937,12 @@
 {"t": 1798426139211, "sym": "BTCUSDT", "side": "long", "usd": 4361.41, "px": 48460.1, "src": "okx"}
 {"t": 1798426141787, "sym": "BTCUSDT", "side": "long", "usd": 30195.1, "px": 48451.7, "src": "okx"}
 {"t": 1798426145221, "sym": "ETHUSDT", "side": "long", "usd": 3592.69, "px": 1555.95, "src": "okx"}
+{"t": 1798426266102, "sym": "PIUSDT", "side": "long", "usd": 1149.7, "px": 0.05462, "src": "okx"}
+{"t": 1798426283770, "sym": "ZECUSDT", "side": "long", "usd": 970.73, "px": 782.85, "src": "okx"}
+{"t": 1798426284604, "sym": "ZECUSDT", "side": "long", "usd": 23.48, "px": 782.7, "src": "okx"}
+{"t": 1798426322706, "sym": "SOLUSDT", "side": "long", "usd": 23.03, "px": 59.04, "src": "okx"}
+{"t": 1798426322706, "sym": "XAUUSDT", "side": "long", "usd": 403.37, "px": 3601.5, "src": "okx"}
+{"t": 1798426350066, "sym": "MEUSDT", "side": "long", "usd": 642.67, "px": 0.02817, "src": "okx"}
+{"t": 1798427163029, "sym": "UNIUSDT", "side": "long", "usd": 502.32, "px": 4.485, "src": "okx"}
+{"t": 1798427164144, "sym": "UNIUSDT", "side": "long", "usd": 215.18, "px": 4.483, "src": "okx"}
+{"t": 1798427167979, "sym": "BTCUSDT", "side": "long", "usd": 12692.19, "px": 48425.0, "src": "okx"}
