@@ -3302,3 +3302,11 @@
 {"t": 1798445839634, "sym": "PIPPINUSDT", "side": "long", "usd": 20.06, "px": 0.010132, "src": "okx"}
 {"t": 1798445841569, "sym": "PIPPINUSDT", "side": "long", "usd": 228.37, "px": 0.010056, "src": "okx"}
 {"t": 1798445970108, "sym": "BTCUSDT", "side": "short", "usd": 259.35, "px": 48028.2, "src": "okx"}
+{"t": 1798446043482, "sym": "XDPUSDT", "side": "long", "usd": 11.85, "px": 0.010771, "src": "okx"}
+{"t": 1798446061625, "sym": "ZILUSDT", "side": "long", "usd": 84.43, "px": 0.0010462, "src": "okx"}
+{"t": 1798446093969, "sym": "CAPUSDT", "side": "long", "usd": 85.04, "px": 0.09449, "src": "okx"}
+{"t": 1798446211204, "sym": "LTCUSDT", "side": "long", "usd": 12.08, "px": 40.28, "src": "okx"}
+{"t": 1798446265034, "sym": "TRUSTUSDT", "side": "short", "usd": 81.49, "px": 0.08315, "src": "okx"}
+{"t": 1798446363979, "sym": "BIOUSDT", "side": "long", "usd": 336.67, "px": 0.01213, "src": "okx"}
+{"t": 1798446459075, "sym": "ICPUSDT", "side": "long", "usd": 84.95, "px": 1.351, "src": "okx"}
+{"t": 1798446459079, "sym": "BONKUSDT", "side": "long", "usd": 68.04, "px": 1.834e-06, "src": "okx"}
