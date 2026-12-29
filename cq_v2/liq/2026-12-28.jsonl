@@ -3348,3 +3348,8 @@
 {"t": 1798449364544, "sym": "BEATUSDT", "side": "long", "usd": 478.63, "px": 0.04509, "src": "okx"}
 {"t": 1798449487329, "sym": "HOMEUSDT", "side": "short", "usd": 1406.83, "px": 0.010056, "src": "okx"}
 {"t": 1798449760194, "sym": "COREUSDT", "side": "long", "usd": 6.15, "px": 0.007639, "src": "okx"}
+{"t": 1798450062349, "sym": "BTCUSDT", "side": "short", "usd": 87.09, "px": 48384.6, "src": "okx"}
+{"t": 1798450090729, "sym": "ZECUSDT", "side": "short", "usd": 7.86, "px": 786.4, "src": "okx"}
+{"t": 1798450431024, "sym": "BTWUSDT", "side": "long", "usd": 30.17, "px": 0.5293, "src": "okx"}
+{"t": 1798450432306, "sym": "BTWUSDT", "side": "long", "usd": 45.41, "px": 0.5219, "src": "okx"}
+{"t": 1798450470251, "sym": "SNDKUSDT", "side": "long", "usd": 210.75, "px": 83.53, "src": "okx"}
