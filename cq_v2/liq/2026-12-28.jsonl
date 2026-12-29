@@ -3045,3 +3045,10 @@
 {"t": 1798437404105, "sym": "PUMPUSDT", "side": "long", "usd": 800.86, "px": 0.003153, "src": "okx"}
 {"t": 1798437417542, "sym": "FETUSDT", "side": "long", "usd": 167.65, "px": 0.07451, "src": "okx"}
 {"t": 1798437682719, "sym": "TRUSTUSDT", "side": "short", "usd": 4.73, "px": 0.09469, "src": "okx"}
+{"t": 1798437735263, "sym": "SMCIUSDT", "side": "long", "usd": 701.36, "px": 26.17, "src": "okx"}
+{"t": 1798437934657, "sym": "PIUSDT", "side": "long", "usd": 0.21, "px": 0.05357, "src": "okx"}
+{"t": 1798438150546, "sym": "ZILUSDT", "side": "long", "usd": 0.64, "px": 0.001062, "src": "okx"}
+{"t": 1798438311105, "sym": "ZECUSDT", "side": "long", "usd": 80471.24, "px": 781.35, "src": "okx"}
+{"t": 1798438331815, "sym": "AVAXUSDT", "side": "long", "usd": 540.53, "px": 5.613, "src": "okx"}
+{"t": 1798438331815, "sym": "NEARUSDT", "side": "long", "usd": 373.82, "px": 2.124, "src": "okx"}
+{"t": 1798438360450, "sym": "XDPUSDT", "side": "long", "usd": 6.52, "px": 0.010873, "src": "okx"}

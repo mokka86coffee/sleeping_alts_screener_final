@@ -11849,3 +11849,11 @@
 2026-12-29 07:16:49 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
 2026-12-29 07:17:49 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
 2026-12-29 07:17:50 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-29 07:39:29 нет в архиве: 2 (kmno, zrx)
+2026-12-29 07:39:29 добор новичков: kmno, zrx
+2026-12-29 07:39:30 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-29 07:39:30 данные по 2026-12-27, ждём 2026-12-28 (возраст 7.2 ч)
+2026-12-29 07:39:30 дозабор, попытка 1: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-29 07:39:31 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-29 07:40:31 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-29 07:40:32 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
