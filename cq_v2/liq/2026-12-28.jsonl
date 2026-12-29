@@ -3289,3 +3289,11 @@
 {"t": 1798443992484, "sym": "INITUSDT", "side": "short", "usd": 9.96, "px": 0.24893, "src": "okx"}
 {"t": 1798444061955, "sym": "TQQQUSDT", "side": "long", "usd": 784.65, "px": 52.31, "src": "okx"}
 {"t": 1798444167811, "sym": "MUUSDT", "side": "long", "usd": 293.21, "px": 733.03, "src": "okx"}
+{"t": 1798444248890, "sym": "TRIAUSDT", "side": "long", "usd": 38.8, "px": 0.002086, "src": "okx"}
+{"t": 1798444251263, "sym": "MMTUSDT", "side": "long", "usd": 39.84, "px": 0.1328, "src": "okx"}
+{"t": 1798444379154, "sym": "SOXLUSDT", "side": "long", "usd": 1523.73, "px": 34.98, "src": "okx"}
+{"t": 1798444595336, "sym": "NGUSDT", "side": "long", "usd": 352.11, "px": 2.91, "src": "okx"}
+{"t": 1798444610446, "sym": "NGUSDT", "side": "long", "usd": 21795.0, "px": 2.906, "src": "okx"}
+{"t": 1798444759100, "sym": "TRUSTUSDT", "side": "long", "usd": 433.11, "px": 0.08329, "src": "okx"}
+{"t": 1798444880847, "sym": "TRUSTUSDT", "side": "long", "usd": 311.23, "px": 0.08084, "src": "okx"}
+{"t": 1798444883661, "sym": "ANTHROPICUSDT", "side": "short", "usd": 1012.28, "px": 154.17, "src": "okx"}
