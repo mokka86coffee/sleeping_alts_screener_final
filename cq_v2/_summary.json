@@ -3,109 +3,109 @@
  "days": 30,
  "coins": {
   "1000cat": {
-   "funding": 202,
+   "funding": 206,
    "oi": 130,
    "liq": 200,
-   "ohlcv": 202,
+   "ohlcv": 206,
    "trade": 204
   },
   "1000lunc": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 238,
-   "ohlcv": 242,
-   "trade": 253
+   "funding": 246,
+   "oi": 183,
+   "liq": 242,
+   "ohlcv": 246,
+   "trade": 257
   },
   "4": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 397
   },
   "ace": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 434
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 438
   },
   "acu": {
-   "funding": 199,
-   "oi": 136,
-   "liq": 206,
-   "ohlcv": 199,
-   "trade": 210
+   "funding": 203,
+   "oi": 140,
+   "liq": 210,
+   "ohlcv": 203,
+   "trade": 214
   },
   "aio": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 434
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 438
   },
   "apr": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 353
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 357
   },
   "ath": {
-   "funding": 241,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 434
+   "funding": 245,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 438
   },
   "avaai": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 434
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 438
   },
   "beamx": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 252
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 256
   },
   "bera": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "bico": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "bless": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 405
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 409
   },
   "bmt": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 437
   },
   "bome": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "btr": {
    "funding": 193,
@@ -115,11 +115,11 @@
    "trade": 204
   },
   "bulla": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "cetus": {
    "funding": 193,
@@ -136,11 +136,11 @@
    "trade": 198
   },
   "clo": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 377
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 381
   },
   "cookie": {
    "funding": 193,
@@ -150,88 +150,88 @@
    "trade": 385
   },
   "cvx": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "eden": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 392
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 396
   },
   "ena": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "esp": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 254
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 258
   },
   "ethfi": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "ff": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 402
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 406
   },
   "fhe": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "gps": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "gua": {
-   "funding": 193,
-   "oi": 130,
-   "liq": 200,
-   "ohlcv": 193,
-   "trade": 269
+   "funding": 197,
+   "oi": 134,
+   "liq": 204,
+   "ohlcv": 197,
+   "trade": 273
   },
   "h": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "hemi": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 429
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 433
   },
   "hype": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 433
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 437
   },
   "inx": {
    "funding": 193,
@@ -479,46 +479,46 @@
    "trade": 404
   },
   "anime": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 432
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 436
   },
   "axl": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 431
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 435
   },
   "flock": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 431
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 435
   },
   "arb": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 432
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 436
   },
   "dogs": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 430
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 434
   },
   "coti": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 430
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 434
   },
   "somi": {
    "funding": 236,
@@ -549,11 +549,11 @@
    "trade": 424
   },
   "ake": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 430
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 434
   },
   "river": {
    "funding": 236,
@@ -563,18 +563,18 @@
    "trade": 373
   },
   "chip": {
-   "funding": 204,
-   "oi": 178,
-   "liq": 198,
-   "ohlcv": 204,
-   "trade": 203
+   "funding": 208,
+   "oi": 182,
+   "liq": 202,
+   "ohlcv": 208,
+   "trade": 207
   },
   "hive": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 428
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 432
   },
   "uni": {
    "funding": 235,
@@ -598,18 +598,18 @@
    "trade": 422
   },
   "enj": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 427
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 431
   },
   "dusk": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 426
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 430
   },
   "nom": {
    "funding": 236,
@@ -626,11 +626,11 @@
    "trade": 420
   },
   "form": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 426
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 430
   },
   "play": {
    "funding": 236,
@@ -640,11 +640,11 @@
    "trade": 397
   },
   "jup": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 240,
-   "trade": 425
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 244,
+   "trade": 429
   },
   "metis": {
    "funding": 236,
@@ -654,11 +654,11 @@
    "trade": 420
   },
   "dood": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 425
+   "funding": 244,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 429
   },
   "pha": {
    "funding": 236,
@@ -703,25 +703,25 @@
    "trade": 418
   },
   "bigtime": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 423
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 427
   },
   "cati": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 424
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 428
   },
   "inj": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 424
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 428
   },
   "solv": {
    "funding": 236,
@@ -731,11 +731,11 @@
    "trade": 419
   },
   "haedal": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 246,
-   "ohlcv": 241,
-   "trade": 423
+   "funding": 245,
+   "oi": 182,
+   "liq": 250,
+   "ohlcv": 245,
+   "trade": 427
   },
   "ksm": {
    "funding": 240,
@@ -745,18 +745,18 @@
    "trade": 423
   },
   "b": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 422
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 426
   },
   "kat": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 247
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 251
   },
   "vet": {
    "funding": 234,
@@ -766,11 +766,11 @@
    "trade": 416
   },
   "iost": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 422
+   "funding": 244,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 426
   },
   "mina": {
    "funding": 236,
@@ -794,18 +794,18 @@
    "trade": 416
   },
   "knc": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 419
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 423
   },
   "kava": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 420
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 424
   },
   "lab": {
    "funding": 241,
@@ -822,11 +822,11 @@
    "trade": 355
   },
   "griffain": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 419
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 423
   },
   "powr": {
    "funding": 236,
@@ -836,32 +836,32 @@
    "trade": 413
   },
   "ilv": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 418
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 422
   },
   "ava": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 418
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 422
   },
   "ark": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 248,
-   "ohlcv": 242,
-   "trade": 419
+   "funding": 246,
+   "oi": 183,
+   "liq": 252,
+   "ohlcv": 246,
+   "trade": 423
   },
   "cvc": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 246,
-   "ohlcv": 241,
-   "trade": 418
+   "funding": 245,
+   "oi": 182,
+   "liq": 250,
+   "ohlcv": 245,
+   "trade": 422
   },
   "alch": {
    "funding": 188,
@@ -871,18 +871,18 @@
    "trade": 365
   },
   "fil": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 417
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 421
   },
   "iotx": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 417
+   "funding": 244,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 421
   },
   "waxp": {
    "funding": 235,
@@ -892,10 +892,10 @@
    "trade": 410
   },
   "crwd": {
-   "funding": 131,
-   "oi": 126,
+   "funding": 135,
+   "oi": 130,
    "liq": 126,
-   "ohlcv": 123,
+   "ohlcv": 127,
    "trade": 127
   },
   "sent": {
@@ -920,18 +920,18 @@
    "trade": 410
   },
   "ain": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 416
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 420
   },
   "astr": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 248,
-   "ohlcv": 242,
-   "trade": 416
+   "funding": 246,
+   "oi": 183,
+   "liq": 252,
+   "ohlcv": 246,
+   "trade": 420
   },
   "syn": {
    "funding": 235,
@@ -941,11 +941,11 @@
    "trade": 395
   },
   "br": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 415
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 419
   },
   "one": {
    "funding": 236,
@@ -955,11 +955,11 @@
    "trade": 409
   },
   "drift": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 414
+   "funding": 244,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 418
   },
   "lpt": {
    "funding": 240,
@@ -976,18 +976,18 @@
    "trade": 408
   },
   "0g": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 413
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 417
   },
   "g": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 240,
-   "trade": 412
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 244,
+   "trade": 416
   },
   "sei": {
    "funding": 236,
@@ -997,18 +997,18 @@
    "trade": 407
   },
   "c": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 412
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 416
   },
   "chz": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 411
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 415
   },
   "ptb": {
    "funding": 236,
@@ -1018,11 +1018,11 @@
    "trade": 405
   },
   "joe": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 240,
-   "trade": 409
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 244,
+   "trade": 413
   },
   "zeta": {
    "funding": 234,
@@ -1032,32 +1032,32 @@
    "trade": 404
   },
   "evaa": {
-   "funding": 240,
-   "oi": 177,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 388
+   "funding": 244,
+   "oi": 181,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 392
   },
   "chr": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 408
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 412
   },
   "api3": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 408
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 412
   },
   "broccoli714": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 252
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 256
   },
   "xai": {
    "funding": 235,
@@ -1067,11 +1067,11 @@
    "trade": 401
   },
   "dym": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 406
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 410
   },
   "lyn": {
    "funding": 241,
@@ -1081,11 +1081,11 @@
    "trade": 374
   },
   "axs": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 405
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 409
   },
   "rare": {
    "funding": 236,
@@ -1116,39 +1116,39 @@
    "trade": 398
   },
   "imx": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 403
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 407
   },
   "baby": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 403
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 407
   },
   "jasmy": {
-   "funding": 240,
-   "oi": 177,
-   "liq": 248,
-   "ohlcv": 240,
-   "trade": 403
+   "funding": 244,
+   "oi": 181,
+   "liq": 252,
+   "ohlcv": 244,
+   "trade": 407
   },
   "irys": {
-   "funding": 240,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 339
+   "funding": 244,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 343
   },
   "algo": {
-   "funding": 241,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 403
+   "funding": 245,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 407
   },
   "xlm": {
    "funding": 235,
@@ -1165,32 +1165,32 @@
    "trade": 397
   },
   "celo": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 247,
-   "ohlcv": 241,
-   "trade": 402
+   "funding": 245,
+   "oi": 182,
+   "liq": 251,
+   "ohlcv": 245,
+   "trade": 406
   },
   "init": {
-   "funding": 241,
-   "oi": 177,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 401
+   "funding": 245,
+   "oi": 181,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 405
   },
   "avax": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 241,
-   "trade": 402
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 245,
+   "trade": 406
   },
   "grass": {
-   "funding": 241,
-   "oi": 177,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 402
+   "funding": 245,
+   "oi": 181,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 406
   },
   "soon": {
    "funding": 236,
@@ -1207,11 +1207,11 @@
    "trade": 395
   },
   "hbar": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 401
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 405
   },
   "mew": {
    "funding": 235,
@@ -1221,11 +1221,11 @@
    "trade": 396
   },
   "flow": {
-   "funding": 241,
-   "oi": 177,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 401
+   "funding": 245,
+   "oi": 181,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 405
   },
   "plume": {
    "funding": 236,
@@ -1242,11 +1242,11 @@
    "trade": 247
   },
   "gtc": {
-   "funding": 241,
-   "oi": 178,
-   "liq": 248,
-   "ohlcv": 241,
-   "trade": 400
+   "funding": 245,
+   "oi": 182,
+   "liq": 252,
+   "ohlcv": 245,
+   "trade": 404
   },
   "night": {
    "funding": 236,
@@ -1256,11 +1256,11 @@
    "trade": 326
   },
   "alice": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 401
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 405
   },
   "magic": {
    "funding": 237,
@@ -1284,11 +1284,11 @@
    "trade": 394
   },
   "ape": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 399
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 403
   },
   "mana": {
    "funding": 237,
@@ -1298,11 +1298,11 @@
    "trade": 393
   },
   "akt": {
-   "funding": 63,
-   "oi": 63,
-   "liq": 63,
-   "ohlcv": 63,
-   "trade": 63
+   "funding": 67,
+   "oi": 67,
+   "liq": 67,
+   "ohlcv": 67,
+   "trade": 67
   },
   "pumpbtc": {
    "funding": 31,
@@ -1326,11 +1326,11 @@
    "trade": 58
   },
   "jct": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 353
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 357
   },
   "us": {
    "funding": 238,
@@ -1340,46 +1340,46 @@
    "trade": 323
   },
   "aia": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 358
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 362
   },
   "band": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 397
   },
   "bat": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 397
   },
   "carv": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 397
   },
   "dia": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 248,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 252,
+   "ohlcv": 246,
+   "trade": 397
   },
   "edu": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 393
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 397
   },
   "orca": {
    "funding": 238,
@@ -1431,18 +1431,18 @@
    "trade": 389
   },
   "c98": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 392
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 396
   },
   "ckb": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 391
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 395
   },
   "lumia": {
    "funding": 242,
@@ -1452,18 +1452,18 @@
    "trade": 391
   },
   "cfx": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 390
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 394
   },
   "frax": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 390
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 394
   },
   "rsr": {
    "funding": 238,
@@ -1480,18 +1480,18 @@
    "trade": 349
   },
   "bluai": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 379
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 383
   },
   "deep": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 388
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 392
   },
   "zerebro": {
    "funding": 238,
@@ -1522,25 +1522,25 @@
    "trade": 382
   },
   "icnt": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 386
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 390
   },
   "elsa": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 289
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 293
   },
   "aria": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 387
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 391
   },
   "siren": {
    "funding": 238,
@@ -1550,67 +1550,67 @@
    "trade": 381
   },
   "a": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 386
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 390
   },
   "2z": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 386
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 390
   },
   "agt": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 354
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 358
   },
   "birb": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 278
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 282
   },
   "brev": {
-   "funding": 241,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 299
+   "funding": 245,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 303
   },
   "clanker": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 385
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 389
   },
   "fluid": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 248,
-   "ohlcv": 242,
-   "trade": 385
+   "funding": 246,
+   "oi": 183,
+   "liq": 252,
+   "ohlcv": 246,
+   "trade": 389
   },
   "fogo": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 296
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 300
   },
   "holo": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 385
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 389
   },
   "newt": {
    "funding": 238,
@@ -1711,25 +1711,25 @@
    "trade": 375
   },
   "era": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 385
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 389
   },
   "arc": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 385
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 389
   },
   "alt": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 384
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 388
   },
   "xny": {
    "funding": 238,
@@ -1746,25 +1746,25 @@
    "trade": 26
   },
   "comp": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 382
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 386
   },
   "at": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 363
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 367
   },
   "arkm": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 250,
-   "ohlcv": 243,
-   "trade": 381
+   "funding": 247,
+   "oi": 184,
+   "liq": 254,
+   "ohlcv": 247,
+   "trade": 385
   },
   "moodeng": {
    "funding": 238,
@@ -1774,11 +1774,11 @@
    "trade": 376
   },
   "in": {
-   "funding": 241,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 378
+   "funding": 245,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 382
   },
   "t": {
    "funding": 237,
@@ -1788,11 +1788,11 @@
    "trade": 373
   },
   "dodox": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 242
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 246
   },
   "light": {
    "funding": 242,
@@ -1809,25 +1809,25 @@
    "trade": 371
   },
   "fight": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 261
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 265
   },
   "idol": {
-   "funding": 242,
-   "oi": 179,
-   "liq": 249,
-   "ohlcv": 242,
-   "trade": 373
+   "funding": 246,
+   "oi": 183,
+   "liq": 253,
+   "ohlcv": 246,
+   "trade": 377
   },
   "alpine": {
-   "funding": 243,
-   "oi": 180,
-   "liq": 249,
-   "ohlcv": 243,
-   "trade": 373
+   "funding": 247,
+   "oi": 184,
+   "liq": 253,
+   "ohlcv": 247,
+   "trade": 377
   },
   "woo": {
    "funding": 32,
@@ -1844,11 +1844,11 @@
    "trade": 32
   },
   "cow": {
-   "funding": 36,
-   "oi": 36,
-   "liq": 36,
-   "ohlcv": 36,
-   "trade": 36
+   "funding": 40,
+   "oi": 40,
+   "liq": 40,
+   "ohlcv": 40,
+   "trade": 40
   },
   "zbt": {
    "funding": 32,
@@ -1865,18 +1865,18 @@
    "trade": 31
   },
   "hot": {
-   "funding": 35,
-   "oi": 35,
-   "liq": 35,
-   "ohlcv": 35,
-   "trade": 35
+   "funding": 39,
+   "oi": 39,
+   "liq": 39,
+   "ohlcv": 39,
+   "trade": 39
   },
   "esports": {
-   "funding": 35,
-   "oi": 35,
-   "liq": 35,
-   "ohlcv": 35,
-   "trade": 35
+   "funding": 39,
+   "oi": 39,
+   "liq": 39,
+   "ohlcv": 39,
+   "trade": 39
   },
   "star": {
    "funding": 30,
@@ -1886,80 +1886,80 @@
    "trade": 30
   },
   "aiot": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "bananas31": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "bard": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "cyber": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "edge": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "hana": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "hmstr": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "jellyjelly": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "jto": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "kgen": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
-   "trade": 29
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
+   "trade": 33
   },
   "koma": {
-   "funding": 29,
-   "oi": 29,
-   "liq": 29,
-   "ohlcv": 29,
+   "funding": 33,
+   "oi": 33,
+   "liq": 33,
+   "ohlcv": 33,
    "trade": 29
   },
   "magma": {
@@ -2066,10 +2066,129 @@
    "liq": 0,
    "ohlcv": 1,
    "trade": 0
+  },
+  "lista": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "mantra": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "meme": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "people": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "pippin": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "qtum": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "shaz": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "space": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "ssv": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "take": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "the": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "tlm": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "tria": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "trust": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "uai": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "vana": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
+  },
+  "xvg": {
+   "funding": 0,
+   "oi": 0,
+   "liq": 0,
+   "ohlcv": 0,
+   "trade": 0
   }
  },
- "at": "2026-12-28T21:59:00Z",
- "full_at": "2026-11-16T07:36:30Z",
+ "at": "2026-12-29T00:29:45Z",
+ "full_at": "2026-12-29T00:29:45Z",
  "data_at": "2026-12-27",
- "full_data_at": "2026-11-15"
+ "full_data_at": "2026-12-27"
 }
