@@ -3521,3 +3521,17 @@
 {"t": 1798464490117, "sym": "STRKUSDT", "side": "long", "usd": 546.1, "px": 0.05461, "src": "okx"}
 {"t": 1798464494621, "sym": "STRKUSDT", "side": "long", "usd": 166.79, "px": 0.05449, "src": "okx"}
 {"t": 1798464509544, "sym": "AKEUSDT", "side": "short", "usd": 3.42, "px": 0.000398, "src": "okx"}
+{"t": 1798464600171, "sym": "XAUUSDT", "side": "long", "usd": 876.25, "px": 3591.2, "src": "okx"}
+{"t": 1798464602965, "sym": "XAUUSDT", "side": "long", "usd": 179.5, "px": 3589.9, "src": "okx"}
+{"t": 1798464608149, "sym": "XAUUSDT", "side": "long", "usd": 1988.53, "px": 3589.4, "src": "okx"}
+{"t": 1798464623743, "sym": "XAUUSDT", "side": "long", "usd": 405.53, "px": 3588.8, "src": "okx"}
+{"t": 1798464845230, "sym": "SOXLUSDT", "side": "short", "usd": 129.82, "px": 36.57, "src": "okx"}
+{"t": 1798464845798, "sym": "ANTHROPICUSDT", "side": "short", "usd": 40.26, "px": 156.06, "src": "okx"}
+{"t": 1798464911320, "sym": "SOXLUSDT", "side": "short", "usd": 25.66, "px": 36.66, "src": "okx"}
+{"t": 1798464956147, "sym": "ETHUSDT", "side": "short", "usd": 2738.81, "px": 1543.86, "src": "okx"}
+{"t": 1798464984966, "sym": "ZECUSDT", "side": "short", "usd": 39896.29, "px": 788.62, "src": "okx"}
+{"t": 1798465042123, "sym": "ZECUSDT", "side": "short", "usd": 260.59, "px": 789.68, "src": "okx"}
+{"t": 1798465051085, "sym": "ZECUSDT", "side": "short", "usd": 3174.68, "px": 793.67, "src": "okx"}
+{"t": 1798465052826, "sym": "ZECUSDT", "side": "short", "usd": 595.37, "px": 793.83, "src": "okx"}
+{"t": 1798465076144, "sym": "ETHUSDT", "side": "short", "usd": 185.84, "px": 1548.69, "src": "okx"}
+{"t": 1798465076150, "sym": "BTCUSDT", "side": "short", "usd": 468.95, "px": 48849.4, "src": "okx"}
