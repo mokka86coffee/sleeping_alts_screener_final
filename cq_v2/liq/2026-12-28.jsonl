@@ -3489,3 +3489,9 @@
 {"t": 1798459661943, "sym": "AKEUSDT", "side": "short", "usd": 942.5, "px": 0.000377, "src": "okx"}
 {"t": 1798460087645, "sym": "HOMEUSDT", "side": "short", "usd": 517.89, "px": 0.011933, "src": "okx"}
 {"t": 1798460089140, "sym": "HOMEUSDT", "side": "short", "usd": 45.43, "px": 0.011956, "src": "okx"}
+{"t": 1798462540307, "sym": "ALGOUSDT", "side": "long", "usd": 174.54, "px": 0.10328, "src": "okx"}
+{"t": 1798462616689, "sym": "HOMEUSDT", "side": "long", "usd": 200.48, "px": 0.011522, "src": "okx"}
+{"t": 1798462619504, "sym": "HOMEUSDT", "side": "long", "usd": 35.55, "px": 0.011468, "src": "okx"}
+{"t": 1798462998164, "sym": "HOMEUSDT", "side": "short", "usd": 170.2, "px": 0.011986, "src": "okx"}
+{"t": 1798463002465, "sym": "HOMEUSDT", "side": "short", "usd": 161.51, "px": 0.012053, "src": "okx"}
+{"t": 1798463012859, "sym": "HOMEUSDT", "side": "short", "usd": 423.75, "px": 0.012107, "src": "okx"}
