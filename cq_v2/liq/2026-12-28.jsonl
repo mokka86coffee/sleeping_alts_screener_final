@@ -2946,3 +2946,13 @@
 {"t": 1798427163029, "sym": "UNIUSDT", "side": "long", "usd": 502.32, "px": 4.485, "src": "okx"}
 {"t": 1798427164144, "sym": "UNIUSDT", "side": "long", "usd": 215.18, "px": 4.483, "src": "okx"}
 {"t": 1798427167979, "sym": "BTCUSDT", "side": "long", "usd": 12692.19, "px": 48425.0, "src": "okx"}
+{"t": 1798427825885, "sym": "BTWUSDT", "side": "long", "usd": 19.04, "px": 0.5288, "src": "okx"}
+{"t": 1798427825661, "sym": "BTWUSDT", "side": "long", "usd": 10.7, "px": 0.5352, "src": "okx"}
+{"t": 1798428000019, "sym": "EDGEUSDT", "side": "long", "usd": 189.92, "px": 0.2183, "src": "okx"}
+{"t": 1798428018205, "sym": "ARBUSDT", "side": "long", "usd": 5849.06, "px": 0.09871, "src": "okx"}
+{"t": 1798428365220, "sym": "ZECUSDT", "side": "short", "usd": 253.68, "px": 792.76, "src": "okx"}
+{"t": 1798428447069, "sym": "PEPEUSDT", "side": "long", "usd": 48.47, "px": 3.7283e-06, "src": "okx"}
+{"t": 1798428447257, "sym": "STRKUSDT", "side": "long", "usd": 1901.73, "px": 0.05653, "src": "okx"}
+{"t": 1798428448165, "sym": "STRKUSDT", "side": "long", "usd": 516.35, "px": 0.0565, "src": "okx"}
+{"t": 1798428452012, "sym": "ZILUSDT", "side": "long", "usd": 182.17, "px": 0.0010653, "src": "okx"}
+{"t": 1798428447069, "sym": "STRKUSDT", "side": "long", "usd": 54.01, "px": 0.05703, "src": "okx"}
