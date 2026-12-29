@@ -3297,3 +3297,8 @@
 {"t": 1798444759100, "sym": "TRUSTUSDT", "side": "long", "usd": 433.11, "px": 0.08329, "src": "okx"}
 {"t": 1798444880847, "sym": "TRUSTUSDT", "side": "long", "usd": 311.23, "px": 0.08084, "src": "okx"}
 {"t": 1798444883661, "sym": "ANTHROPICUSDT", "side": "short", "usd": 1012.28, "px": 154.17, "src": "okx"}
+{"t": 1798445247532, "sym": "TRUSTUSDT", "side": "long", "usd": 154.86, "px": 0.07861, "src": "okx"}
+{"t": 1798445253912, "sym": "TRUSTUSDT", "side": "long", "usd": 231.07, "px": 0.0778, "src": "okx"}
+{"t": 1798445839634, "sym": "PIPPINUSDT", "side": "long", "usd": 20.06, "px": 0.010132, "src": "okx"}
+{"t": 1798445841569, "sym": "PIPPINUSDT", "side": "long", "usd": 228.37, "px": 0.010056, "src": "okx"}
+{"t": 1798445970108, "sym": "BTCUSDT", "side": "short", "usd": 259.35, "px": 48028.2, "src": "okx"}
