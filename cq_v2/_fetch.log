@@ -12105,3 +12105,11 @@
 2026-12-30 00:57:35 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
 2026-12-30 00:58:35 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
 2026-12-30 00:58:36 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-30 01:24:00 нет в архиве: 8 (ban, banana, gpro, home, kmno, pump, usar, zrx)
+2026-12-30 01:24:00 добор новичков: ban, banana, gpro, home, kmno, pump, usar, zrx
+2026-12-30 01:24:01 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-30 01:24:01 данные по 2026-12-27, ждём 2026-12-29 (возраст 24.9 ч)
+2026-12-30 01:24:01 дозабор, попытка 1: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-30 01:24:02 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2026-12-30 01:25:02 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2026-12-30 01:25:02 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
