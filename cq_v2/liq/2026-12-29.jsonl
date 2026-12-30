@@ -27081,3 +27081,7 @@
 {"t": 1798588771540, "sym": "AXISUSDT", "side": "short", "usd": 40.69, "px": 0.07677, "src": "okx"}
 {"t": 1798585258571, "sym": "BTWUSDT", "side": "short", "usd": 80.18, "px": 0.453, "src": "okx"}
 {"t": 1798585320528, "sym": "CRMLUSDT", "side": "short", "usd": 732.12, "px": 4.3066, "src": "okx"}
+{"t": 1798585976369, "sym": "APRUSDT", "side": "short", "usd": 52.1, "px": 0.02446, "src": "okx"}
+{"t": 1798586884164, "sym": "APRUSDT", "side": "short", "usd": 31.75, "px": 0.025, "src": "okx"}
+{"t": 1798586904527, "sym": "APRUSDT", "side": "short", "usd": 769.34, "px": 0.02506, "src": "okx"}
+{"t": 1798587007438, "sym": "APRUSDT", "side": "short", "usd": 23.77, "px": 0.02529, "src": "okx"}
