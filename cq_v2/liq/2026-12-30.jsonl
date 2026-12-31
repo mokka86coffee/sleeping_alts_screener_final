@@ -25069,3 +25069,14 @@
 {"t": 1798661037613, "sym": "ETHUSDT", "side": "short", "usd": 4587.75, "px": 1560.99, "src": "okx"}
 {"t": 1798661213810, "sym": "ENJUSDT", "side": "short", "usd": 16.74, "px": 0.02067, "src": "okx"}
 {"t": 1798661234961, "sym": "ENJUSDT", "side": "short", "usd": 43.76, "px": 0.02145, "src": "okx"}
+{"t": 1798661361614, "sym": "TRUTHUSDT", "side": "long", "usd": 472.0, "px": 0.004237, "src": "okx"}
+{"t": 1798661503368, "sym": "ENJUSDT", "side": "short", "usd": 13.44, "px": 0.02204, "src": "okx"}
+{"t": 1798661584270, "sym": "TRUTHUSDT", "side": "short", "usd": 238.53, "px": 0.003681, "src": "okx"}
+{"t": 1798661764596, "sym": "TRUTHUSDT", "side": "short", "usd": 132.88, "px": 0.003681, "src": "okx"}
+{"t": 1798661798588, "sym": "STRKUSDT", "side": "short", "usd": 128.01, "px": 0.07336, "src": "okx"}
+{"t": 1798661852817, "sym": "ENJUSDT", "side": "long", "usd": 14.34, "px": 0.0202, "src": "okx"}
+{"t": 1798661910105, "sym": "ETHUSDT", "side": "short", "usd": 1.57, "px": 1565.61, "src": "okx"}
+{"t": 1798661986132, "sym": "ANTHROPICUSDT", "side": "short", "usd": 1220.62, "px": 154.47, "src": "okx"}
+{"t": 1798662004103, "sym": "STRKUSDT", "side": "short", "usd": 0.89, "px": 0.07444, "src": "okx"}
+{"t": 1798662280331, "sym": "STRKUSDT", "side": "short", "usd": 11.16, "px": 0.07443, "src": "okx"}
+{"t": 1798662361997, "sym": "ENJUSDT", "side": "long", "usd": 242.9, "px": 0.01937, "src": "okx"}
