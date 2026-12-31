@@ -27,58 +27,33 @@
   ],
   "auto": [
     {
-      "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+      "addr": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
       "auto": true,
-      "label": "авто: pnl мес $7.5M, 170 монет (BTC, ETH, HYPE…)"
-    },
-    {
-      "addr": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-      "auto": true,
-      "label": "авто: pnl мес $6.5M, 8 монет (BTC, ETH, XRP…)"
+      "label": "авто: pnl мес $5.5M, 40 монет (BTC, ETH, SOL…)"
     },
     {
       "addr": "0x874226b22939904f436ff0434e1fd0ab257c8427",
       "auto": true,
-      "label": "авто: pnl мес $4.7M, 3 монет (BTC, ZEC, VVV…)"
+      "label": "авто: pnl мес $4.5M, 3 монет (BTC, ZEC, VVV…)"
     },
     {
       "addr": "0xc926ddba8b7617dbc65712f20cf8e1b58b8598d3",
       "auto": true,
-      "label": "авто: pnl мес $3.0M, 6 монет (NEAR, ONDO, ZEC…)"
+      "label": "авто: pnl мес $3.2M, 4 монет (NEAR, KPEPE, PUMP…)"
     },
     {
       "addr": "0x77eeda199553e33b246e4b4666849b9ad0972902",
       "auto": true,
-      "label": "авто: pnl мес $2.9M, 6 монет (ADA, NEAR, PUMP…)"
-    },
-    {
-      "addr": "0x33b7e8a405bfc66107726ed68019d4d10dcbf0af",
-      "auto": true,
-      "label": "авто: pnl мес $2.6M, 6 монет (ZEC, LIT, WLD…)"
+      "label": "авто: pnl мес $2.7M, 6 монет (ADA, NEAR, PUMP…)"
     },
     {
       "addr": "0xd21d931890d27b6e7e2e668f27931e17698e90f1",
       "auto": true,
-      "label": "авто: pnl мес $2.4M, 3 монет (VVV, HYPE, ZEC…)"
-    },
-    {
-      "addr": "0x17c3c8fdbcb7d1b240ce08965e09b1fc91cba868",
-      "auto": true,
-      "label": "авто: pnl мес $2.2M, 23 монет (NEAR, ETH, BTC…)"
-    },
-    {
-      "addr": "0x0748e296e5a350ec36c8487a1cea406e1b57d4b2",
-      "auto": true,
-      "label": "авто: pnl мес $1.9M, 10 монет (VVV, AAVE, ADA…)"
-    },
-    {
-      "addr": "0xe187055ff406f8cdf59fbae53ec20d4ecd9b771d",
-      "auto": true,
-      "label": "авто: pnl мес $1.9M, 3 монет (HYPE, BTC, LIT…)"
+      "label": "авто: pnl мес $2.7M, 3 монет (VVV, HYPE, ZEC…)"
     }
   ],
   "_auto": {
-    "at": "2026-12-30T22:10:30+00:00",
-    "picked": 10
+    "at": "2026-12-31T22:14:02+00:00",
+    "picked": 5
   }
 }
