@@ -25211,3 +25211,7 @@
 {"t": 1798672023754, "sym": "WLDUSDT", "side": "short", "usd": 0.77, "px": 0.2565, "src": "okx"}
 {"t": 1798672418390, "sym": "ZECUSDT", "side": "short", "usd": 383.95, "px": 984.48, "src": "okx"}
 {"t": 1798672440840, "sym": "ENJUSDT", "side": "long", "usd": 0.82, "px": 0.02048, "src": "okx"}
+{"t": 1798672602316, "sym": "ZECUSDT", "side": "short", "usd": 2379.47, "px": 987.33, "src": "okx"}
+{"t": 1798672629652, "sym": "WLDUSDT", "side": "short", "usd": 144.41, "px": 0.2588, "src": "okx"}
+{"t": 1798672700585, "sym": "WLDUSDT", "side": "short", "usd": 203.27, "px": 0.2606, "src": "okx"}
+{"t": 1798673222981, "sym": "NEOUSDT", "side": "long", "usd": 683.03, "px": 1.311, "src": "okx"}
