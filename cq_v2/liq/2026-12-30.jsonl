@@ -25200,3 +25200,9 @@
 {"t": 1798669324257, "sym": "BEATUSDT", "side": "short", "usd": 19.04, "px": 0.05822, "src": "okx"}
 {"t": 1798669525493, "sym": "STRKUSDT", "side": "long", "usd": 1327.58, "px": 0.07276, "src": "okx"}
 {"t": 1798669597554, "sym": "KGENUSDT", "side": "long", "usd": 65.74, "px": 0.07304, "src": "okx"}
+{"t": 1798669881462, "sym": "BTCUSDT", "side": "long", "usd": 60058.64, "px": 49488.0, "src": "okx"}
+{"t": 1798669918847, "sym": "KGENUSDT", "side": "long", "usd": 22.65, "px": 0.07079, "src": "okx"}
+{"t": 1798669958098, "sym": "STRKUSDT", "side": "short", "usd": 3655.37, "px": 0.07381, "src": "okx"}
+{"t": 1798670194569, "sym": "LITUSDT", "side": "long", "usd": 911.96, "px": 2.4319, "src": "okx"}
+{"t": 1798670343321, "sym": "BTCUSDT", "side": "short", "usd": 24358.32, "px": 49832.9, "src": "okx"}
+{"t": 1798670368380, "sym": "STRKUSDT", "side": "long", "usd": 6.25, "px": 0.0735, "src": "okx"}
