@@ -25233,3 +25233,6 @@
 {"t": 1798674587834, "sym": "ETHUSDT", "side": "short", "usd": 502.16, "px": 1594.15, "src": "okx"}
 {"t": 1798674613090, "sym": "ETHUSDT", "side": "short", "usd": 4259.78, "px": 1596.02, "src": "okx"}
 {"t": 1798674691415, "sym": "ADAUSDT", "side": "short", "usd": 217.75, "px": 0.1266, "src": "okx"}
+{"t": 1798674976018, "sym": "ETHUSDT", "side": "short", "usd": 696.46, "px": 1597.39, "src": "okx"}
+{"t": 1798674991316, "sym": "ETHUSDT", "side": "short", "usd": 1605.41, "px": 1600.61, "src": "okx"}
+{"t": 1798674991316, "sym": "BTCUSDT", "side": "short", "usd": 45.03, "px": 50033.5, "src": "okx"}
