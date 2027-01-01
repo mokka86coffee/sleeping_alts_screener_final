@@ -25650,3 +25650,14 @@
 {"t": 1798725303832, "sym": "HOMEUSDT", "side": "long", "usd": 4783.2, "px": 0.007972, "src": "okx"}
 {"t": 1798725305589, "sym": "HOMEUSDT", "side": "long", "usd": 795.1, "px": 0.007951, "src": "okx"}
 {"t": 1798725639731, "sym": "STRKUSDT", "side": "short", "usd": 303.77, "px": 0.08334, "src": "okx"}
+{"t": 1798725694658, "sym": "ZECUSDT", "side": "short", "usd": 309.17, "px": 1066.1, "src": "okx"}
+{"t": 1798725812460, "sym": "HOMEUSDT", "side": "short", "usd": 115.65, "px": 0.00832, "src": "okx"}
+{"t": 1798725813068, "sym": "HOMEUSDT", "side": "short", "usd": 154.53, "px": 0.008353, "src": "okx"}
+{"t": 1798725963771, "sym": "NGUSDT", "side": "long", "usd": 28.75, "px": 2.614, "src": "okx"}
+{"t": 1798725965314, "sym": "TURBOUSDT", "side": "short", "usd": 500.66, "px": 0.0005248, "src": "okx"}
+{"t": 1798726029315, "sym": "CNPYUSDT", "side": "long", "usd": 54.63, "px": 0.05304, "src": "okx"}
+{"t": 1798726172633, "sym": "XAUUSDT", "side": "short", "usd": 656.97, "px": 3590.0, "src": "okx"}
+{"t": 1798726181928, "sym": "ETHUSDT", "side": "short", "usd": 317.35, "px": 1644.32, "src": "okx"}
+{"t": 1798726188709, "sym": "ETHUSDT", "side": "short", "usd": 473.85, "px": 1645.32, "src": "okx"}
+{"t": 1798726235203, "sym": "XAGUSDT", "side": "short", "usd": 151.08, "px": 42.92, "src": "okx"}
+{"t": 1798726506461, "sym": "BTWUSDT", "side": "long", "usd": 494.8, "px": 0.2474, "src": "okx"}
