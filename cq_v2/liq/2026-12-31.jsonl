@@ -25311,3 +25311,17 @@
 {"t": 1798700719092, "sym": "BTWUSDT", "side": "long", "usd": 71.67, "px": 0.3365, "src": "okx"}
 {"t": 1798700898513, "sym": "ETHUSDT", "side": "long", "usd": 178.73, "px": 1639.76, "src": "okx"}
 {"t": 1798700919007, "sym": "ETHUSDT", "side": "long", "usd": 83.58, "px": 1638.89, "src": "okx"}
+{"t": 1798701235363, "sym": "SOXLUSDT", "side": "long", "usd": 367.21, "px": 34.61, "src": "okx"}
+{"t": 1798701258310, "sym": "SOXLUSDT", "side": "long", "usd": 7639.42, "px": 34.53, "src": "okx"}
+{"t": 1798701259617, "sym": "SOXLUSDT", "side": "long", "usd": 32.08, "px": 34.49, "src": "okx"}
+{"t": 1798701262239, "sym": "SOXLUSDT", "side": "long", "usd": 172.2, "px": 34.44, "src": "okx"}
+{"t": 1798701300512, "sym": "HOMEUSDT", "side": "long", "usd": 383.53, "px": 0.011622, "src": "okx"}
+{"t": 1798701357021, "sym": "STRKUSDT", "side": "short", "usd": 281.93, "px": 0.08341, "src": "okx"}
+{"t": 1798701405736, "sym": "HOMEUSDT", "side": "long", "usd": 73.79, "px": 0.01153, "src": "okx"}
+{"t": 1798701466378, "sym": "STRKUSDT", "side": "short", "usd": 61.61, "px": 0.08382, "src": "okx"}
+{"t": 1798701807000, "sym": "GALAUSDT", "side": "long", "usd": 2422.84, "px": 0.0008389, "src": "okx"}
+{"t": 1798702063180, "sym": "SOXLUSDT", "side": "long", "usd": 59.29, "px": 34.27, "src": "okx"}
+{"t": 1798702125407, "sym": "MINAUSDT", "side": "short", "usd": 97.03, "px": 0.04551, "src": "okx"}
+{"t": 1798702181991, "sym": "PUMPUSDT", "side": "short", "usd": 466.72, "px": 0.003618, "src": "okx"}
+{"t": 1798702243704, "sym": "BTCUSDT", "side": "short", "usd": 1390.78, "px": 51131.8, "src": "okx"}
+{"t": 1798702245681, "sym": "BTCUSDT", "side": "short", "usd": 7200.53, "px": 51140.1, "src": "okx"}
