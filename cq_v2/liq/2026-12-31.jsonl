@@ -25233,3 +25233,15 @@
 {"t": 1798696774781, "sym": "ZECUSDT", "side": "short", "usd": 167.03, "px": 1043.96, "src": "okx"}
 {"t": 1798696778455, "sym": "ZECUSDT", "side": "short", "usd": 271.92, "px": 1045.86, "src": "okx"}
 {"t": 1798696884661, "sym": "ENJUSDT", "side": "short", "usd": 40.14, "px": 0.02478, "src": "okx"}
+{"t": 1798696912987, "sym": "STRKUSDT", "side": "long", "usd": 740.43, "px": 0.08261, "src": "okx"}
+{"t": 1798696940865, "sym": "UPUSDT", "side": "long", "usd": 314.05, "px": 0.02294, "src": "okx"}
+{"t": 1798696934832, "sym": "UPUSDT", "side": "long", "usd": 70.52, "px": 0.02312, "src": "okx"}
+{"t": 1798697076190, "sym": "ENJUSDT", "side": "short", "usd": 0.77, "px": 0.02556, "src": "okx"}
+{"t": 1798697099139, "sym": "ENJUSDT", "side": "short", "usd": 130.87, "px": 0.02566, "src": "okx"}
+{"t": 1798697122637, "sym": "ENAUSDT", "side": "long", "usd": 282.08, "px": 0.12822, "src": "okx"}
+{"t": 1798697135948, "sym": "CNPYUSDT", "side": "short", "usd": 413.31, "px": 0.05608, "src": "okx"}
+{"t": 1798697272150, "sym": "STRKUSDT", "side": "long", "usd": 234.38, "px": 0.08224, "src": "okx"}
+{"t": 1798697366953, "sym": "ZAMAUSDT", "side": "short", "usd": 42.94, "px": 0.04294, "src": "okx"}
+{"t": 1798697457374, "sym": "ZAMAUSDT", "side": "short", "usd": 16.04, "px": 0.04336, "src": "okx"}
+{"t": 1798697471302, "sym": "ZAMAUSDT", "side": "short", "usd": 34.75, "px": 0.04344, "src": "okx"}
+{"t": 1798697710916, "sym": "STRKUSDT", "side": "long", "usd": 249.94, "px": 0.08136, "src": "okx"}
