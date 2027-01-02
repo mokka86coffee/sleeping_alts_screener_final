@@ -13305,3 +13305,11 @@
 2027-01-02 15:28:44 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
 2027-01-02 15:29:44 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
 2027-01-02 15:29:45 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2027-01-02 15:53:30 нет в архиве: 13 (ban, banana, chillguy, dash, gpro, home, kmno, popcat, pump, turbo, ub, usar); беру 8, остальных возьмёт следующий прогон
+2027-01-02 15:53:30 добор новичков: ban, banana, chillguy, dash, gpro, home, kmno, popcat
+2027-01-02 15:53:31 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2027-01-02 15:53:31 данные по 2026-12-27, ждём 2027-01-01 (возраст 111.4 ч)
+2027-01-02 15:53:31 дозабор, попытка 1: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2027-01-02 15:53:32 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
+2027-01-02 15:54:32 дозабор, попытка 2: /Users/evgenijminko/Work/random/python/screener/sources/cryptoquant_fetch.py --update --journal /Users/evgenijminko/Work/random/python/output/leaders.json --out /Users/evgenijminko/Work/random/python/cq_v2
+2027-01-02 15:54:33 код 1 · токен/тариф не отвечает даже на минимальный запрос — стоп
