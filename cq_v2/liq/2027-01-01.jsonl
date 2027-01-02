@@ -14375,3 +14375,6 @@
 {"t": 1798846241058, "sym": "VVVUSDT", "side": "long", "usd": 155.75, "px": 36.221, "src": "okx"}
 {"t": 1798846349341, "sym": "OLUSDT", "side": "long", "usd": 1120.49, "px": 0.001849, "src": "okx"}
 {"t": 1798846719709, "sym": "HYPEUSDT", "side": "long", "usd": 7242.47, "px": 70.247, "src": "okx"}
+{"t": 1798847187255, "sym": "HYPEUSDT", "side": "long", "usd": 1527.02, "px": 70.047, "src": "okx"}
+{"t": 1798847203574, "sym": "STRKUSDT", "side": "long", "usd": 303.41, "px": 0.07334, "src": "okx"}
+{"t": 1798847632539, "sym": "ZAMAUSDT", "side": "long", "usd": 254.82, "px": 0.03584, "src": "okx"}
